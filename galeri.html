@@ -85,7 +85,7 @@
       </div>
       <div class="album-card" onclick="openAlbum('diniprogramlar')">
         <div class="album-thumb"><img src="38ee70e4-f074-4db4-8108-f374600e5066.png" alt="Dini Programlar"><span class="cover-label">Dini Programlar</span></div>
-        <div class="album-info"><h3>Dini Programlar</h3><span>7 Fotoğraf · Kasım 2026</span></div>
+        <div class="album-info"><h3>Dini Programlar</h3><span>1 Albüm · Kasım 2026</span></div>
       </div>
       <div class="album-card" onclick="openAlbum('gencuklugu')">
         <div class="album-thumb"><img src="9b74f3d0-5155-4a39-b5ce-cc8e36209f02.png" alt="Gençlik Buluşması"><span class="cover-label">Gençlik Buluşması</span></div>
@@ -142,6 +142,9 @@
   const sohbetAlbums = {
     muratkara: { title: "Gençlik Koordinatörü Murat Kara'nın Tecrübe Paylaşımı", date: "28 Kasım 2026", cover: "murat%20kara%20sohbet/WhatsApp%20Image%202026-11-28%20at%208.08.19%20PM.jpeg", photos: ["murat%20kara%20sohbet/WhatsApp%20Image%202026-11-28%20at%208.08.19%20PM.jpeg", "murat%20kara%20sohbet/WhatsApp%20Image%202026-11-28%20at%208.08.20%20PM%20(1).jpeg", "murat%20kara%20sohbet/WhatsApp%20Image%202026-11-28%20at%208.08.20%20PM.jpeg"] },
   };
+  const diniAlbums = {
+    mevlidinebi: { title: "Mevlid-i Nebi Programı", date: "Kasım 2026", cover: "WhatsApp%20Image%202026-11-28%20at%208.15.08%20PM%20(4).jpeg", photos: ["WhatsApp%20Image%202026-11-28%20at%208.15.08%20PM%20(4).jpeg", "WhatsApp%20Image%202026-11-28%20at%208.15.06%20PM%20(1).jpeg", "WhatsApp%20Image%202026-11-28%20at%208.15.06%20PM%20(2).jpeg", "WhatsApp%20Image%202026-11-28%20at%208.15.07%20PM%20(1).jpeg", "WhatsApp%20Image%202026-11-28%20at%208.15.07%20PM%20(2).jpeg", "WhatsApp%20Image%202026-11-28%20at%208.15.08%20PM%20(1).jpeg", "WhatsApp%20Image%202026-11-28%20at%208.15.08%20PM%20(2).jpeg"] }
+  };
   const albumData = {
     gencuklugu: { title: "Gençlik Buluşması Albümü", photos: ["images/gorsellli.jpg", "images/gorsellllerı.jpg"] },
     turnuvalar: { title: "Turnuvalar & Yarışmalar Albümü", photos: ["images/gorsellllerı.jpg", "images/gorsellli.jpg"] },
@@ -151,11 +154,12 @@
     diniprogramlar: { title: "Dini Programlar", photos: ["WhatsApp%20Image%202026-11-28%20at%208.15.08%20PM%20(4).jpeg", "WhatsApp%20Image%202026-11-28%20at%208.15.06%20PM%20(1).jpeg", "WhatsApp%20Image%202026-11-28%20at%208.15.06%20PM%20(2).jpeg", "WhatsApp%20Image%202026-11-28%20at%208.15.07%20PM%20(1).jpeg", "WhatsApp%20Image%202026-11-28%20at%208.15.07%20PM%20(2).jpeg", "WhatsApp%20Image%202026-11-28%20at%208.15.08%20PM%20(1).jpeg", "WhatsApp%20Image%202026-11-28%20at%208.15.08%20PM%20(2).jpeg"] }
   };
   function openAlbum(albumKey) {
-    if (albumKey === 'atolye' || albumKey === 'sohbetler') {
+    if (albumKey === 'atolye' || albumKey === 'sohbetler' || albumKey === 'diniprogramlar') {
       const isWorkshop = albumKey === 'atolye';
-      document.getElementById('subAlbumsHeading').textContent = isWorkshop ? 'Atölye Günlükleri' : 'Sohbetler & Eğitimler';
+      const isDini = albumKey === 'diniprogramlar';
+      document.getElementById('subAlbumsHeading').textContent = isWorkshop ? 'Atölye Günlükleri' : (isDini ? 'Dini Programlar' : 'Sohbetler & Eğitimler');
       document.getElementById('subAlbumsBack').textContent = '← Ana Albümlere Dön';
-      if (isWorkshop) renderWorkshopAlbums(); else renderSohbetAlbums();
+      if (isWorkshop) renderWorkshopAlbums(); else if (isDini) renderDiniAlbums(); else renderSohbetAlbums();
       document.getElementById('albumsView').classList.remove('active');
       document.getElementById('photosView').classList.remove('active');
       document.getElementById('subAlbumsView').classList.add('active');
@@ -190,6 +194,36 @@
       card.innerHTML = `<div class="album-thumb ${key === 'manti' ? 'cover-full' : ''}"><img src="${album.cover}" alt="${album.title} albüm kapağı"><span class="cover-label">Albümü görüntüle</span></div><div class="album-info"><h3>${album.title}</h3><span>${album.photos.length} Fotoğraf${album.date ? " · " + album.date : ""}</span></div>`;
       grid.appendChild(card);
     });
+  }
+  function renderDiniAlbums() {
+    const grid = document.getElementById('subAlbumsGrid');
+    grid.innerHTML = '';
+    Object.entries(diniAlbums).forEach(([key, album]) => {
+      const card = document.createElement('div');
+      card.className = 'album-card';
+      card.onclick = () => openDiniAlbum(key);
+      card.innerHTML = `<div class="album-thumb"><img src="${album.cover}" alt="${album.title} albüm kapağı"><span class="cover-label">Albümü görüntüle</span></div><div class="album-info"><h3>${album.title}</h3><span>${album.photos.length} Fotoğraf · ${album.date}</span></div>`;
+      grid.appendChild(card);
+    });
+  }
+  function openDiniAlbum(key) {
+    const album = diniAlbums[key];
+    if (!album) return;
+    document.getElementById('albumTitle').textContent = album.title;
+    document.getElementById('photosBackButton').onclick = () => backToSubAlbums();
+    document.getElementById('photosBackButton').textContent = '← Dini Programlara Dön';
+    const grid = document.getElementById('photosGrid');
+    grid.innerHTML = '';
+    album.photos.forEach(src => {
+      const div = document.createElement('div');
+      div.className = 'photo-item';
+      div.onclick = () => openLightbox(src);
+      div.innerHTML = `<img src="${src}" alt="Mevlid-i Nebi Programı Fotoğrafı">`;
+      grid.appendChild(div);
+    });
+    document.getElementById('subAlbumsView').classList.remove('active');
+    document.getElementById('photosView').classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
   }
   function renderSohbetAlbums() {
     const grid = document.getElementById('subAlbumsGrid');
