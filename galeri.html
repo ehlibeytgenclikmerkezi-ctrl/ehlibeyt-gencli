@@ -102,8 +102,8 @@
 
   <section id="subAlbumsView" class="view-section">
     <div class="toolbar">
-      <h2>Atölye Günlükleri</h2>
-      <button class="btn primary" onclick="backToAlbums()">← Ana Albümlere Dön</button>
+      <h2 id="subAlbumsHeading">Atölye Günlükleri</h2>
+      <button id="subAlbumsBack" class="btn primary" onclick="backToAlbums()">← Ana Albümlere Dön</button>
     </div>
     <div class="albums-grid" id="subAlbumsGrid"></div>
   </section>
@@ -132,6 +132,10 @@
     pasta: { title: "Pasta Atölyesi", date: "28 Kasım 2026", cover: "cf3fabef-4bbb-4088-a87d-ccbf877f22de.png", photos: ["pasta%20at%C3%B6lye/WhatsApp%20Image%202026-11-28%20at%208.25.21%20PM%20(1).jpeg", "pasta%20at%C3%B6lye/WhatsApp%20Image%202026-11-28%20at%208.25.21%20PM.jpeg", "pasta%20at%C3%B6lye/WhatsApp%20Image%202026-11-28%20at%208.30.30%20PM%20(1).jpeg", "pasta%20at%C3%B6lye/WhatsApp%20Image%202026-11-28%20at%208.30.30%20PM%20(2).jpeg", "pasta%20at%C3%B6lye/WhatsApp%20Image%202026-11-28%20at%208.30.30%20PM.jpeg", "pasta%20at%C3%B6lye/WhatsApp%20Image%202026-11-28%20at%208.30.31%20PM%20(1).jpeg", "pasta%20at%C3%B6lye/WhatsApp%20Image%202026-11-28%20at%208.30.31%20PM%20(2).jpeg", "pasta%20at%C3%B6lye/WhatsApp%20Image%202026-11-28%20at%208.30.31%20PM.jpeg"] },
     yaprakboyama: { title: "Yaprak Boyama Etkinliği", cover: "Yaprak%20Boyama%20Etkinli%C4%9Fi.png", photos: ["WhatsApp%20Image%202026-11-14%20at%209.23.41%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.23.42%20PM%20(1).jpeg", "WhatsApp%20Image%202026-11-14%20at%209.23.42%20PM%20(2).jpeg", "WhatsApp%20Image%202026-11-14%20at%209.23.42%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.23.43%20PM%20(1).jpeg", "WhatsApp%20Image%202026-11-14%20at%209.23.43%20PM%20(2).jpeg", "WhatsApp%20Image%202026-11-14%20at%209.23.43%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.23.44%20PM%20(1).jpeg", "WhatsApp%20Image%202026-11-14%20at%209.23.44%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.24.32%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.25.06%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.25.47%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.25.48%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.25.50%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.25.51%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.25.52%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.25.53%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.25.54%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.25.55%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.25.56%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.25.57%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.25.59%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.26.01%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.26.02%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.26.03%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.26.05%20PM%20(1).jpeg", "WhatsApp%20Image%202026-11-14%20at%209.26.05%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.26.06%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.26.07%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.26.08%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.26.09%20PM.jpeg", "WhatsApp%20Image%202026-11-14%20at%209.26.11%20PM%20(1).jpeg", "WhatsApp%20Image%202026-11-14%20at%209.26.11%20PM.jpeg"] }
   };
+  const sohbetAlbums = {
+    muratkara: { title: "Gençlik Koordinatörü Murat Kara'nın Tecrübe Paylaşımı", date: "28 Kasım 2026", cover: "murat%20kara%20sohbet/WhatsApp%20Image%202026-11-28%20at%208.08.19%20PM.jpeg", photos: ["murat%20kara%20sohbet/WhatsApp%20Image%202026-11-28%20at%208.08.19%20PM.jpeg", "murat%20kara%20sohbet/WhatsApp%20Image%202026-11-28%20at%208.08.20%20PM%20(1).jpeg", "murat%20kara%20sohbet/WhatsApp%20Image%202026-11-28%20at%208.08.20%20PM.jpeg"] },
+    onceki: { title: "Sohbetler & Eğitimlerden Kareler", cover: "WhatsApp%20Image%202026-11-07%20at%208.32.59%20PM%20(1).jpeg", photos: ["WhatsApp%20Image%202026-11-07%20at%208.32.59%20PM%20(1).jpeg", "WhatsApp%20Image%202026-11-07%20at%208.32.58%20PM.jpeg"] }
+  };
   const albumData = {
     gencuklugu: { title: "Gençlik Buluşması Albümü", photos: ["images/gorsellli.jpg", "images/gorsellllerı.jpg"] },
     turnuvalar: { title: "Turnuvalar & Yarışmalar Albümü", photos: ["images/gorsellllerı.jpg", "images/gorsellli.jpg"] },
@@ -140,8 +144,11 @@
     atolye: { title: "Atölye Günlükleri", photos: ["WhatsApp%20Image%202026-11-07%20at%208.32.58%20PM%20(1).jpeg", "WhatsApp%20Image%202026-11-07%20at%208.33.40%20PM.jpeg"] }
   };
   function openAlbum(albumKey) {
-    if (albumKey === 'atolye') {
-      renderWorkshopAlbums();
+    if (albumKey === 'atolye' || albumKey === 'sohbetler') {
+      const isWorkshop = albumKey === 'atolye';
+      document.getElementById('subAlbumsHeading').textContent = isWorkshop ? 'Atölye Günlükleri' : 'Sohbetler & Eğitimler';
+      document.getElementById('subAlbumsBack').textContent = '← Ana Albümlere Dön';
+      if (isWorkshop) renderWorkshopAlbums(); else renderSohbetAlbums();
       document.getElementById('albumsView').classList.remove('active');
       document.getElementById('photosView').classList.remove('active');
       document.getElementById('subAlbumsView').classList.add('active');
@@ -174,6 +181,34 @@
       card.innerHTML = `<div class="album-thumb ${key === 'manti' ? 'cover-full' : ''}"><img src="${album.cover}" alt="${album.title} albüm kapağı"><span class="cover-label">Albümü görüntüle</span></div><div class="album-info"><h3>${album.title}</h3><span>${album.photos.length} Fotoğraf${album.date ? " · " + album.date : ""}</span></div>`;
       grid.appendChild(card);
     });
+  }
+  function renderSohbetAlbums() {
+    const grid = document.getElementById('subAlbumsGrid');
+    grid.innerHTML = '';
+    Object.entries(sohbetAlbums).forEach(([key, album]) => {
+      const card = document.createElement('div');
+      card.className = 'album-card';
+      card.onclick = () => openSohbetAlbum(key);
+      card.innerHTML = `<div class="album-thumb"><img src="${album.cover}" alt="${album.title} albüm kapağı"><span class="cover-label">Albümü görüntüle</span></div><div class="album-info"><h3>${album.title}</h3><span>${album.photos.length} Fotoğraf${album.date ? " · " + album.date : ""}</span></div>`;
+      grid.appendChild(card);
+    });
+  }
+  function openSohbetAlbum(key) {
+    const album = sohbetAlbums[key];
+    if (!album) return;
+    document.getElementById('albumTitle').textContent = album.title;
+    const grid = document.getElementById('photosGrid');
+    grid.innerHTML = '';
+    album.photos.forEach(src => {
+      const div = document.createElement('div');
+      div.className = 'photo-item';
+      div.onclick = () => openLightbox(src);
+      div.innerHTML = `<img src="${src}" alt="Etkinlik Fotoğrafı">`;
+      grid.appendChild(div);
+    });
+    document.getElementById('subAlbumsView').classList.remove('active');
+    document.getElementById('photosView').classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
   }
   function openWorkshopAlbum(key) {
     const album = workshopAlbums[key];
