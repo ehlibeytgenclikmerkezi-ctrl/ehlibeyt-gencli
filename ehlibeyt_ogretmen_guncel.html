@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12372d">
+<title>Ehlibeyt Akıllı Öğretmen</title>
+<style>
+:root{--g:#12372d;--g2:#1d5141;--gold:#d8b66c;--bg:#f4f7f4;--ink:#17251f;--muted:#68766e;--line:#dce6de;--blue:#eaf2fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{background:linear-gradient(120deg,#102d25,#1d5141);color:#fff;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 4px 18px #0c2b201c}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.04em}.logo{height:42px;width:42px;border:1px solid var(--gold);color:var(--gold);border-radius:14px;display:grid;place-items:center;font-size:23px}.brand small{display:block;color:#cbd9d0;font-size:10px;letter-spacing:.15em}
+.pill{font-size:11px;color:#dce9e0;border:1px solid #ffffff3d;padding:6px 10px;border-radius:30px}
+main{max-width:1120px;margin:28px auto;padding:0 18px}.screen{display:none}.screen.active{display:block}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px #163b2910}
+.auth{max-width:520px;margin:38px auto;padding:30px}.auth h1{margin:4px 0 8px;font-size:30px;letter-spacing:-.04em}.sub{color:var(--muted);margin:0 0 22px}
+.tabs{display:flex;gap:8px;background:#f0f4f0;padding:5px;border-radius:13px;margin:18px 0}.tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:10px;color:var(--muted);font-weight:750}.tabs button.on{background:#fff;color:var(--g);box-shadow:0 2px 8px #0000000b}
+label{display:block;font-size:13px;font-weight:750;margin:13px 0 6px}input,select,textarea{width:100%;border:1px solid #d5dfd7;border-radius:12px;padding:12px 13px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#54836b;box-shadow:0 0 0 3px #54836b18}
+.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800}.primary{background:var(--gold);color:#1a2a20}.green{background:var(--g);color:#fff}.soft{background:#edf3ee;color:var(--g)}.wide{width:100%;margin-top:18px}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:14px}.demo{font-size:12px;background:#fff7e6;border:1px solid #f0dfb6;padding:11px 13px;border-radius:12px;color:#705b2d;margin-top:14px}
+.appgrid{display:grid;grid-template-columns:265px 1fr;gap:18px;align-items:start}.side{padding:20px;position:sticky;top:18px}.student{display:flex;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid var(--line)}.avatar{height:46px;width:46px;border-radius:16px;background:#eaf2ec;color:var(--g);display:grid;place-items:center;font-size:22px;font-weight:850}.student strong{display:block}.student small{color:var(--muted)}.sidebtn{display:flex;align-items:center;gap:10px;width:100%;padding:12px;border:0;background:transparent;border-radius:11px;text-align:left;font-weight:750;color:#526158;margin-top:7px}.sidebtn.active,.sidebtn:hover{background:#edf3ee;color:var(--g)}.sidefoot{font-size:11px;color:var(--muted);margin-top:20px;line-height:1.5}
+.content{min-width:0}.welcome{padding:24px;background:linear-gradient(120deg,#173d30,#245a45);color:white;border-radius:22px;margin-bottom:16px}.welcome h1{font-size:clamp(25px,4vw,36px);line-height:1.12;margin:5px 0 8px}.welcome p{margin:0;color:#d8e7dd}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.quick button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:16px;text-align:left;color:var(--ink);font-weight:800}.quick button span{display:block;font-size:24px;margin-bottom:7px}.quick small{display:block;color:var(--muted);font-weight:500;margin-top:4px}
+.chat{padding:18px;min-height:470px;display:flex;flex-direction:column}.chathead{display:flex;align-items:center;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--line)}.bot{width:40px;height:40px;border-radius:14px;background:#eaf2ec;display:grid;place-items:center;font-size:22px}.chathead small{display:block;color:var(--muted)}.messages{flex:1;display:flex;flex-direction:column;gap:12px;padding:18px 2px;max-height:440px;overflow:auto}.msg{max-width:86%;padding:12px 14px;border-radius:15px;line-height:1.55;font-size:14px;white-space:pre-wrap}.botmsg{background:#f0f5f1;align-self:flex-start;border-bottom-left-radius:4px}.usermsg{background:#e8f0f8;align-self:flex-end;border-bottom-right-radius:4px}.composer{border-top:1px solid var(--line);padding-top:14px}.composer textarea{resize:vertical;min-height:58px;max-height:130px}.composebottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px}.attach{display:flex;align-items:center;gap:7px;color:var(--g);font-size:13px;font-weight:750;cursor:pointer}.attach input{display:none}.preview{max-width:130px;max-height:100px;border-radius:10px;margin-top:8px;display:none}.notice{font-size:11px;color:var(--muted);margin-top:8px}
+.subpage{padding:22px}.subpage h2{margin:0 0 6px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}.tile{padding:16px;border:1px solid var(--line);border-radius:15px;background:#fff}.tile strong{display:block;margin-bottom:5px}.tile p{font-size:13px;color:var(--muted);margin:0}
+.hidden{display:none!important}
+@media(max-width:760px){main{margin:16px auto}.appgrid{grid-template-columns:1fr}.side{position:static}.side nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.sidebtn{justify-content:center;font-size:12px;padding:10px 5px}.sidefoot{display:none}.quick{grid-template-columns:1fr 1fr}.quick button:last-child{grid-column:span 2}.auth{padding:22px;margin:18px auto}.chat{min-height:440px}}
+@media(min-width:1100px){.chat{min-height:560px}.messages{max-height:500px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><span class="logo">✦</span><span>EHLİBEYT AKILLI ÖĞRETMEN<small>ÖDEV VE DERS YARDIMCISI</small></span></div>
+ <span class="pill">10–14 yaş • Öğrenerek ilerle</span>
+</header>
+<main>
+<section id="auth" class="screen active">
+ <div class="panel auth">
+  <div style="font-size:34px">🎓</div><h1 id="authTitle">Öğrenci girişi</h1><p class="sub">Kendi ders alanına girmek için hesabını aç veya giriş yap.</p>
+  <div class="tabs"><button id="loginTab" class="on" type="button">Giriş yap</button><button id="registerTab" type="button">Hesap oluştur</button></div>
+  <form id="loginForm">
+   <label>Kullanıcı adı</label><input id="loginUser" autocomplete="username" required placeholder="Kullanıcı adın">
+   <label>Şifre</label><input id="loginPass" type="password" autocomplete="current-password" required placeholder="Şifren">
+   <button class="btn green wide">Giriş yap</button>
+  </form>
+  <form id="registerForm" class="hidden">
+   <label>Adın</label><input id="newName" maxlength="35" required placeholder="Örn. Efe">
+   <label>Sınıfın</label><select id="newGrade"><option value="5">5. sınıf</option><option value="6">6. sınıf</option><option value="7">7. sınıf</option><option value="8">8. sınıf</option></select>
+   <label>Kullanıcı adı</label><input id="newUser" minlength="3" maxlength="20" required placeholder="Kendine bir kullanıcı adı seç">
+   <label>Şifre</label><input id="newPass" type="password" minlength="6" required placeholder="En az 6 karakter">
+   <button class="btn green wide">Hesabımı oluştur</button>
+  </form>
+  <p id="authError" style="color:#a23b35;font-size:13px"></p>
+  <div class="demo"><b>Bilgi:</b> Hesaplar güvenli sunucu üzerinden açılır. Takma ad kullan; gerçek ad, okul, telefon veya adres girme.</div>
+  <p class="hint">Hesap açmadan önce merkezin sorumlu yetişkininin bilgilendirmesini ve gerekli veli onayını takip et. Şifreni kimseyle paylaşma.</p>
+ </div>
+</section>
+
+<section id="app" class="screen">
+ <div class="appgrid">
+  <aside class="panel side">
+   <div class="student"><div class="avatar" id="avatar">Ö</div><div><strong id="studentName">Öğrenci</strong><small id="studentGrade">6. sınıf</small></div></div>
+   <nav>
+    <button class="sidebtn active" data-page="assistant">💬 Ders asistanı</button>
+    <button class="sidebtn" data-page="practice">🧠 Beni test et</button>
+    <button class="sidebtn" data-page="progress">📚 Çalışmalarım</button>
+   </nav>
+   <div class="sidefoot">Bu yardımcı öğrenmen için tasarlandı. Anlamadığın yerde tekrar sorabilirsin.</div>
+   <button id="logout" class="btn soft wide">Çıkış yap</button>
+  </aside>
+  <div class="content">
+   <div class="welcome"><div style="color:#e6c77f;font-size:12px;font-weight:800;letter-spacing:.12em">KİŞİSEL DERS ALANIN</div><h1>Merhaba, <span id="welcomeName">öğrenci</span>! 👋</h1><p>Ödevini gönder, sorunu sor. Birlikte adım adım öğrenelim.</p></div>
+   <div id="assistantPage">
+    <div class="quick">
+     <button data-prompt="Matematikte kesirler konusunu 6. sınıf seviyesinde basitçe anlatır mısın?"><span>➗</span>Matematik<small>Konu anlatımı ve problemler</small></button>
+     <button data-prompt="Türkçede paragraf sorularını çözmek için yöntemleri anlatır mısın?"><span>📖</span>Türkçe<small>Paragraf ve dil bilgisi</small></button>
+     <button data-prompt="Fen Bilimleri dersinde anlamadığım konuyu nasıl çalışabilirim? Bana örnekle anlat."><span>🔬</span>Fen Bilimleri<small>Konuyu örneklerle öğren</small></button>
+    </div>
+    <div class="panel chat">
+     <div class="chathead"><div class="bot">🤖</div><div><b>Akıllı Öğretmenin</b><small>Ders odaklı yardımcı</small></div></div>
+     <div class="messages" id="messages"><div class="msg botmsg">Merhaba! Ben senin ders yardımcınım. 😊<br><br>Ödevinin fotoğrafını ekleyebilir veya sorunu yazabilirsin. Önce nasıl düşüneceğini anlatacağım, sonra birlikte çözeceğiz.</div></div>
+     <div class="composer">
+      <textarea id="question" placeholder="Ödevini veya sorunu buraya yaz..."></textarea>
+      <img id="preview" class="preview" alt="Yüklenen ödev fotoğrafı">
+      <div class="composebottom">
+       <label class="attach" style="margin:0">📎 Fotoğraf ekle<input id="photo" type="file" accept="image/*"></label>
+       <button id="send" class="btn green">Gönder ➤</button>
+      </div>
+      <div class="notice">Fotoğraf şu an yalnızca önizlenir; fotoğrafla soru çözme bağlantısı ayrıca etkinleştirilecektir.</div>
+     </div>
+    </div>
+   </div>
+   <div id="practicePage" class="panel subpage hidden">
+    <h2>Küçük bir tekrar yapalım 🧠</h2><p class="sub">Sınıfına uygun örnek sorularla kendini dene.</p>
+    <div class="tile"><strong id="quizQuestion">12 ÷ 3 işleminin sonucu kaçtır?</strong><div id="quizOptions" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px"></div><p id="quizFeedback" style="margin-top:12px;font-weight:700"></p><button id="nextQuiz" class="btn soft">Yeni soru</button></div>
+   </div>
+   <div id="progressPage" class="panel subpage hidden">
+    <h2>Çalışmalarım 📚</h2><p class="sub">Bu cihazdaki oturumda gönderdiğin mesaj sayısı.</p>
+    <div class="cards"><div class="tile"><strong id="messageCount" style="font-size:28px;color:var(--g)">0</strong><p>Gönderdiğin mesaj</p></div><div class="tile"><strong id="joinedDate" style="font-size:18px;color:var(--g)">Bugün</strong><p>Hesap oluşturma</p></div></div>
+    <p class="hint">Çalışma geçmişi bu prototipte yalnızca bu cihazda tutulur; güvenli çevrim içi kayıt için ayrıca veritabanı kurulmalıdır.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<script>
+const API = "https://ehlibeythocam.ehlibeyt-genclikmerkezi.workers.dev";
+const $=id=>document.getElementById(id);
+let current=null, count=0, selectedPhoto=null, chatHistory=[];
+function setTab(which){
+ $('loginForm').classList.toggle('hidden',which!=='login');$('registerForm').classList.toggle('hidden',which!=='register');
+ $('loginTab').classList.toggle('on',which==='login');$('registerTab').classList.toggle('on',which==='register');
+ $('authTitle').textContent=which==='login'?'Öğrenci girişi':'Hesap oluştur';$('authError').textContent='';
+}
+$('loginTab').onclick=()=>setTab('login');$('registerTab').onclick=()=>setTab('register');
+function showApp(user){
+ current=user; $('studentName').textContent=user.nickname;$('studentGrade').textContent=user.grade+' . sınıf';
+ $('avatar').textContent=user.nickname.charAt(0).toLocaleUpperCase('tr-TR');$('welcomeName').textContent=user.nickname;
+ $('auth').classList.remove('active');$('app').classList.add('active');$('joinedDate').textContent='Çevrim içi hesap';
+}
+async function api(path, options={}){
+ const token=localStorage.getItem('ehlibeyt_token');
+ const headers={'Content-Type':'application/json',...(options.headers||{})};
+ if(token) headers.Authorization='Bearer '+token;
+ const res=await fetch(API+path,{...options,headers});
+ const data=await res.json().catch(()=>({error:'Sunucudan geçerli yanıt alınamadı.'}));
+ if(!res.ok) throw new Error(data.error||'İşlem tamamlanamadı.');
+ return data;
+}
+$('registerForm').onsubmit=async e=>{
+ e.preventDefault();$('authError').textContent='';
+ const nickname=$('newUser').value.trim(),grade=$('newGrade').value,password=$('newPass').value;
+ if(password.length<10){$('authError').textContent='Şifre en az 10 karakter olmalı.';return;}
+ try{
+  await api('/api/register',{method:'POST',body:JSON.stringify({nickname,grade,password})});
+  $('loginUser').value=nickname;$('loginPass').value=password;setTab('login');
+  $('authError').style.color='#1d7145';$('authError').textContent='Hesap oluşturuldu. Şimdi giriş yapabilirsin.';
+ }catch(err){$('authError').style.color='#a23b35';$('authError').textContent=err.message;}
+};
+$('loginForm').onsubmit=async e=>{
+ e.preventDefault();$('authError').textContent='';
+ try{const data=await api('/api/login',{method:'POST',body:JSON.stringify({nickname:$('loginUser').value.trim(),password:$('loginPass').value})});
+  localStorage.setItem('ehlibeyt_token',data.token);showApp(data.user);}
+ catch(err){$('authError').textContent=err.message;}
+};
+$('logout').onclick=()=>{localStorage.removeItem('ehlibeyt_token');current=null;chatHistory=[];$('messages').innerHTML='';$('app').classList.remove('active');$('auth').classList.add('active');setTab('login')};
+document.querySelectorAll('.sidebtn').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.sidebtn').forEach(x=>x.classList.toggle('active',x===b));
+ ['assistant','practice','progress'].forEach(p=>$(p+'Page').classList.toggle('hidden',p!==b.dataset.page));
+});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>{$('question').value=b.dataset.prompt;$('question').focus()});
+$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return;selectedPhoto=f;const r=new FileReader();r.onload=ev=>{$('preview').src=ev.target.result;$('preview').style.display='block'};r.readAsDataURL(f)};
+function addMsg(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;$('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight}
+$('send').onclick=async()=>{
+ const q=$('question').value.trim(),file=selectedPhoto;if(!q&&!file)return;
+ if(file){addMsg(q+'\n📎 '+file.name,'usermsg');addMsg('Fotoğraf yükleme ve görsel analiz özelliği henüz sunucuya bağlanmadı. Şimdilik soruyu metin olarak yazabilir misin?','botmsg');$('photo').value='';selectedPhoto=null;$('preview').style.display='none';return;}
+ addMsg(q,'usermsg');count++;$('messageCount').textContent=count;$('question').value='';
+ $('send').disabled=true;$('send').textContent='Öğretmen düşünüyor…';
+ try{
+  const data=await api('/api/chat',{method:'POST',body:JSON.stringify({message:q,history:chatHistory})});
+  const answer=data.answer||'Sorunu biraz farklı şekilde sorar mısın?';addMsg(answer,'botmsg');
+  chatHistory.push({role:'user',content:q},{role:'assistant',content:answer});chatHistory=chatHistory.slice(-12);
+ }catch(err){addMsg('Bağlantı sorunu: '+err.message,'botmsg');}
+ finally{$('send').disabled=false;$('send').textContent='Gönder';}
+};
+$('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('send').click()}});
+const quizzes=[
+ {q:'18 ÷ 3 işleminin sonucu kaçtır?',o:['5','6','7','9'],a:1,e:'18’i 3 eşit gruba ayırırsak her grupta 6 olur.'},
+ {q:'“Güzel” kelimesinin zıt anlamlısı hangisidir?',o:['Hoş','Çirkin','İyi','Neşeli'],a:1,e:'Güzel kelimesinin zıt anlamlısı çirkindir.'},
+ {q:'Bitkiler fotosentez sırasında hangi gazı kullanır?',o:['Oksijen','Azot','Karbondioksit','Hidrojen'],a:2,e:'Bitkiler fotosentezde karbondioksit kullanır.'},
+ {q:'İngilizcede “book” kelimesinin anlamı nedir?',o:['Kalem','Kitap','Masa','Defter'],a:1,e:'Book, kitap demektir.'}
+];let qi=0;
+function loadQuiz(){const x=quizzes[qi%quizzes.length];$('quizQuestion').textContent=x.q;$('quizFeedback').textContent='';$('quizOptions').innerHTML='';x.o.forEach((v,i)=>{const b=document.createElement('button');b.className='btn soft';b.textContent=v;b.onclick=()=>{$('quizFeedback').textContent=i===x.a?'Doğru cevap! '+x.e:'Bir daha düşün. İpucu: Soruyu yavaşça oku.';$('quizFeedback').style.color=i===x.a?'#1d7145':'#9a6126';[...$('quizOptions').children].forEach(z=>z.disabled=true)};$('quizOptions').appendChild(b)})}
+$('nextQuiz').onclick=()=>{qi++;loadQuiz()};loadQuiz();
+(async()=>{const token=localStorage.getItem('ehlibeyt_token');if(!token)return;try{const data=await api('/api/me');showApp(data.user);}catch{localStorage.removeItem('ehlibeyt_token');}})();
+</script>
+</body></html>
