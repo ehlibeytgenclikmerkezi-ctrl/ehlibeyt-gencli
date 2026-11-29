@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12372d">
+<title>Ehlibeyt Öğretmen | Ehlibeyt Gençlik Merkezi</title>
+<style>
+:root{--green:#12372d;--green2:#1d5141;--mint:#eaf2ec;--gold:#d8b66c;--ink:#17251f;--muted:#617068;--line:#dce6de;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f7faf7;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+header{background:var(--green);color:white;padding:16px 22px}header .inner{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px}header a{color:white;text-decoration:none;font-weight:750}.brand small{display:block;color:#cbd9d0;font-size:10px;letter-spacing:.12em}
+main{max-width:1040px;margin:38px auto;padding:0 18px}.intro{background:linear-gradient(135deg,#102d25,#1d5141);color:white;border-radius:22px;padding:30px;margin-bottom:22px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.intro h1{font-size:clamp(30px,5vw,44px);line-height:1.1;margin:9px 0}.intro p{color:#e0ebe4;max-width:680px;margin:0}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 30px #1732240a}.auth{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel h2{margin:0 0 6px;font-size:21px}.muted{color:var(--muted);font-size:14px;margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #cbd8ce;border-radius:11px;padding:12px;font:inherit;background:#fff;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:3px solid #d8b66c55;border-color:var(--green2)}
+button,.button{border:0;border-radius:11px;padding:12px 17px;background:var(--green);color:white;font:inherit;font-weight:750;cursor:pointer}.button.secondary{background:#edf3ee;color:var(--green)}button:disabled{opacity:.55;cursor:wait}.form-button{width:100%;margin-top:16px}.notice{padding:11px 13px;border-radius:10px;background:#f3f6f2;color:#405248;font-size:13px;margin-top:14px}.error{background:#fff0ed;color:#9a3327}.success{background:#edf7ef;color:#23613a}
+.chat{display:none;margin-top:20px}.chat-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.messages{height:390px;overflow:auto;background:#f6f9f6;border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0;display:flex;flex-direction:column;gap:10px}.bubble{max-width:88%;padding:11px 14px;border-radius:14px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.assistant{background:white;border:1px solid var(--line);align-self:flex-start}.user{background:#e6f0e8;align-self:flex-end}.composer{display:flex;gap:10px;align-items:flex-end}.composer textarea{min-height:52px;max-height:130px;resize:vertical}.composer button{min-height:50px;white-space:nowrap}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 15px}
+@media(max-width:700px){main{margin:20px auto}.auth{grid-template-columns:1fr}.intro{padding:23px}.panel{padding:19px}.messages{height:340px}.composer{flex-direction:column;align-items:stretch}.composer button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="inner"><a class="brand" href="index.html">EHLİBEYT GENÇLİK MERKEZİ<small>BİRLİKTE ÖĞREN · BİRLİKTE GELİŞ</small></a><a href="index.html">← Ana Sayfa</a></div></header>
+<main>
+<section class="intro"><span class="eyebrow">Dijital Ders Yardımcısı</span><h1>Ehlibeyt Öğretmen</h1><p>Derslerini adım adım anlamana yardımcı olan dijital çalışma alanı. Sorunu yaz, birlikte düşünerek çözelim.</p></section>
+<div id="authArea" class="auth">
+<section class="panel">
+<h2>Hesap Oluştur</h2><p class="muted">İlk kez kullanıyorsan bir öğrenci hesabı oluştur.</p>
+<form id="registerForm">
+<label for="regNickname">Takma ad</label><input id="regNickname" maxlength="24" minlength="2" autocomplete="nickname" required placeholder="Örn. Öğrenci12">
+<label for="regGrade">Sınıf</label><select id="regGrade" required><option value="">Sınıfını seç</option><option>4. sınıf</option><option>5. sınıf</option><option>6. sınıf</option><option>7. sınıf</option><option>8. sınıf</option><option>9. sınıf</option><option>10. sınıf</option><option>11. sınıf</option><option>12. sınıf</option></select>
+<label for="regPassword">Şifre (en az 10 karakter)</label><input id="regPassword" type="password" minlength="10" autocomplete="new-password" required>
+<button class="form-button" type="submit">Hesap Oluştur</button>
+<div id="registerMessage" class="notice" role="status">Gerçek adını, okulunu, telefonunu veya adresini takma ad olarak kullanma.</div>
+</form></section>
+<section class="panel">
+<h2>Giriş Yap</h2><p class="muted">Daha önce hesap oluşturduysan giriş yap.</p>
+<form id="loginForm">
+<label for="loginNickname">Takma ad</label><input id="loginNickname" maxlength="24" autocomplete="username" required>
+<label for="loginPassword">Şifre</label><input id="loginPassword" type="password" autocomplete="current-password" required>
+<button class="form-button" type="submit">Giriş Yap</button>
+<div id="loginMessage" class="notice" role="status">Şifreni kimseyle paylaşma.</div>
+</form></section></div>
+<section id="chatArea" class="panel chat">
+<div class="chat-top"><div><h2>Ehlibeyt Öğretmen ile Çalış</h2><p class="muted" id="welcomeText" style="margin:3px 0 0"></p></div><button id="logoutButton" class="button secondary" type="button">Çıkış Yap</button></div>
+<div id="messages" class="messages" aria-live="polite"><div class="bubble assistant">Merhaba! Hangi ders veya konu üzerinde çalışmak istersin?</div></div>
+<form id="chatForm" class="composer"><textarea id="chatInput" maxlength="2000" required placeholder="Sorunu buraya yaz..."></textarea><button id="sendButton" type="submit">Gönder</button></form>
+<div class="notice">Güvenlik: Buraya gerçek ad, telefon, adres, okul adı, şifre veya başka kişisel bilgi yazma. Bu yardımcı ders çalışmak içindir; önemli konularda öğretmeninden destek al.</div>
+</section>
+</main>
+<footer>© <span id="year"></span> Ehlibeyt Gençlik Merkezi ve Ödev Evi</footer>
+<script>
+const API="https://ehlibeythocam.ehlibeyt-genclikmerkezi.workers.dev";
+const $=id=>document.getElementById(id);
+let token=sessionStorage.getItem("ehlibeyt_teacher_token")||"";
+let history=[];
+function message(id,text,type=""){const el=$(id);el.textContent=text;el.className="notice"+(type?" "+type:"")}
+function showChat(user){$("authArea").style.display="none";$("chatArea").style.display="block";$("welcomeText").textContent="Hoş geldin, "+(user.nickname||"öğrenci")+" · "+(user.grade||"");}
+function showAuth(){$("authArea").style.display="grid";$("chatArea").style.display="none";}
+function addBubble(text,role){const el=document.createElement("div");el.className="bubble "+role;el.textContent=text;$("messages").appendChild(el);$("messages").scrollTop=$("messages").scrollHeight;}
+async function api(path,body,auth=false){const headers={"Content-Type":"application/json"};if(auth&&token)headers.Authorization="Bearer "+token;const response=await fetch(API+path,{method:body?"POST":"GET",headers,body:body?JSON.stringify(body):undefined});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||"İşlem tamamlanamadı ("+response.status+").");return data;}
+$("registerForm").addEventListener("submit",async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;message("registerMessage","Hesap oluşturuluyor...");try{const data=await api("/api/register",{nickname:$("regNickname").value.trim(),grade:$("regGrade").value,password:$("regPassword").value});message("registerMessage",data.message||"Hesap oluşturuldu. Giriş yapabilirsin.","success");$("loginNickname").value=$("regNickname").value.trim();$("loginPassword").value="";$("regPassword").value="";}catch(err){message("registerMessage",err.message,"error")}finally{button.disabled=false;}});
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;message("loginMessage","Giriş yapılıyor...");try{const data=await api("/api/login",{nickname:$("loginNickname").value.trim(),password:$("loginPassword").value});token=data.token;sessionStorage.setItem("ehlibeyt_teacher_token",token);$("loginPassword").value="";history=[];$("messages").innerHTML="";addBubble("Merhaba! Hangi ders veya konu üzerinde çalışmak istersin?","assistant");showChat(data.user);}catch(err){message("loginMessage",err.message,"error")}finally{button.disabled=false;}});
+$("logoutButton").addEventListener("click",()=>{token="";sessionStorage.removeItem("ehlibeyt_teacher_token");history=[];showAuth();});
+$("chatForm").addEventListener("submit",async e=>{e.preventDefault();const text=$("chatInput").value.trim();if(!text)return;const button=$("sendButton");button.disabled=true;$("chatInput").value="";addBubble(text,"user");try{const data=await api("/api/chat",{message:text,history},true);addBubble(data.answer||"Yanıt alınamadı.","assistant");history.push({role:"user",content:text},{role:"assistant",content:data.answer||""});history=history.slice(-6);}catch(err){addBubble(err.message,"assistant");}finally{button.disabled=false;$("chatInput").focus();}});
+$("year").textContent=new Date().getFullYear();
+if(token){api("/api/me",null,true).then(data=>showChat(data.user)).catch(()=>{token="";sessionStorage.removeItem("ehlibeyt_teacher_token");showAuth();});}else showAuth();
+</script>
+</body></html>
