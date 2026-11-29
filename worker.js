@@ -171,21 +171,22 @@ export default {
           { role: "user", content: message },
         ];
 
-        const stream = await env.AI.run(MODEL, {
+        const result = await env.AI.run(MODEL, {
           messages,
           max_tokens: 350,
           temperature: 0.3,
-          stream: true,
         });
 
-        return new Response(stream, {
-          status: 200,
-          headers: {
-            ...cors,
-            "content-type": "text/event-stream; charset=utf-8",
-            "cache-control": "no-cache, no-transform",
-          },
-        });
+        const answer = typeof result === "string"
+          ? result
+          : (result?.response || result?.choices?.[0]?.message?.content || "");
+
+        if (!answer) {
+          console.error("EHLIBEYT_AI_EMPTY_RESPONSE", JSON.stringify(result));
+          return json({ error: "Öğretmen şu anda yanıt oluşturamadı. Tekrar deneyebilirsin." }, 502, cors);
+        }
+
+        return json({ ok: true, answer }, 200, cors);
       }
 
       return json({ error: "Bu adres bulunamadı." }, 404, cors);
