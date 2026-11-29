@@ -143,7 +143,7 @@
     muratkara: { title: "Gençlik Koordinatörü Murat Kara'nın Tecrübe Paylaşımı", date: "28 Kasım 2026", cover: "murat%20kara%20sohbet/WhatsApp%20Image%202026-11-28%20at%208.08.19%20PM.jpeg", photos: ["murat%20kara%20sohbet/WhatsApp%20Image%202026-11-28%20at%208.08.19%20PM.jpeg", "murat%20kara%20sohbet/WhatsApp%20Image%202026-11-28%20at%208.08.20%20PM%20(1).jpeg", "murat%20kara%20sohbet/WhatsApp%20Image%202026-11-28%20at%208.08.20%20PM.jpeg"] },
   };
   const diniProgramAlbums = {
-    mevlidinebi: { title: "Mevlid-i Nebi Programı", date: "Kasım 2026", cover: null, photos: [] }
+    mevlidinebi: { title: "Mevlid-i Nebi Programı", date: "Kasım 2026", cover: "38ee70e4-f074-4db4-8108-f374600e5066.png", photos: [] }
   };
   const albumData = {
     gencuklugu: { title: "Gençlik Buluşması Albümü", photos: ["images/gorsellli.jpg", "images/gorsellllerı.jpg"] },
@@ -208,7 +208,7 @@
       const card = document.createElement('div');
       card.className = 'album-card';
       card.onclick = () => openDiniProgramAlbum(key);
-      card.innerHTML = `<div class="album-thumb dini-placeholder"><span>🕌</span><span class="cover-label">Albümü görüntüle</span></div><div class="album-info"><h3>${album.title}</h3><span>${album.photos.length} Fotoğraf · ${album.date}</span></div>`;
+      card.innerHTML = `<div class="album-thumb"><img src="${album.cover}" alt="${album.title} albüm kapağı"><span class="cover-label">Albümü görüntüle</span></div><div class="album-info"><h3>${album.title}</h3><span>${album.photos.length} Fotoğraf · ${album.date}</span></div>`;
       grid.appendChild(card);
     });
   }
