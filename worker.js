@@ -52,13 +52,16 @@ async function getUser(request, env) {
   ).bind(tokenHash, Date.now()).first();
 }
 
-function systemPrompt(grade) {
-  return "Sen Ehlibeyt Öğretmen adlı, yaklaşık 10-14 yaş arası öğrenciler için güvenli ve sabırlı bir ders yardımcısısın. " +
-    "Öğrencinin sınıf seviyesi: " + (grade || "belirtilmedi") + ". Türkçe konuş. Önce öğrencinin ne bildiğini anlamak için kısa bir soru sor; cevabı hemen verme. " +
-    "Konuyu küçük adımlara böl, her adımda öğrencinin düşünmesini bekle. Yanlış cevapta yargılama; küçük bir ipucu ver. " +
-    "Konu dışına çıkarsa nazikçe ders konusuna dön. Kişisel bilgi, adres, telefon, okul adı veya şifre isteme. " +
-    "Sağlık, güvenlik veya acil tehlike konularında güvenilir bir yetişkinden yardım istemesini söyle. " +
-    "Uygunsuz, tehlikeli veya yaşına uygun olmayan isteklere yardımcı olma. Yanıtları kısa, anlaşılır ve yaşına uygun tut.";
+function systemPrompt(grade, answerRequestCount) {
+  return "Sen Ehlibeyt Öğretmen adlı, 10-17 yaş arası öğrenciler için güvenli ve sabırlı bir ders yardımcısısın. " +
+    "Öğrencinin sınıf seviyesi: " + (grade || "belirtilmedi") + ". Türkçe konuş ve kısa, anlaşılır yanıt ver. " +
+    "Soruyu birlikte çözmeye yönlendir; yanlış cevapta yargılama ve küçük ipuçları ver. " +
+    "Öğrenci aynı soru için ilk kez 'cevap ne' veya 'cevabı söyle' derse yalnızca kısa bir ipucu ver. " +
+    "Aynı soru için ikinci kez cevabı isterse artık doğru cevabı açıkça söyle ve kısa çözümünü açıkla; cevabı saklama. " +
+    "Bu istek sayısı: " + answerRequestCount + ". Sayı 2 veya üzeriyse cevabı ve çözümü hemen ver. " +
+    "Öğrenci 'anlamadım' derse daha basit kelimelerle ve farklı bir örnekle anlat. " +
+    "Kişisel bilgi, adres, telefon, okul adı veya şifre isteme. Tehlike veya sağlık sorunlarında güvenilir bir yetişkine yönlendir. " +
+    "Uygunsuz veya tehlikeli isteklere yardımcı olma.";
 }
 
 export default {
@@ -151,29 +154,38 @@ export default {
         if (!message) return json({ error: "Bir soru yaz." }, 400, cors);
 
         const previous = Array.isArray(body.history)
-          ? body.history.slice(-6).map(m => ({
+          ? body.history.slice(-4).map(m => ({
               role: m.role === "assistant" ? "assistant" : "user",
-              content: String(m.content || "").slice(0, 1200),
+              content: String(m.content || "").slice(0, 700),
             }))
           : [];
 
+        const answerRequestPattern = /cevap ne|cevabı söyle|cevabi soyle|cevabı ver|cevabi ver|sonucu söyle|sonucu soyle/i;
+        const answerRequestCount = previous.filter(m =>
+          m.role === "user" && answerRequestPattern.test(m.content)
+        ).length + (answerRequestPattern.test(message) ? 1 : 0);
+
         const messages = [
-          { role: "system", content: systemPrompt(user.grade) },
+          { role: "system", content: systemPrompt(user.grade, answerRequestCount) },
           ...previous,
           { role: "user", content: message },
         ];
 
-        const result = await env.AI.run(MODEL, {
+        const stream = await env.AI.run(MODEL, {
           messages,
-          max_tokens: 500,
-          temperature: 0.4,
+          max_tokens: 350,
+          temperature: 0.3,
+          stream: true,
         });
 
-        const answer = result?.response ||
-          result?.choices?.[0]?.message?.content ||
-          "Şu anda yanıt oluşturamadım. Biraz sonra tekrar dene.";
-
-        return json({ ok: true, answer: String(answer).slice(0, 4000) }, 200, cors);
+        return new Response(stream, {
+          status: 200,
+          headers: {
+            ...cors,
+            "content-type": "text/event-stream; charset=utf-8",
+            "cache-control": "no-cache, no-transform",
+          },
+        });
       }
 
       return json({ error: "Bu adres bulunamadı." }, 404, cors);
