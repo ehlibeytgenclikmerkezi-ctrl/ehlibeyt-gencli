@@ -69,10 +69,8 @@ $("chatForm").addEventListener("submit",async e=>{
   button.disabled=true;
   $("chatInput").value="";
   addBubble(text,"user");
-  const reply=addBubble("","assistant");
-  let answer="";
+  const reply=addBubble("Yanıt hazırlanıyor...","assistant");
   try{
-    try{
     const data=await api("/api/chat",{message:text,history});
     const answer=String(data.answer||"").trim();
     if(!answer)throw new Error("Öğretmen şu anda yanıt oluşturamadı. Tekrar deneyebilirsin.");
