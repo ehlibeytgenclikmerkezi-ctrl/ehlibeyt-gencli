@@ -56,12 +56,65 @@ let history=[];
 function message(id,text,type=""){const el=$(id);el.textContent=text;el.className="notice"+(type?" "+type:"")}
 function showChat(user){$("authArea").style.display="none";$("chatArea").style.display="block";$("welcomeText").textContent="Hoş geldin, "+(user.nickname||"öğrenci")+" · "+(user.grade||"");}
 function showAuth(){$("authArea").style.display="grid";$("chatArea").style.display="none";}
-function addBubble(text,role){const el=document.createElement("div");el.className="bubble "+role;el.textContent=text;$("messages").appendChild(el);$("messages").scrollTop=$("messages").scrollHeight;}
+function addBubble(text,role){const el=document.createElement("div");el.className="bubble "+role;el.textContent=text;$("messages").appendChild(el);$("messages").scrollTop=$("messages").scrollHeight;return el;}
 async function api(path,body,auth=false){const headers={"Content-Type":"application/json"};if(auth&&token)headers.Authorization="Bearer "+token;const response=await fetch(API+path,{method:body?"POST":"GET",headers,body:body?JSON.stringify(body):undefined});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||"İşlem tamamlanamadı ("+response.status+").");return data;}
 $("registerForm").addEventListener("submit",async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;message("registerMessage","Hesap oluşturuluyor...");try{const data=await api("/api/register",{nickname:$("regNickname").value.trim(),grade:$("regGrade").value,password:$("regPassword").value});message("registerMessage",data.message||"Hesap oluşturuldu. Giriş yapabilirsin.","success");$("loginNickname").value=$("regNickname").value.trim();$("loginPassword").value="";$("regPassword").value="";}catch(err){message("registerMessage",err.message,"error")}finally{button.disabled=false;}});
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;message("loginMessage","Giriş yapılıyor...");try{const data=await api("/api/login",{nickname:$("loginNickname").value.trim(),password:$("loginPassword").value});token=data.token;sessionStorage.setItem("ehlibeyt_teacher_token",token);$("loginPassword").value="";history=[];$("messages").innerHTML="";addBubble("Merhaba! Hangi ders veya konu üzerinde çalışmak istersin?","assistant");showChat(data.user);}catch(err){message("loginMessage",err.message,"error")}finally{button.disabled=false;}});
 $("logoutButton").addEventListener("click",()=>{token="";sessionStorage.removeItem("ehlibeyt_teacher_token");history=[];showAuth();});
-$("chatForm").addEventListener("submit",async e=>{e.preventDefault();const text=$("chatInput").value.trim();if(!text)return;const button=$("sendButton");button.disabled=true;$("chatInput").value="";addBubble(text,"user");try{const data=await api("/api/chat",{message:text,history},true);addBubble(data.answer||"Yanıt alınamadı.","assistant");history.push({role:"user",content:text},{role:"assistant",content:data.answer||""});history=history.slice(-6);}catch(err){addBubble(err.message,"assistant");}finally{button.disabled=false;$("chatInput").focus();}});
+$("chatForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const text=$("chatInput").value.trim();
+  if(!text)return;
+  const button=$("sendButton");
+  button.disabled=true;
+  $("chatInput").value="";
+  addBubble(text,"user");
+  const reply=addBubble("","assistant");
+  let answer="";
+  try{
+    const response=await fetch(API+"/api/chat",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+      body:JSON.stringify({message:text,history})
+    });
+    if(!response.ok){
+      let data={};
+      try{data=await response.json()}catch{}
+      throw new Error(data.error||"Yanıt alınamadı ("+response.status+").");
+    }
+    if(!response.body)throw new Error("Canlı yanıt bağlantısı kurulamadı.");
+    const reader=response.body.getReader();
+    const decoder=new TextDecoder();
+    let buffer="";
+    function readFrame(frame){
+      const dataLine=frame.split("\n").filter(line=>line.startsWith("data:")).map(line=>line.slice(5).trim()).join("\n");
+      if(!dataLine||dataLine==="[DONE]")return;
+      try{
+        const item=JSON.parse(dataLine);
+        const piece=item.response||item.choices?.[0]?.delta?.content||item.delta||"";
+        if(piece){answer+=piece;reply.textContent=answer;$("messages").scrollTop=$("messages").scrollHeight;}
+      }catch{}
+    }
+    while(true){
+      const part=await reader.read();
+      if(part.done)break;
+      buffer+=decoder.decode(part.value,{stream:true});
+      const frames=buffer.split(/\r?\n\r?\n/);
+      buffer=frames.pop()||"";
+      for(const frame of frames)readFrame(frame);
+    }
+    buffer+=decoder.decode();
+    if(buffer.trim())readFrame(buffer);
+    if(!answer)throw new Error("Öğretmen şu anda yanıt oluşturamadı. Tekrar deneyebilirsin.");
+    history.push({role:"user",content:text},{role:"assistant",content:answer});
+    history=history.slice(-6);
+  }catch(err){
+    reply.textContent=err.message;
+  }finally{
+    button.disabled=false;
+    $("chatInput").focus();
+  }
+});
 $("year").textContent=new Date().getFullYear();
 if(token){api("/api/me",null,true).then(data=>showChat(data.user)).catch(()=>{token="";sessionStorage.removeItem("ehlibeyt_teacher_token");showAuth();});}else showAuth();
 </script>
