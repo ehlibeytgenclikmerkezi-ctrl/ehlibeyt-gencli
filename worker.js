@@ -44,7 +44,7 @@ async function passwordHash(password, salt) {
 }
 
 async function getUser(request, env) {
-  const token = (request.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "");
+  const token = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
   if (!token) return null;
   const tokenHash = await sha256(token);
   return await env.DB.prepare(
@@ -91,7 +91,7 @@ export default {
         if (nickname.length < 2 || password.length < 10) {
           return json({ error: "Takma ad en az 2 karakter, şifre en az 10 karakter olmalı." }, 400, cors);
         }
-        if (!/^[\\p{L}\\p{N}_ -]+$/u.test(nickname)) {
+        if (!/^[\p{L}\p{N}_ -]+$/u.test(nickname)) {
           return json({ error: "Takma ad yalnızca harf, rakam, boşluk, tire ve alt çizgi içerebilir." }, 400, cors);
         }
 
