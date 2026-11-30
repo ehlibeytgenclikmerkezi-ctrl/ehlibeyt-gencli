@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ehlibeytgenclikmerkezi-ctrl.github.io/ehlibeyt-gencli/sitemap.xml
