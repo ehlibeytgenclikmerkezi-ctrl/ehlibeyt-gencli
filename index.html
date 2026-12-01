@@ -32,6 +32,45 @@
     .more-details{margin:18px 0 0;padding:13px 16px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(255,255,255,.06);color:#e8f0eb}.more-details summary{cursor:pointer;color:var(--gold);font-weight:750}.more-details p{font-size:14px;margin:12px 0 0}
     @media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--green);padding:18px 24px 24px;flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.strip-grid{grid-template-columns:1fr;gap:14px}.cards{grid-template-columns:1fr 1fr}.media-panel{align-items:flex-start;flex-direction:column}.support-grid{grid-template-columns:1fr}section{padding:58px 0}}
     @media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.cards{grid-template-columns:1fr}.card{padding:21px}.media-panel{padding:25px}.nav{min-height:68px}.links{top:68px}}
+
+    /* Daha kompakt ana sayfa: içerikler korunur, dikey boşluklar azaltılır */
+    .hero{padding:58px 0}
+    section{padding:48px 0}
+    .strip-grid{padding:15px 0;gap:14px}
+    .section-head{margin-bottom:22px}
+    .card{padding:19px}
+    .media-panel{padding:25px}
+    .feedback{padding:42px 0}
+    .contact-box{padding:19px}
+    .actions{margin-top:20px;gap:9px}
+    .more-details{margin-top:12px}
+    @media(max-width:800px){
+      section{padding:40px 0}
+      .hero{padding:48px 0}
+      .strip-grid{padding:13px 0}
+      .media-panel{padding:22px}
+      .feedback{padding:34px 0}
+      .contact-grid{gap:24px}
+    }
+    @media(max-width:520px){
+      .hero{padding:38px 0}
+      h1{font-size:clamp(32px,9vw,42px);margin:12px 0}
+      .hero p{font-size:15px;margin-bottom:10px}
+      .actions{margin-top:16px}
+      .btn{padding:10px 13px;font-size:13px}
+      section{padding:32px 0}
+      .section-head{margin-bottom:17px}
+      .section-head h2,.about-copy h2{font-size:29px}
+      .card{padding:16px;border-radius:16px}
+      .card h3{font-size:16px;margin:12px 0 5px}
+      .card p{font-size:12px}
+      .event-card{gap:11px}
+      .event-date{min-width:48px}
+      .media-panel{padding:19px;border-radius:18px}
+      .media-panel h2{font-size:25px}
+      .feedback{padding:28px 0}
+      .contact-box{padding:16px}
+    }
   </style>
   <meta name="description" content="İstanbul Gaziosmanpaşa Ehlibeyt Gençlik Merkezi ve Ödev Evi. Eğitim, etüt, değerler eğitimi, atölyeler ve gençlik faaliyetleri hakkında bilgi alın.">
   <meta name="robots" content="index, follow, max-image-preview:large">
