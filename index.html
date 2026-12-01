@@ -33,6 +33,12 @@
     @media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--green);padding:18px 24px 24px;flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.strip-grid{grid-template-columns:1fr;gap:14px}.cards{grid-template-columns:1fr 1fr}.media-panel{align-items:flex-start;flex-direction:column}.support-grid{grid-template-columns:1fr}section{padding:58px 0}}
     @media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.cards{grid-template-columns:1fr}.card{padding:21px}.media-panel{padding:25px}.nav{min-height:68px}.links{top:68px}}
 
+    /* Galeri, Arena ve Geri Bildirim bölümlerini birbirine yaklaştır */
+    #medya,#arena,#geri-bildirim{padding-top:16px;padding-bottom:16px}
+    @media(max-width:800px){
+      #medya,#arena,#geri-bildirim{padding-top:12px;padding-bottom:12px}
+    }
+
     /* Daha kompakt ana sayfa: içerikler korunur, dikey boşluklar azaltılır */
     .hero{padding:58px 0}
     section{padding:48px 0}
