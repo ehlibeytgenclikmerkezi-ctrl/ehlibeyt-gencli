@@ -29,6 +29,7 @@
     .feedback{background:#f3f6f2;padding:68px 0}.feedback-layout{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.22fr);gap:34px;align-items:center}.feedback-intro{max-width:390px}.feedback-intro .section-head{margin:0}.feedback-intro .section-head h2{font-size:clamp(30px,3.4vw,42px)}.feedback-chip{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:9px 13px;border:1px solid #d6e2d8;border-radius:999px;background:#fff;color:var(--green2);font-size:12px;font-weight:750}.feedback-card{min-width:0;padding:16px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 38px rgba(23,50,36,.07)}.feedback-frame{display:block;width:100%;height:900px;border:0;border-radius:13px;background:white}.feedback-note{color:var(--muted);font-size:13px;margin:12px 4px 2px}.feedback-note a{color:var(--green2);font-weight:800;text-decoration:underline}@media(max-width:800px){.feedback-layout{grid-template-columns:1fr;gap:22px}.feedback-intro{max-width:650px}.feedback-card{padding:10px}.feedback-frame{height:900px}}
     .contact{background:#102d25;color:white}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}.contact h2{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:12px 0}.contact p{color:#d1e0d6}.contact-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:24px;border-radius:20px}.contact-line{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.13)}.contact-line:last-child{border:0}.contact-line small{display:block;color:#b9cec2;font-size:11px;text-transform:uppercase;letter-spacing:.1em}.contact-line strong,.contact-line a{display:block;margin-top:3px;color:white}
     footer{background:#0b211b;color:#b8c9bf;padding:22px 0;font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .more-details{margin:18px 0 0;padding:13px 16px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(255,255,255,.06);color:#e8f0eb}.more-details summary{cursor:pointer;color:var(--gold);font-weight:750}.more-details p{font-size:14px;margin:12px 0 0}
     @media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--green);padding:18px 24px 24px;flex-direction:column;align-items:flex-start}.links.open{display:flex}.menu{display:block}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.strip-grid{grid-template-columns:1fr;gap:14px}.cards{grid-template-columns:1fr 1fr}.media-panel{align-items:flex-start;flex-direction:column}.support-grid{grid-template-columns:1fr}section{padding:58px 0}}
     @media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.cards{grid-template-columns:1fr}.card{padding:21px}.media-panel{padding:25px}.nav{min-height:68px}.links{top:68px}}
   </style>
@@ -60,7 +61,7 @@
       <a href="genc-sanat-galerisi.html">🎨 Genç Sanat Galerisi</a>
       <a href="ders-gunleri.html">📅 Ders Günleri</a>
       <a href="ehlibeyt-ogretmen.html" style="color: var(--gold); font-weight: bold;">🤖 Ehlibeyt Öğretmen</a>
-      <a href="#geri-bildirim">Şikâyet & Öneri</a>
+      <a href="geri-bildirim.html">Şikâyet & Öneri</a>
       <a href="#iletisim">İletişim</a>
     </nav>
   </div>
@@ -71,8 +72,11 @@
     <div class="wrap hero-content">
       <span class="eyebrow">Ehlibeyt Gençlik Merkezi</span>
       <h1>Gençliğin güvenli, samimi ve donanımlı buluşma noktası.</h1>
-      <p><b>Biz kimiz ve ne yapıyoruz?</b> Ehlibeyt Gençlik Merkezi; gençlerimizin hem akademik başarılarını desteklemek hem de manevi, sosyal ve kültürel anlamda gelişimlerine katkı sunmak amacıyla kurulmuş ortak bir yaşam ve çalışma alanıdır.</p>
-      <p>Merkezimizde; sessiz ders çalışma ve etüt salonları, modern bilgisayarlarla donatılmış internet/araştırma laboratuvarı, gençlik sohbetleri, rehberlik hizmetleri ve sosyal etkinlikler düzenlenmektedir. Amacımız, gençlerimizin boş zamanlarını en verimli şekilde değerlendirebileceği sıcak bir yuva olmaktır.</p>
+      <p>Gençlerimizin akademik, manevi, sosyal ve kültürel gelişimlerini destekleyen; öğrenme, üretme ve paylaşma alanı.</p>
+      <details class="more-details"><summary>Merkezimiz hakkında daha fazla bilgi</summary>
+        <p><b>Biz kimiz ve ne yapıyoruz?</b> Ehlibeyt Gençlik Merkezi; gençlerimizin hem akademik başarılarını desteklemek hem de manevi, sosyal ve kültürel anlamda gelişimlerine katkı sunmak amacıyla kurulmuş ortak bir yaşam ve çalışma alanıdır.</p>
+        <p>Merkezimizde; sessiz ders çalışma ve etüt salonları, modern bilgisayarlarla donatılmış internet/araştırma laboratuvarı, gençlik sohbetleri, rehberlik hizmetleri ve sosyal etkinlikler düzenlenmektedir. Amacımız, gençlerimizin boş zamanlarını en verimli şekilde değerlendirebileceği sıcak bir yuva olmaktır.</p>
+      </details>
       <div class="actions">
         <a class="btn primary" href="galeri.html">📷 Fotoğraf Galerisini İncele</a>
         <a class="btn outline" href="genc-sanat-galerisi.html">🎨 Genç Sanat Galerisi</a>
@@ -142,18 +146,10 @@
   </section>
 
   <section class="feedback" id="geri-bildirim">
-    <div class="wrap feedback-layout">
-      <div class="feedback-intro">
-        <div class="section-head">
-          <span class="kicker">Görüşlerin Bizim İçin Değerli</span>
-          <h2>Şikâyet Et!<br>Önerini Sun!</h2>
-          <p>Ehlibeyt Gençlik Merkezi ve Ödev Evi'ni birlikte geliştirelim. Görüşünü anonim olarak da paylaşabilirsin.</p>
-        </div>
-        <span class="feedback-chip">🔒 İsim belirtmek zorunlu değil</span>
-      </div>
-      <div class="feedback-card">
-        <iframe class="feedback-frame" src="https://docs.google.com/forms/d/e/1FAIpQLScuy-x3PvSl5oVoLumFJT6KHHZzte7CcqdShmd_DT2QhUnbnQ/viewform?embedded=true" title="Ehlibeyt Gençlik Merkezi Şikâyet ve Öneri Formu" loading="lazy">Yükleniyor…</iframe>
-        <p class="feedback-note">Form açılmazsa <a href="https://docs.google.com/forms/d/e/1FAIpQLScuy-x3PvSl5oVoLumFJT6KHHZzte7CcqdShmd_DT2QhUnbnQ/viewform" target="_blank" rel="noopener">buraya dokunarak ayrı sayfada açabilirsin.</a></p>
+    <div class="wrap">
+      <div class="media-panel">
+        <div><span class="eyebrow">Görüşlerin Bizim İçin Değerli</span><h2>Şikâyet Et! Önerini Sun!</h2><p>Merkezimizi birlikte geliştirelim. Görüşünü anonim olarak paylaşabileceğin form ayrı sayfada açılır.</p></div>
+        <a class="btn primary" href="geri-bildirim.html">Geri Bildirim Formunu Aç ↗</a>
       </div>
     </div>
   </section>
