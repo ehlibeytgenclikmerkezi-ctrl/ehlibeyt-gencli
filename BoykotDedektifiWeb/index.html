@@ -9,7 +9,7 @@
 <h2>Barkod ile ürün sorgula</h2>
 <div class="filters"><input id="barcode" inputmode="numeric" placeholder="Barkod numarasını gir"><button id="lookup">Barkodu sorgula</button></div>
 <div class="actions"><button id="scan">📷 Kamerayla barkod tara</button><button id="refresh" class="secondary">↻ Marka listesini güncelle</button></div>
-<div class="video-wrap" id="videoWrap"><video id="video" playsinline muted></video><div class="actions"><button id="stopScan" class="secondary">Taramayı durdur</button></div></div>
+<div class="video-wrap" id="videoWrap"><div id="reader" style="width:100%;max-width:520px;margin:auto"></div><video id="video" playsinline muted style="display:none"></video><div class="actions"><button id="stopScan" class="secondary">Taramayı durdur</button></div></div>
 <div class="product" id="product"></div>
 <div class="muted" id="updateStatus">Marka listesi yükleniyor…</div>
 </section>
@@ -20,7 +20,7 @@
 </main>
 <script>
 const DB_URL='https://raw.githubusercontent.com/ehlibeytgenclikmerkezi-ctrl/ehlibeyt-gencli/main/BoykotDedektifiAndroid/app/src/main/assets/brands.json';
-let db={brands:[]},stream=null,scanActive=false,detector=null;
+let db={brands:[]},stream=null,scanActive=false,detector=null,html5Scanner=null;
 const $=id=>document.getElementById(id);
 function norm(s){return String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'').trim()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -32,9 +32,31 @@ function showProduct(p,code){const box=$('product');box.classList.add('show');if
 async function lookup(code){code=String(code||$('barcode').value).replace(/\D/g,'');if(code.length<8||code.length>14){$('product').classList.add('show');$('product').textContent='Geçerli bir barkod numarası girin.';return}$('barcode').value=code;$('product').classList.add('show');$('product').textContent='Ürün bilgisi sorgulanıyor…';if(window.Android&&typeof Android.lookupBarcode==='function'){Android.lookupBarcode(code);return}try{const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,brands,quantity,image_url');const d=await r.json();showProduct(d.status===1?d.product:null,code)}catch(e){$('product').textContent='Ürün servisine ulaşılamadı. İnternet bağlantısını kontrol edin.'}}
 window.onNativeBarcode=code=>lookup(code);window.onBrandData=raw=>{try{const d=JSON.parse(raw);if(!Array.isArray(d.brands))throw Error('bad data');db=d;render();$('updateStatus').textContent='Liste sunucudan güncellendi · Veri kontrol tarihi: '+(d.checkedAt||'belirtilmemiş')+' · Kaynak rehber: '+(d.sourcePublished||'');}catch(e){$('updateStatus').textContent='Çevrim içi liste alınamadı; kayıtlı liste gösteriliyor.';}};
 window.onProductData=raw=>{try{const d=JSON.parse(raw);showProduct(d.status===1?d.product:null,$('barcode').value)}catch(e){$('product').textContent='Ürün yanıtı okunamadı.'}};
-async function startScan(){if(window.Android&&typeof Android.scanBarcode==='function'){Android.scanBarcode();return}if(!('BarcodeDetector'in window)||!navigator.mediaDevices?.getUserMedia){$('product').classList.add('show');$('product').textContent='Bu tarayıcı kamera ile barkod okumayı desteklemiyor. Barkod numarasını elle girebilirsiniz.';return}try{detector=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}});$('video').srcObject=stream;$('videoWrap').style.display='block';await $('video').play();scanActive=true;scanFrame()}catch(e){$('product').classList.add('show');$('product').textContent='Kamera açılamadı. Tarayıcı kamera iznini kontrol edin veya barkodu elle girin.'}}
-async function scanFrame(){if(!scanActive)return;try{const codes=await detector.detect($('video'));if(codes.length){stopScan();lookup(codes[0].rawValue);return}}catch(e){}requestAnimationFrame(scanFrame)}
-function stopScan(){scanActive=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('videoWrap').style.display='none'}
+async function startScan(){
+ if(window.Android&&typeof Android.scanBarcode==='function'){Android.scanBarcode();return}
+ $('product').classList.remove('show');$('videoWrap').style.display='block';
+ if(!window.isSecureContext){$('videoWrap').style.display='none';$('product').classList.add('show');$('product').textContent='Kamera kullanımı için uygulamayı HTTPS üzerinden açın. Barkod numarasını elle de girebilirsiniz.';return}
+ if(typeof Html5Qrcode==='undefined'){$('videoWrap').style.display='none';$('product').classList.add('show');$('product').textContent='Kamera tarama bileşeni yüklenemedi. İnternet bağlantınızı kontrol edin veya barkodu elle girin.';return}
+ try{
+  html5Scanner=new Html5Qrcode('reader',{verbose:false});
+  const config={fps:10,qrbox:{width:260,height:130},aspectRatio:1.777};
+  const cameras=await Html5Qrcode.getCameras();
+  const back=cameras.find(c=>/back|rear|environment|arka/i.test(c.label));
+  const camera=back?back.id:(cameras[0]&&cameras[0].id);
+  if(!camera)throw new Error('Kamera bulunamadı');
+  await html5Scanner.start(camera,config,(decodedText)=>{
+    if(!scanActive){scanActive=true;return}
+    scanActive=false;stopScan();lookup(decodedText);
+  },()=>{});
+  scanActive=true;
+ }catch(e){
+  $('videoWrap').style.display='none';
+  $('product').classList.add('show');
+  $('product').textContent='Kamera açılamadı. Tarayıcı kamera iznini, HTTPS bağlantısını ve başka uygulamaların kamerayı kullanmadığını kontrol edin. Barkodu elle de girebilirsiniz.';
+  if(html5Scanner){try{await html5Scanner.clear()}catch(_){}html5Scanner=null}
+ }
+}
+async function stopScan(){scanActive=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(html5Scanner){try{if(html5Scanner.isScanning)await html5Scanner.stop();await html5Scanner.clear()}catch(_){}html5Scanner=null}$('reader').innerHTML='';$('videoWrap').style.display='none'}
 $('lookup').onclick=()=>lookup();$('scan').onclick=startScan;$('stopScan').onclick=stopScan;$('refresh').onclick=refreshDB;$('q').oninput=render;$('filter').onchange=render;
 loadLocal().then(refreshDB);
 </script></body></html>
