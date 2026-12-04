@@ -80,6 +80,28 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.months{
  #monthCalendar .weekday{font-size:9px}
 }
 
+
+/* Compact calendar sizing for desktop and mobile */
+#monthCalendar{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:100%;margin:12px auto 0}
+#monthCalendar .month{border-radius:10px}
+#monthCalendar .month h3{font-size:13px;padding:5px 7px}
+#monthCalendar .monthgrid{padding:4px;gap:1px}
+#monthCalendar .weekday{font-size:9px;padding:2px 0}
+#monthCalendar .daycell{height:24px;font-size:11px;border-radius:4px}
+#monthCalendar .daycell.passed .tick{font-size:9px}
+#monthCalendar .daycell.special{box-shadow:inset 0 -2px 0 var(--gold)}
+@media(max-width:760px){
+ #monthCalendar{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #monthCalendar .month h3{font-size:12px;padding:5px}
+ #monthCalendar .monthgrid{padding:3px;gap:1px}
+ #monthCalendar .weekday{font-size:8px;padding:2px 0}
+ #monthCalendar .daycell{height:21px;font-size:10px}
+}
+@media(max-width:360px){
+ #monthCalendar .daycell{height:18px;font-size:9px}
+ #monthCalendar .weekday{font-size:7px}
+}
+
 </style>
 </head>
 <body>
