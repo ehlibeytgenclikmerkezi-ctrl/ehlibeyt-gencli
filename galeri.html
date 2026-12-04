@@ -53,7 +53,23 @@
 
     footer{background:#0b211b;color:#b8c9bf;padding:22px 0;font-size:12px;margin-top:40px}
     .footer-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-  </style>
+  
+/* Galeri genel tasarım sistemi */
+body{background:linear-gradient(180deg,#fbfcfa,#f6f9f6)}
+header{box-shadow:0 8px 26px rgba(8,32,23,.10)}
+.album-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.album-card:hover{transform:translateY(-5px);border-color:#c5d7ca;box-shadow:0 18px 38px rgba(23,50,36,.10)}
+.album-thumb img{transition:transform .45s ease}
+.album-card:hover .album-thumb img{transform:scale(1.035)}
+.toolbar{gap:14px;flex-wrap:wrap}
+.photos-grid{gap:18px}
+.photo-item{background:#edf3ee;transition:transform .22s ease,box-shadow .22s ease}
+.photo-item:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(23,50,36,.12)}
+.btn:focus-visible,.album-card:focus-visible,.photo-item:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:560px){.page-header{padding:38px 0}.albums-grid{gap:16px}.album-info{padding:17px}.photos-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo-item{height:145px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+</style>
   <meta name="description" content="Ehlibeyt Gençlik Merkezi ve Ödev Evi'nin atölye, gezi, eğitim ve sosyal etkinliklerinden fotoğrafları inceleyin.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://ehlibeytgenclikmerkezi-ctrl.github.io/ehlibeyt-gencli/galeri.html">
