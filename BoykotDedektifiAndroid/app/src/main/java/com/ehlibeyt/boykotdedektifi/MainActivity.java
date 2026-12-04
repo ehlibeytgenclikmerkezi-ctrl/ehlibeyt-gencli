@@ -4,180 +4,385 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
-import android.webkit.JavascriptInterface;
-import android.webkit.WebSettings;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
-import android.widget.Toast;
-
+import android.view.Gravity;
+import android.view.View;
+import android.widget.*;
 import com.journeyapps.barcodescanner.CaptureActivity;
 import com.google.zxing.integration.android.IntentIntegrator;
 import com.google.zxing.integration.android.IntentResult;
-
+import org.json.JSONArray;
 import org.json.JSONObject;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
     private static final int CAMERA_PERMISSION_REQUEST = 410;
-    private WebView web;
-    private boolean scannerPending = false;
+    private static final int GREEN = Color.rgb(18,61,46);
+    private static final int GREEN2 = Color.rgb(27,90,67);
+    private static final int GOLD = Color.rgb(198,166,90);
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ArrayList<JSONObject> brands = new ArrayList<>();
+    private LinearLayout root, brandList;
+    private EditText barcodeInput, searchInput;
+    private Spinner filterSpinner;
+    private TextView statusText, resultText, countText;
+    private String currentFilter = "Tüm sınıflar";
+    private boolean scannerPending = false;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        web = new WebView(this);
-        WebSettings settings = web.getSettings();
-        settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
-        settings.setAllowFileAccess(true);
-        web.setWebViewClient(new WebViewClient());
-        web.addJavascriptInterface(new AppBridge(), "Android");
-        web.setBackgroundColor(0xFFF6F4EC);
-        setContentView(web);
-        web.loadUrl("file:///android_asset/index.html");
+        getWindow().setStatusBarColor(GREEN);
+        getWindow().setNavigationBarColor(GREEN);
+        buildNativeScreen();
+        loadLocalBrands();
+        refreshBrands(false);
     }
 
-    private void launchBarcodeScanner() {
-        if (isFinishing() || isDestroyed()) return;
+    private int dp(float v) { return (int)(v * getResources().getDisplayMetrics().density + 0.5f); }
+
+    private GradientDrawable shape(int color, int stroke, int radius) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(color);
+        d.setCornerRadius(dp(radius));
+        if (stroke != 0) d.setStroke(dp(1), stroke);
+        return d;
+    }
+
+    private TextView text(String value, int size, int color, boolean bold) {
+        TextView t = new TextView(this);
+        t.setText(value);
+        t.setTextSize(size);
+        t.setTextColor(color);
+        if (bold) t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        return t;
+    }
+
+    private LinearLayout column() {
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.VERTICAL);
+        return l;
+    }
+
+    private LinearLayout row() {
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.HORIZONTAL);
+        l.setGravity(Gravity.CENTER_VERTICAL);
+        return l;
+    }
+
+    private LinearLayout.LayoutParams lp(int w, int h) {
+        return new LinearLayout.LayoutParams(w < 0 ? w : dp(w), h < 0 ? h : dp(h));
+    }
+
+    private void buildNativeScreen() {
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        root = column();
+        root.setBackgroundColor(Color.rgb(246,244,236));
+        scroll.addView(root);
+        setContentView(scroll);
+
+        LinearLayout header = column();
+        header.setPadding(dp(20), dp(22), dp(20), dp(24));
+        header.setBackground(shape(GREEN, GOLD, 0));
+        TextView logo = text("⌕", 42, Color.WHITE, true);
+        logo.setGravity(Gravity.CENTER);
+        logo.setBackground(shape(GOLD, 0, 50));
+        header.addView(logo, lp(62,62));
+        TextView title = text("BOYKOT DEDEKTİFİ", 14, Color.rgb(241,217,149), true);
+        title.setPadding(0, dp(12), 0, 0);
+        header.addView(title);
+        TextView subtitle = text("Ürünü tara, kaynağı incele.", 25, Color.WHITE, true);
+        subtitle.setPadding(0, dp(4), 0, 0);
+        header.addView(subtitle);
+        TextView desc = text("Marka arama · Barkod okuma · Kaynak temelli değerlendirme", 13, Color.rgb(230,239,233), false);
+        desc.setPadding(0, dp(5), 0, 0);
+        header.addView(desc);
+        root.addView(header, lp(-1,-2));
+
+        LinearLayout content = column();
+        content.setPadding(dp(14), dp(15), dp(14), dp(28));
+        root.addView(content, lp(-1,-2));
+
+        LinearLayout scanCard = card();
+        content.addView(scanCard, lp(-1,-2));
+        scanCard.addView(text("BARKOD İLE ÜRÜN SORGULA", 16, GREEN, true));
+        barcodeInput = edit("Barkod numarasını gir", true);
+        LinearLayout.LayoutParams inputLp = lp(-1,50);
+        inputLp.topMargin = dp(12);
+        scanCard.addView(barcodeInput, inputLp);
+        LinearLayout buttons = row();
+        LinearLayout.LayoutParams buttonsLp = lp(-1,48); buttonsLp.topMargin = dp(10);
+        scanCard.addView(buttons, buttonsLp);
+        Button scan = button("Kamerayla tara");
+        Button lookup = button("Barkodu sorgula");
+        buttons.addView(scan, new LinearLayout.LayoutParams(0, dp(46), 1));
+        LinearLayout.LayoutParams gap = lp(8,1);
+        View spacer = new View(this); buttons.addView(spacer,gap);
+        buttons.addView(lookup, new LinearLayout.LayoutParams(0, dp(46), 1));
+        scan.setOnClickListener(v -> requestScanner());
+        lookup.setOnClickListener(v -> lookupBarcode(barcodeInput.getText().toString()));
+        Button refresh = button("Marka listesini güncelle");
+        refresh.setBackground(shape(Color.rgb(238,232,215), 0, 12));
+        refresh.setTextColor(GREEN);
+        LinearLayout.LayoutParams refreshLp = lp(-1,44); refreshLp.topMargin = dp(8);
+        scanCard.addView(refresh, refreshLp);
+        refresh.setOnClickListener(v -> refreshBrands(true));
+        statusText = text("Marka listesi yükleniyor…", 12, Color.DKGRAY, false);
+        statusText.setPadding(0, dp(10), 0, 0);
+        scanCard.addView(statusText);
+        resultText = text("", 13, GREEN, false);
+        resultText.setPadding(dp(11), dp(10), dp(11), dp(10));
+        resultText.setBackground(shape(Color.rgb(250,249,244), Color.rgb(228,223,207), 12));
+        resultText.setVisibility(View.GONE);
+        LinearLayout.LayoutParams resultLp = lp(-1,-2); resultLp.topMargin = dp(10);
+        scanCard.addView(resultText,resultLp);
+
+        LinearLayout searchCard = card();
+        LinearLayout.LayoutParams searchCardLp = lp(-1,-2); searchCardLp.topMargin = dp(12);
+        content.addView(searchCard,searchCardLp);
+        searchCard.addView(text("MARKA ARA",16,GREEN,true));
+        searchInput = edit("Marka adı veya kategori", false);
+        LinearLayout.LayoutParams searchLp = lp(-1,48); searchLp.topMargin = dp(10);
+        searchCard.addView(searchInput,searchLp);
+        filterSpinner = new Spinner(this);
+        String[] options = {"Tüm sınıflar","Öncelikli boykot hedefi","Desteklenen toplumsal kampanya","Baskı hedefi"};
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, options);
+        filterSpinner.setAdapter(adapter);
+        LinearLayout.LayoutParams spinnerLp = lp(-1,48); spinnerLp.topMargin = dp(7);
+        searchCard.addView(filterSpinner,spinnerLp);
+        countText = text("",12,Color.DKGRAY,false);
+        countText.setPadding(0,dp(8),0,0);
+        searchCard.addView(countText);
+        brandList = column();
+        LinearLayout.LayoutParams listLp = lp(-1,-2); listLp.topMargin = dp(10);
+        content.addView(brandList,listLp);
+
+        LinearLayout sourceCard = card();
+        LinearLayout.LayoutParams sourceLp = lp(-1,-2); sourceLp.topMargin = dp(12);
+        content.addView(sourceCard,sourceLp);
+        sourceCard.addView(text("KAYNAKLARI İNCELE",16,GREEN,true));
+        addLink(sourceCard,"BDS Movement resmî sitesi","https://bdsmovement.net/");
+        addLink(sourceCard,"Boykotmu – marka ve barkod envanteri","https://boykotmu.com/envanter");
+        addLink(sourceCard,"Open Food Facts ürün verileri","https://openfoodfacts.org/");
+        TextView notice = text("Bilgilendirme: Bu uygulamadaki sınıflar BDS Movement'ın 30 Kasım 2024 tarihli rehberine dayanır. Kategoriler birbirinden farklıdır. Listede bulunmamak, bir markanın kesin olarak boykot dışı olduğu anlamına gelmez. Ürün verileri topluluk katkılıdır ve eksik olabilir.",12,Color.rgb(102,80,31),false);
+        notice.setPadding(dp(12),dp(12),dp(12),dp(12));
+        notice.setBackground(shape(Color.rgb(251,245,230),Color.rgb(232,217,180),12));
+        LinearLayout.LayoutParams noticeLp=lp(-1,-2);noticeLp.topMargin=dp(12);
+        content.addView(notice,noticeLp);
+
+        searchInput.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s,int st,int c,int a){}
+            public void onTextChanged(CharSequence s,int st,int before,int count){ renderBrands(); }
+            public void afterTextChanged(android.text.Editable e){}
+        });
+        filterSpinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener(){
+            public void onItemSelected(android.widget.AdapterView<?> p,View v,int pos,long id){currentFilter=options[pos];renderBrands();}
+            public void onNothingSelected(android.widget.AdapterView<?> p){}
+        });
+    }
+
+    private LinearLayout card() {
+        LinearLayout c = column();
+        c.setPadding(dp(14),dp(14),dp(14),dp(14));
+        c.setBackground(shape(Color.WHITE,Color.rgb(228,223,207),16));
+        return c;
+    }
+
+    private EditText edit(String hint, boolean numeric) {
+        EditText e = new EditText(this);
+        e.setSingleLine(true);
+        e.setTextSize(14);
+        e.setHint(hint);
+        e.setPadding(dp(12),0,dp(12),0);
+        e.setBackground(shape(Color.WHITE,Color.rgb(217,211,194),11));
+        if(numeric) e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        return e;
+    }
+
+    private Button button(String label) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setTextSize(12);
+        b.setAllCaps(false);
+        b.setTextColor(Color.WHITE);
+        b.setPadding(dp(5),0,dp(5),0);
+        b.setBackground(shape(GREEN2,0,12));
+        return b;
+    }
+
+    private void addLink(LinearLayout parent,String label,String url) {
+        TextView t=text("↗  "+label,14,GREEN2,true);
+        t.setPadding(0,dp(12),0,dp(4));
+        t.setOnClickListener(v->{try{startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse(url)));}catch(Exception ignored){}});
+        parent.addView(t);
+    }
+
+    private void loadLocalBrands() {
         try {
-            IntentIntegrator scan = new IntentIntegrator(this);
-            scan.setCaptureActivity(CaptureActivity.class);
-            scan.setDesiredBarcodeFormats(IntentIntegrator.ALL_CODE_TYPES);
-            scan.setPrompt("Ürün barkodunu kameraya gösterin");
-            scan.setCameraId(0);
-            scan.setBeepEnabled(false);
-            scan.setBarcodeImageEnabled(false);
-            scan.setOrientationLocked(false);
-            scan.initiateScan();
-        } catch (Exception e) {
-            scannerPending = false;
-            Toast.makeText(this, "Barkod kamerası açılamadı. Telefonun kamera iznini ve uygulama güncelliğini kontrol edin.", Toast.LENGTH_LONG).show();
+            String json=readStream(getAssets().open("brands.json"));
+            parseBrands(json);
+            statusText.setText("Cihazdaki kayıtlı marka listesi yüklendi.");
+        } catch(Exception e) { statusText.setText("Kayıtlı marka listesi açılamadı."); }
+    }
+
+    private String readStream(InputStream in) throws Exception {
+        ByteArrayOutputStream out=new ByteArrayOutputStream();
+        byte[] buffer=new byte[4096]; int n;
+        while((n=in.read(buffer))!=-1) out.write(buffer,0,n);
+        in.close();
+        return out.toString("UTF-8");
+    }
+
+    private void parseBrands(String raw) throws Exception {
+        JSONObject data=new JSONObject(raw);
+        JSONArray arr=data.optJSONArray("brands");
+        brands.clear();
+        if(arr!=null) for(int i=0;i<arr.length();i++) brands.add(arr.getJSONObject(i));
+        renderBrands();
+    }
+
+    private void refreshBrands(boolean showMessage) {
+        if(showMessage) statusText.setText("Güncel marka listesi kontrol ediliyor…");
+        executor.execute(()->{
+            HttpURLConnection c=null;
+            try{
+                URL url=new URL("https://raw.githubusercontent.com/ehlibeytgenclikmerkezi-ctrl/ehlibeyt-gencli/main/BoykotDedektifiAndroid/app/src/main/assets/brands.json");
+                c=(HttpURLConnection)url.openConnection();c.setConnectTimeout(12000);c.setReadTimeout(12000);
+                c.setRequestProperty("User-Agent","BoykotDedektifi/1.4");
+                String body=readStream(c.getInputStream());
+                JSONObject parsed=new JSONObject(body);
+                runOnUiThread(()->{
+                    try{parseBrands(body);getPreferences(MODE_PRIVATE).edit().putString("brands",body).apply();statusText.setText("Marka listesi sunucudan güncellendi · "+parsed.optString("checkedAt",""));}catch(Exception ignored){}
+                });
+            }catch(Exception e){
+                runOnUiThread(()->{
+                    String cached=getPreferences(MODE_PRIVATE).getString("brands",null);
+                    if(cached!=null)try{parseBrands(cached);}catch(Exception ignored){}
+                    statusText.setText("Çevrim içi güncelleme yapılamadı. Cihazdaki kayıtlı liste kullanılıyor.");
+                });
+            }finally{if(c!=null)c.disconnect();}
+        });
+    }
+
+    private String norm(String s) {
+        return (s==null?"":s).toLowerCase(new java.util.Locale("tr","TR")).replace("ı","i").replace("ş","s").replace("ğ","g").replace("ü","u").replace("ö","o").replace("ç","c").replaceAll("[^a-z0-9]","");
+    }
+
+    private void renderBrands() {
+        if(brandList==null)return;
+        brandList.removeAllViews();
+        String term=norm(searchInput==null?"":searchInput.getText().toString());
+        int shown=0;
+        for(JSONObject b:brands){
+            String name=b.optString("name"),category=b.optString("category"),status=b.optString("status");
+            if(!currentFilter.equals("Tüm sınıflar")&&!currentFilter.equals(status))continue;
+            JSONArray aliases=b.optJSONArray("aliases");
+            String all=name+" "+category;
+            if(aliases!=null)for(int i=0;i<aliases.length();i++)all+=" "+aliases.optString(i);
+            if(!term.isEmpty()&&!norm(all).contains(term))continue;
+            LinearLayout item=column();
+            item.setPadding(dp(13),dp(12),dp(13),dp(12));
+            item.setBackground(shape(Color.WHITE,Color.rgb(228,223,207),13));
+            LinearLayout.LayoutParams itemLp=lp(-1,-2);itemLp.bottomMargin=dp(8);
+            brandList.addView(item,itemLp);
+            item.addView(text(name,15,Color.rgb(32,49,39),true));
+            TextView badge=text(status,11,Color.rgb(96,75,29),true);
+            badge.setPadding(dp(8),dp(5),dp(8),dp(5));
+            badge.setBackground(shape(Color.rgb(242,234,212),0,20));
+            LinearLayout.LayoutParams badgeLp=lp(-2,-2);badgeLp.topMargin=dp(7);
+            item.addView(badge,badgeLp);
+            item.addView(text(category+" · "+b.optString("source"),11,Color.DKGRAY,false));
+            shown++;
         }
+        countText.setText(shown+" kayıt gösteriliyor");
+        if(shown==0)brandList.addView(text("Eşleşme bulunamadı.",13,Color.DKGRAY,false));
+    }
+
+    private JSONObject findBrand(String brand) {
+        String n=norm(brand);
+        if(n.isEmpty())return null;
+        for(JSONObject b:brands){
+            JSONArray a=b.optJSONArray("aliases");
+            if(a!=null)for(int i=0;i<a.length();i++)if(n.equals(norm(a.optString(i))))return b;
+            if(n.equals(norm(b.optString("name"))))return b;
+        }
+        return null;
+    }
+
+    private void lookupBarcode(String rawCode) {
+        String code=rawCode==null?"":rawCode.replaceAll("\\D","");
+        if(code.length()<8||code.length()>14){showResult("Geçerli bir barkod numarası girin.");return;}
+        barcodeInput.setText(code);
+        showResult("Ürün bilgisi sorgulanıyor…");
+        executor.execute(()->{
+            HttpURLConnection c=null;
+            try{
+                URL url=new URL("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields=product_name,brands,quantity");
+                c=(HttpURLConnection)url.openConnection();c.setConnectTimeout(12000);c.setReadTimeout(12000);
+                c.setRequestProperty("User-Agent","BoykotDedektifi/1.4 (Android app)");
+                JSONObject data=new JSONObject(readStream(c.getInputStream()));
+                runOnUiThread(()->{
+                    if(data.optInt("status")!=1){showResult("Bu barkod Open Food Facts kayıtlarında bulunamadı. Marka adını ayrıca arayabilirsiniz.");return;}
+                    JSONObject p=data.optJSONObject("product");
+                    String name=p==null?"Ürün adı yok":p.optString("product_name","Ürün adı bulunamadı");
+                    String brand=p==null?"":p.optString("brands","");
+                    JSONObject match=findBrand(brand);
+                    String msg="Ürün: "+name+"\nMarka: "+(brand.isEmpty()?"Belirtilmemiş":brand)+"\nBarkod: "+code+"\n";
+                    if(match!=null)msg+="Kaynak sınıfı: "+match.optString("status")+"\nEşleşen kayıt: "+match.optString("name")+"\nKaynak: "+match.optString("source");
+                    else msg+="Bu kaynak kaydında marka eşleşmesi yok. Bu, markanın kesin olarak boykot dışı olduğu anlamına gelmez.";
+                    showResult(msg);
+                });
+            }catch(Exception e){runOnUiThread(()->showResult("Ürün servisine ulaşılamadı. İnternet bağlantısını kontrol edin veya marka adını arayın."));}
+            finally{if(c!=null)c.disconnect();}
+        });
+    }
+
+    private void showResult(String message) {
+        resultText.setText(message);
+        resultText.setVisibility(View.VISIBLE);
     }
 
     private void requestScanner() {
-        if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-            scannerPending = false;
-            launchBarcodeScanner();
-        } else {
-            scannerPending = true;
-            requestPermissions(new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_REQUEST);
+        if(checkSelfPermission(Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED){launchScanner();}
+        else{scannerPending=true;requestPermissions(new String[]{Manifest.permission.CAMERA},CAMERA_PERMISSION_REQUEST);}
+    }
+
+    private void launchScanner() {
+        try{
+            IntentIntegrator scan=new IntentIntegrator(this);
+            scan.setCaptureActivity(CaptureActivity.class);
+            scan.setDesiredBarcodeFormats(IntentIntegrator.ALL_CODE_TYPES);
+            scan.setPrompt("Ürün barkodunu kameraya gösterin");
+            scan.setCameraId(0);scan.setBeepEnabled(false);scan.setBarcodeImageEnabled(false);scan.setOrientationLocked(false);
+            scan.initiateScan();
+        }catch(Exception e){Toast.makeText(this,"Barkod kamerası açılamadı.",Toast.LENGTH_LONG).show();}
+    }
+
+    @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode,permissions,grantResults);
+        if(requestCode==CAMERA_PERMISSION_REQUEST){
+            boolean granted=grantResults.length>0&&grantResults[0]==PackageManager.PERMISSION_GRANTED;
+            scannerPending=false;
+            if(granted)launchScanner();
+            else Toast.makeText(this,"Barkod taramak için kamera izni gereklidir.",Toast.LENGTH_LONG).show();
         }
     }
 
-    private class AppBridge {
-        @JavascriptInterface public void scanBarcode() {
-            runOnUiThread(() -> requestScanner());
-        }
-
-        @JavascriptInterface public void refreshBrands() {
-            executor.execute(() -> {
-                HttpURLConnection connection = null;
-                String response = null;
-                try {
-                    URL url = new URL("https://raw.githubusercontent.com/ehlibeytgenclikmerkezi-ctrl/ehlibeyt-gencli/main/BoykotDedektifiAndroid/app/src/main/assets/brands.json");
-                    connection = (HttpURLConnection) url.openConnection();
-                    connection.setRequestMethod("GET");
-                    connection.setConnectTimeout(12000);
-                    connection.setReadTimeout(12000);
-                    connection.setRequestProperty("User-Agent", "BoykotDedektifi/1.3");
-                    try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
-                        StringBuilder body = new StringBuilder();
-                        String line;
-                        while ((line = reader.readLine()) != null) body.append(line);
-                        response = body.toString();
-                    }
-                } catch (Exception ignored) {
-                    response = null;
-                } finally {
-                    if (connection != null) connection.disconnect();
-                }
-                final String result = response;
-                runOnUiThread(() -> {
-                    if (web == null) return;
-                    if (result == null) {
-                        web.evaluateJavascript("document.getElementById('updateStatus').textContent='Çevrim içi liste alınamadı; kayıtlı liste gösteriliyor.';", null);
-                    } else {
-                        web.evaluateJavascript("window.onBrandData(" + JSONObject.quote(result) + ");", null);
-                    }
-                });
-            });
-        }
-
-        @JavascriptInterface public void lookupBarcode(String code) {
-            if (code == null || !code.matches("[0-9]{8,14}")) {
-                runOnUiThread(() -> { if (web != null) web.evaluateJavascript("document.getElementById('product').textContent='Geçersiz barkod.';", null); });
-                return;
-            }
-            executor.execute(() -> {
-                HttpURLConnection connection = null;
-                String response = "{\"status\":0}";
-                try {
-                    URL url = new URL("https://world.openfoodfacts.org/api/v2/product/" + code + ".json?fields=product_name,brands,quantity,image_url");
-                    connection = (HttpURLConnection) url.openConnection();
-                    connection.setRequestMethod("GET");
-                    connection.setConnectTimeout(12000);
-                    connection.setReadTimeout(12000);
-                    connection.setRequestProperty("User-Agent", "BoykotDedektifi/1.3 (Android app)");
-                    try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
-                        StringBuilder body = new StringBuilder();
-                        String line;
-                        while ((line = reader.readLine()) != null) body.append(line);
-                        response = body.toString();
-                    }
-                } catch (Exception ignored) {
-                    response = "{\"status\":0}";
-                } finally {
-                    if (connection != null) connection.disconnect();
-                }
-                final String result = response;
-                runOnUiThread(() -> {
-                    if (web == null) return;
-                    try {
-                        web.evaluateJavascript("window.onProductData(" + JSONObject.quote(result) + ");", null);
-                    } catch (Exception e) {
-                        Toast.makeText(MainActivity.this, "Ürün bilgisi alınamadı", Toast.LENGTH_SHORT).show();
-                    }
-                });
-            });
-        }
+    @Override protected void onActivityResult(int requestCode,int resultCode,Intent data) {
+        super.onActivityResult(requestCode,resultCode,data);
+        IntentResult result=IntentIntegrator.parseActivityResult(requestCode,resultCode,data);
+        if(result!=null&&result.getContents()!=null)lookupBarcode(result.getContents());
     }
 
-    @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == CAMERA_PERMISSION_REQUEST) {
-            boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
-            if (granted && scannerPending) {
-                scannerPending = false;
-                launchBarcodeScanner();
-            } else {
-                scannerPending = false;
-                Toast.makeText(this, "Barkod taramak için kamera izni gereklidir. Barkodu elle de girebilirsiniz.", Toast.LENGTH_LONG).show();
-            }
-        }
-    }
-
-    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        IntentResult result = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
-        if (result != null && result.getContents() != null && web != null) {
-            web.evaluateJavascript("window.onNativeBarcode(" + JSONObject.quote(result.getContents()) + ");", null);
-        }
-    }
-
-    @Override protected void onDestroy() {
-        executor.shutdownNow();
-        if (web != null) {
-            web.destroy();
-            web = null;
-        }
-        super.onDestroy();
-    }
+    @Override protected void onDestroy(){executor.shutdownNow();super.onDestroy();}
 }
