@@ -77,7 +77,31 @@
       .feedback{padding:28px 0}
       .contact-box{padding:16px}
     }
-  </style>
+  
+/* Kurumsal görsel iyileştirmeler — içerik ve mevcut bağlantılar korunur */
+:root{--green:#12372d;--green2:#1d5141;--mint:#eaf2ec;--gold:#d8b66c;--ink:#17251f;--muted:#617068;--line:#dce6de}
+body{background:linear-gradient(180deg,#fbfcfa 0%,#f7faf7 100%)}
+header{box-shadow:0 8px 28px rgba(8,32,23,.10)}
+.brand{line-height:1.35}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 82% 18%,rgba(65,132,99,.38),transparent 34%),linear-gradient(128deg,#0d2921 0%,#174738 56%,#1d5141 100%);background-size:150% 150%;animation:heroAtmosphere 18s ease-in-out infinite alternate}
+.hero:before{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(216,182,108,.16);border-radius:50%;right:-120px;top:-155px;box-shadow:0 0 0 35px rgba(216,182,108,.035),0 0 0 75px rgba(216,182,108,.025);pointer-events:none}
+.hero-content{position:relative;z-index:1}
+.hero p{max-width:680px}
+.btn{box-shadow:0 5px 14px rgba(7,30,20,.08);will-change:transform}
+.primary{box-shadow:0 8px 22px rgba(216,182,108,.16)}
+.card{transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease}
+.card:hover{transform:translateY(-4px);border-color:#c4d5c8;box-shadow:0 16px 36px rgba(23,50,36,.08)}
+.strip-icon{box-shadow:0 4px 12px rgba(23,50,36,.045)}
+.media-panel{position:relative;overflow:hidden;background:linear-gradient(120deg,#102d25,#1b4a39 70%,#20523f)}
+.media-panel:after{content:"";position:absolute;width:220px;height:220px;border:1px solid rgba(216,182,108,.16);border-radius:50%;right:-85px;top:-105px;pointer-events:none}
+.media-panel>*{position:relative;z-index:1}
+.contact-box{box-shadow:0 15px 38px rgba(0,0,0,.12)}
+:focus-visible{outline:3px solid #d8b66c!important;outline-offset:3px}
+@keyframes heroAtmosphere{from{background-position:0% 40%}to{background-position:100% 60%}}
+@media(max-width:800px){.links.open{box-shadow:0 18px 25px rgba(0,0,0,.16);border-top:1px solid rgba(255,255,255,.12)}.hero:before{width:230px;height:230px;right:-120px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+</style>
   <meta name="description" content="İstanbul Gaziosmanpaşa Ehlibeyt Gençlik Merkezi ve Ödev Evi. Eğitim, etüt, değerler eğitimi, atölyeler ve gençlik faaliyetleri hakkında bilgi alın.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://ehlibeytgenclikmerkezi-ctrl.github.io/ehlibeyt-gencli/index.html">
