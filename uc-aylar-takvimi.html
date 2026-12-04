@@ -261,6 +261,53 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.months{
   #monthCalendar .daycell.special{height:38px!important;min-height:38px!important;font-size:14px!important}
 }
 
+
+/* GÜN GÜN TAKVİM: ay kutularını daha büyük yap */
+#monthCalendar .month{
+  min-height:390px!important;
+  border:2px solid #cbd9ce!important;
+  border-radius:20px!important;
+  box-shadow:0 8px 22px #12372d12!important;
+}
+#monthCalendar .month h3{
+  font-size:28px!important;
+  padding:18px 20px!important;
+}
+#monthCalendar .monthgrid{
+  padding:20px!important;
+  gap:9px!important;
+}
+#monthCalendar .weekday{
+  font-size:18px!important;
+  padding:12px 0!important;
+}
+#monthCalendar .daycell:not(.special){
+  height:62px!important;
+  min-height:62px!important;
+  font-size:22px!important;
+  border-radius:11px!important;
+}
+#monthCalendar .daycell.special{
+  height:68px!important;
+  min-height:68px!important;
+  font-size:23px!important;
+}
+@media(max-width:700px){
+  #monthCalendar .month{min-height:0!important;border-radius:16px!important}
+  #monthCalendar .month h3{font-size:21px!important;padding:14px!important}
+  #monthCalendar .monthgrid{padding:10px!important;gap:4px!important}
+  #monthCalendar .weekday{font-size:13px!important;padding:7px 0!important}
+  #monthCalendar .daycell:not(.special){height:42px!important;min-height:42px!important;font-size:16px!important}
+  #monthCalendar .daycell.special{height:48px!important;min-height:48px!important;font-size:17px!important}
+}
+@media(max-width:380px){
+  #monthCalendar .month h3{font-size:19px!important}
+  #monthCalendar .monthgrid{padding:7px!important;gap:3px!important}
+  #monthCalendar .weekday{font-size:11px!important}
+  #monthCalendar .daycell:not(.special){height:35px!important;min-height:35px!important;font-size:14px!important}
+  #monthCalendar .daycell.special{height:41px!important;min-height:41px!important;font-size:15px!important}
+}
+
 </style>
 </head>
 <body>
