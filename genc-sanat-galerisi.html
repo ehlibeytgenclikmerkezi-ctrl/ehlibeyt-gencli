@@ -169,7 +169,8 @@
       .search { width: 100%; }
       .hero { padding: 42px 18px; }
     }
-  </style>
+  :root{--navy:#12372d;--blue:#1d5141;--gold:#d8b66c;--cream:#f7faf7;--ink:#17251f;--muted:#617068;--line:#dce6de}body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#fbfcfa,#f5f8f5)}.topbar{background:linear-gradient(120deg,#102d25,#1d5141);box-shadow:0 8px 24px rgba(8,32,23,.1)}.topbar a{border-color:#779688;transition:background .2s ease,transform .2s ease}.topbar a:hover{background:rgba(255,255,255,.08);transform:translateY(-1px)}.art-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}.art-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(23,50,36,.1);border-color:#c5d7ca}.art-image{transition:transform .35s ease}.art-card:hover .art-image{transform:scale(1.025)}.filter:focus-visible,.search:focus-visible,.topbar a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.empty{padding:28px;border:1px dashed var(--line);border-radius:16px;background:white}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
   <meta name="description" content="Ehlibeyt Gençlik Merkezi öğrencilerinin el işi, resim ve atölye çalışmalarını Genç Sanat Galerisi'nde keşfedin.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://ehlibeytgenclikmerkezi-ctrl.github.io/ehlibeyt-gencli/genc-sanat-galerisi.html">
@@ -186,7 +187,7 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      EH LİBEYT GENÇLİK MERKEZİ
+      EHLİBEYT GENÇLİK MERKEZİ
       <small>Genç Sanat Galerisi</small>
     </div>
     <!-- Ana sayfanızın dosya adı farklıysa href değerini değiştirin. -->
@@ -226,42 +227,11 @@
               Resim, El Sanatları, Tasarım, Diğer
       -->
 
-      <article class="art-card" data-category="Resim">
-        <img class="art-image" src="resimler/sanat/ornek-resim.jpg" alt="Örnek manzara resmi" loading="lazy">
-        <div class="art-info">
-          <div class="meta"><span>10.11.2026</span><span>Resim</span></div>
-          <span class="category">Resim</span>
-          <h2>Gün Batımı</h2>
-          <p class="student">Öğrenci: Öğrenci Adı</p>
-          <p class="caption">Renklerin buluştuğu huzurlu bir manzara.</p>
-        </div>
-      </article>
-
-      <article class="art-card" data-category="El Sanatları">
-        <img class="art-image" src="resimler/sanat/ornek-el-sanatlari.jpg" alt="Örnek el işi çalışması" loading="lazy">
-        <div class="art-info">
-          <div class="meta"><span>10.11.2026</span><span>El Sanatları</span></div>
-          <span class="category">El Sanatları</span>
-          <h2>Renkli Hayaller</h2>
-          <p class="student">Öğrenci: Öğrenci Adı</p>
-          <p class="caption">Sabırla işlendi, sevgiyle tamamlandı.</p>
-        </div>
-      </article>
-
-      <article class="art-card" data-category="Tasarım">
-        <img class="art-image" src="resimler/sanat/ornek-tasarim.jpg" alt="Örnek tasarım çalışması" loading="lazy">
-        <div class="art-info">
-          <div class="meta"><span>10.11.2026</span><span>Tasarım</span></div>
-          <span class="category">Tasarım</span>
-          <h2>Hayalimdeki Ev</h2>
-          <p class="student">Öğrenci: Öğrenci Adı</p>
-          <p class="caption">Küçük bir fikir, büyük bir emek.</p>
-        </div>
-      </article>
+      <p class="empty" id="emptyMessage" style="display:block">Henüz yayımlanmış öğrenci eseri bulunmuyor. Eserler, gerekli izinler ve öğretmen kontrolü tamamlandıktan sonra burada paylaşılacaktır.</p>
 
     </section>
 
-    <p class="empty" id="emptyMessage">Aramanızla eşleşen eser bulunamadı.</p>
+
 
     <div class="note">
       <strong>Yayın ilkesi:</strong> Eserler öğretmen kontrolünden ve gerekli veli/öğrenci
@@ -306,6 +276,7 @@
     });
 
     searchInput.addEventListener("input", updateGallery);
+    updateGallery();
   </script>
 </body>
 </html>
