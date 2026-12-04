@@ -155,7 +155,7 @@ function updateCalendar(){
  const hadith=matching.length?matching[Math.floor(doy/12)%matching.length]:hadithBank[doy%hadithBank.length];
  document.getElementById("hadithTheme").textContent=theme+" • Hadis-i şerif";
  document.getElementById("hadithText").textContent="“"+hadith.text+"”";
- document.getElementById("hadithSource").textContent="Kaynak: "+hadith.source+" • Türkçe meal
+ document.getElementById("hadithSource").textContent="Kaynak: "+hadith.source+" • Türkçe meal (hadis metninin Türkçe aktarımı).";
  document.getElementById("timeline").innerHTML=events.map(e=>{
   const distance=dayDistance(midnight,dateParts(e.date));
   const status=distance<0?"Geride kaldı":distance===0?"Bugün":distance+" gün kaldı";
