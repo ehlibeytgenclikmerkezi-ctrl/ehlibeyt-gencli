@@ -1,0 +1,17 @@
+{
+ "checked":"2026-12-04",
+ "source":"https://boykotmu.com/?lang=en",
+ "brands":[
+  {"name":"A101","category":"Market","status":"İncelenmesi gerekiyor","source":"Boykotmu","note":"Kaynağın sınıflandırması; ayrıca doğrulayın."},
+  {"name":"Arçelik","category":"Beyaz eşya","status":"Kaynağa göre boykot listesinde","source":"Boykotmu","note":"Kaynağın sınıflandırması; ayrıca doğrulayın."},
+  {"name":"Beko","category":"Beyaz eşya","status":"Kaynağa göre boykot listesinde","source":"Boykotmu","note":"Kaynağın sınıflandırması; ayrıca doğrulayın."},
+  {"name":"BİM","category":"Market","status":"Kaynağa göre uygun","source":"Boykotmu","note":"Kaynağın sınıflandırması; ayrıca doğrulayın."},
+  {"name":"Burger King","category":"Restoran","status":"Kaynağa göre boykot listesinde","source":"Boykotmu","note":"Kaynağın sınıflandırması; ayrıca doğrulayın."},
+  {"name":"Coca-Cola","category":"İçecek","status":"Kaynağa göre boykot listesinde","source":"Boykotmu","note":"Kaynağın sınıflandırması; ayrıca doğrulayın."},
+  {"name":"DİMES","category":"İçecek","status":"Kaynağa göre uygun","source":"Boykotmu","note":"Kaynağın sınıflandırması; ayrıca doğrulayın."},
+  {"name":"Eti","category":"Gıda","status":"Kaynağa göre uygun","source":"Boykotmu","note":"Kaynağın sınıflandırması; ayrıca doğrulayın."},
+  {"name":"LC Waikiki","category":"Giyim","status":"Kaynağa göre uygun","source":"Boykotmu","note":"Kaynağın sınıflandırması; ayrıca doğrulayın."},
+  {"name":"McDonald's","category":"Restoran","status":"Kaynağa göre boykot listesinde","source":"Boykotmu","note":"Kaynağın sınıflandırması; ayrıca doğrulayın."},
+  {"name":"Migros","category":"Market","status":"Kaynağa göre boykot listesinde","source":"Boykotmu","note":"Kaynağın sınıflandırması; ayrıca doğrulayın."}
+ ]
+}
