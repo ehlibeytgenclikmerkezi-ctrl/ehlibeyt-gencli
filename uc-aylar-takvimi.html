@@ -9,7 +9,7 @@
 <style>
 :root{--green:#12372d;--green2:#1d5141;--mint:#eaf2ec;--gold:#d8b66c;--ink:#17251f;--muted:#617068;--line:#dce6de}
 *{box-sizing:border-box}body{margin:0;background:#f7faf7;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-.wrap{width:min(960px,calc(100% - 30px));margin:auto}
+.wrap{width:min(1180px,calc(100% - 30px));margin:auto}
 header{background:var(--green);color:#fff;padding:17px 0}
 header a{color:#fff;text-decoration:none;font-weight:750}
 main{padding:28px 0 50px}
@@ -24,26 +24,26 @@ h1{font-size:clamp(28px,6vw,48px);line-height:1.12;margin:12px 0}
 .panel h2{font-size:20px;margin:0 0 8px;color:var(--green)}
 .panel p{margin:0;color:#4f6157}
 .tag{display:inline-block;border-radius:999px;background:var(--mint);color:var(--green2);padding:5px 10px;font-size:12px;font-weight:750;margin-bottom:10px}
-.timeline{display:grid;gap:10px;margin-top:14px}
+.timeline{display:grid;gap:10px;margin-top:14px}.important-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:14px}.important-card{border:1px solid #e6d6ae;background:linear-gradient(145deg,#fffdf7,#fff);border-radius:14px;padding:15px 16px;box-shadow:0 4px 14px #12372d0a}.important-card time{display:block;color:#8b6b2b;font-size:12px;font-weight:800}.important-card strong{display:block;color:var(--green);font-size:15px;line-height:1.35;margin:5px 0 8px}.important-card .remaining{display:inline-block;border-radius:999px;background:#f5ebd3;color:#76571b;padding:4px 9px;font-size:11px;font-weight:800}.important-card.today-event{border:2px solid var(--gold;background:#fff8e5}
 .event{display:grid;grid-template-columns:115px 1fr;gap:14px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px}
 .event time{font-weight:800;color:var(--green2);font-size:13px}
 .event strong{display:block}.event small{color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin-top:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:16px}
 .month{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .month h3{margin:0;background:var(--green);color:#fff;padding:7px 10px;font-size:14px}
-.monthgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:5px;gap:2px}
-.weekday{text-align:center;font-size:9px;color:var(--muted);font-weight:800;padding:2px 0}
-.daycell{height:27px;display:flex;align-items:center;justify-content:center;border-radius:5px;font-size:10px;position:relative;border:1px solid transparent;background:#f8faf8;color:var(--ink)}
+.monthgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:9px;gap:4px}
+.weekday{text-align:center;font-size:12px;color:var(--muted);font-weight:800;padding:4px 0}
+.daycell{height:39px;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:14px;position:relative;border:1px solid transparent;background:#f8faf8;color:var(--ink)}
 .daycell.passed{background:#e3efe6;color:#1b6845;border-color:#c4dfcb;font-weight:800}
-.daycell.passed .tick{font-size:8px;line-height:8px}
+.daycell.passed .tick{font-size:10px;line-height:10px}
 .daycell.today{border:2px solid var(--gold);background:#fff5d9;font-weight:900}
 .daycell.future{background:#fff;border-color:#edf1ed}
 .daycell.special{box-shadow:inset 0 -2px 0 var(--gold)}
 .daycell .tick{position:absolute;right:1px;top:0;font-size:0;line-height:0}
 .calendar-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:9px}
 .legend-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-@media(max-width:560px){.months{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.monthgrid{padding:4px;gap:1px}.daycell{height:25px;font-size:10px}.month h3{font-size:13px;padding:6px 8px}}
-@media(max-width:340px){.months{grid-template-columns:1fr 1fr}.daycell{height:23px;font-size:9px}}
+@media(max-width:560px){.months{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.monthgrid{padding:6px;gap:2px}.daycell{height:31px;font-size:12px}.weekday{font-size:10px}.month h3{font-size:13px;padding:7px 8px}}
+@media(max-width:340px){.months{grid-template-columns:1fr 1fr}.daycell{height:27px;font-size:10px}}
 
 @media(max-width:480px){.event{grid-template-columns:1fr;gap:3px}.panel{padding:17px}.hero{border-radius:18px}}
 </style>
@@ -60,6 +60,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.months{
 <div class="counter-label" id="counterLabel">Sıradaki mübarek güne<br>kalan gün</div>
 </div>
 <p id="nextEvent" class="date"></p>
+</section>
+<section class="panel" id="importantDays">
+<span class="tag">TAKVİMDE ÖNE ÇIKANLAR</span>
+<h2>Önemli Dini Günler</h2>
+<p>Yaklaşan kandil, Ramazan ve bayram günleri.</p>
+<div class="important-cards" id="importantCards"></div>
 </section>
 <section class="panel" aria-live="polite">
 <span class="tag">BUGÜNÜN ANLAMI</span>
@@ -205,6 +211,7 @@ function updateCalendar(){
   }
   return '<div class="month"><h3>'+monthNames[part.month]+' '+part.year+'</h3><div class="monthgrid">'+cells+'</div></div>';
  }).join("");
+ document.getElementById("importantCards").innerHTML=events.map(e=>{const distance=dayDistance(midnight,dateParts(e.date));const state=distance<0?"Tamamlandı":distance===0?"Bugün":distance+" gün kaldı";return '<article class="important-card '+(distance===0?"today-event":"")+'"><time>'+new Intl.DateTimeFormat("tr-TR",{day:"numeric",month:"long",year:"numeric"}).format(dateParts(e.date))+'</time><strong>'+e.title+'</strong><span class="remaining">'+state+'</span></article>';}).join("");
  document.getElementById("timeline").innerHTML=events.map(e=>{
   const distance=dayDistance(midnight,dateParts(e.date));
   const status=distance<0?"Geride kaldı":distance===0?"Bugün":distance+" gün kaldı";
