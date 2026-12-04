@@ -120,6 +120,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.months{
  #monthCalendar .weekday{font-size:6px!important}
 }
 
+
+/* Dini günler belirgin, normal günler kompakt */
+#monthCalendar .daycell:not(.special){height:15px!important;min-height:15px!important;font-size:8px!important;border-radius:3px!important}
+#monthCalendar .daycell.special{height:29px!important;min-height:29px!important;font-size:12px!important;font-weight:900!important;background:#fff0c2!important;border:2px solid #c89a35!important;border-radius:6px!important;box-shadow:inset 0 -2px 0 #c89a35!important;z-index:1}
+#monthCalendar .daycell.special span:first-child{font-size:12px!important}
+#monthCalendar .daycell.special .tick{font-size:0!important}
+@media(max-width:700px){
+ #monthCalendar .daycell:not(.special){height:13px!important;min-height:13px!important;font-size:7px!important}
+ #monthCalendar .daycell.special{height:25px!important;min-height:25px!important;font-size:11px!important}
+ #monthCalendar .daycell.special span:first-child{font-size:11px!important}
+}
+
 </style>
 </head>
 <body>
