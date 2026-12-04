@@ -28,7 +28,22 @@ h1{font-size:clamp(28px,6vw,48px);line-height:1.12;margin:12px 0}
 .event{display:grid;grid-template-columns:115px 1fr;gap:14px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px}
 .event time{font-weight:800;color:var(--green2);font-size:13px}
 .event strong{display:block}.event small{color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
+.month{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#fff}
+.month h3{margin:0;background:var(--green);color:#fff;padding:11px 13px;font-size:16px}
+.monthgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:8px;gap:3px}
+.weekday{text-align:center;font-size:10px;color:var(--muted);font-weight:800;padding:4px 0}
+.daycell{min-height:37px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-size:12px;position:relative;border:1px solid transparent;background:#f8faf8;color:var(--ink)}
+.daycell.passed{background:#e3efe6;color:#1b6845;border-color:#c4dfcb;font-weight:800}
+.daycell.passed .tick{font-size:10px;line-height:10px}
+.daycell.today{border:2px solid var(--gold);background:#fff5d9;font-weight:900}
+.daycell.future{background:#fff;border-color:#edf1ed}
+.daycell.special{box-shadow:inset 0 -3px 0 var(--gold)}
+.daycell .tick{font-size:0;line-height:0}
+.calendar-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px}
+.legend-dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media(max-width:360px){.monthgrid{padding:5px;gap:2px}.daycell{min-height:32px}}
+
 @media(max-width:480px){.event{grid-template-columns:1fr;gap:3px}.panel{padding:17px}.hero{border-radius:18px}}
 </style>
 </head>
@@ -55,6 +70,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <h2 id="hadithTheme">Bugünün konusu</h2>
 <blockquote id="hadithText" style="margin:0;padding:12px 15px;border-left:3px solid var(--gold);background:#f7faf7;border-radius:8px;color:var(--green);font-weight:650">Hadis yükleniyor…</blockquote>
 <p id="hadithSource" style="margin-top:10px;font-size:12px;color:var(--muted)"></p>
+</section>
+<section class="panel">
+<span class="tag">GÜN GÜN TAKVİM</span>
+<h2>Üç Ayların Tüm Günleri</h2>
+<p>Başlangıçtan bayramın sonuna kadar her tarih takvimde yer alır. Geçmiş günler otomatik olarak ✓ ile işaretlenir; bugün ayrıca vurgulanır.</p>
+<div class="months" id="monthCalendar"></div>
+<div class="calendar-legend">
+<span><i class="legend-dot" style="background:#e3efe6;border:1px solid #c4dfcb"></i>Geçen gün ✓</span>
+<span><i class="legend-dot" style="background:#fff5d9;border:2px solid var(--gold)"></i>Bugün</span>
+<span><i class="legend-dot" style="background:#fff;border:1px solid #edf1ed"></i>Gelecek gün</span>
+</div>
 </section>
 <section class="panel">
 <h2>Önemli günler</h2>
@@ -156,6 +182,28 @@ function updateCalendar(){
  document.getElementById("hadithTheme").textContent=theme+" • Hadis-i şerif";
  document.getElementById("hadithText").textContent="“"+hadith.text+"”";
  document.getElementById("hadithSource").textContent="Kaynak: "+hadith.source+" • Türkçe meal (hadis metninin Türkçe aktarımı).";
+ const calendarStart=dateParts("2026-12-10"),calendarEnd=dateParts("2027-03-09");
+ const monthNames=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+ const weekNames=["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
+ const monthParts=[];
+ let cursor=new Date(calendarStart.getFullYear(),calendarStart.getMonth(),1);
+ while(cursor<=calendarEnd){monthParts.push({year:cursor.getFullYear(),month:cursor.getMonth()});cursor.setMonth(cursor.getMonth()+1);}
+ document.getElementById("monthCalendar").innerHTML=monthParts.map(part=>{
+  const first=new Date(part.year,part.month,1),last=new Date(part.year,part.month+1,0);
+  const firstOffset=(first.getDay()+6)%7;
+  let cells=weekNames.map(w=>'<div class="weekday">'+w+'</div>').join("");
+  for(let blank=0;blank<firstOffset;blank++)cells+='<div aria-hidden="true"></div>';
+  for(let day=1;day<=last.getDate();day++){
+   const date=new Date(part.year,part.month,day),key=dayKey(date);
+   if(date<calendarStart||date>calendarEnd){cells+='<div aria-hidden="true"></div>';continue;}
+   const past=date<midnight,isToday=key===today;
+   const special=events.find(e=>e.date===key);
+   const cls="daycell "+(past?"passed ":isToday?"today ":"future ")+(special?"special":"");
+   const label=dateTR(date)+(past?", tamamlandı":isToday?", bugün":"")+(special?", "+special.title:"");
+   cells+='<div class="'+cls+'" title="'+label+'" aria-label="'+label+'"><span>'+day+'</span><span class="tick">'+(past?"✓":"")+'</span></div>';
+  }
+  return '<div class="month"><h3>'+monthNames[part.month]+' '+part.year+'</h3><div class="monthgrid">'+cells+'</div></div>';
+ }).join("");
  document.getElementById("timeline").innerHTML=events.map(e=>{
   const distance=dayDistance(midnight,dateParts(e.date));
   const status=distance<0?"Geride kaldı":distance===0?"Bugün":distance+" gün kaldı";
