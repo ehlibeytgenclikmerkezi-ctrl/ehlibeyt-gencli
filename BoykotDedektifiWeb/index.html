@@ -18,6 +18,7 @@
 <section class="panel" style="margin-top:14px"><h2>Kaynakları incele</h2><p><a href="https://bdsmovement.net/" target="_blank" rel="noopener">BDS Movement resmî sitesi</a></p><p><a href="https://boykotmu.com/envanter" target="_blank" rel="noopener">Boykotmu – marka, ürün ve barkod envanteri</a></p><p><a href="https://openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts – ürün ve barkod bilgisi</a></p><div class="small">Barkod ürün bilgisi Open Food Facts'ten gelir. Marka sınıfı ise bu uygulamada gösterilen kaynak kaydına göre eşleştirilir.</div></section>
 <div class="notice"><b>Önemli:</b> BDS Movement rehberindeki kategoriler birbirinden farklıdır: öncelikli boykot hedefi, baskı hedefi ve desteklenen toplumsal kampanya. Bunlar aynı anlama gelmez. Rehberin burada kullanılan sürümü 30 Kasım 2024 tarihlidir; yeni kararlar için resmî kaynağı kontrol edin. Listede bulunmamak, bir markanın kesin olarak boykot dışı olduğu anlamına gelmez. Open Food Facts ürün verileri topluluk katkılıdır ve eksik/yanlış olabilir.</div>
 </main>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
 const DB_URL='https://raw.githubusercontent.com/ehlibeytgenclikmerkezi-ctrl/ehlibeyt-gencli/main/BoykotDedektifiAndroid/app/src/main/assets/brands.json';
 let db={brands:[]},stream=null,scanActive=false,detector=null,html5Scanner=null;
