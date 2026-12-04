@@ -182,6 +182,32 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.months{
  #monthCalendar .daycell.special{height:29px!important;min-height:29px!important;font-size:12px!important}
 }
 
+
+/* Gün gün takvim alanını genel olarak büyüt */
+#monthCalendar{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:18px!important;
+  margin-top:20px!important;
+}
+#monthCalendar .month{border-radius:16px!important}
+#monthCalendar .month h3{font-size:19px!important;padding:12px!important}
+#monthCalendar .monthgrid{padding:12px!important;gap:5px!important}
+#monthCalendar .weekday{font-size:13px!important;padding:7px 0!important}
+#monthCalendar .daycell:not(.special){height:38px!important;min-height:38px!important;font-size:15px!important;border-radius:7px!important}
+#monthCalendar .daycell.special{height:46px!important;min-height:46px!important;font-size:17px!important}
+@media(max-width:700px){
+  #monthCalendar{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #monthCalendar .month h3{font-size:15px!important;padding:9px!important}
+  #monthCalendar .monthgrid{padding:6px!important;gap:2px!important}
+  #monthCalendar .weekday{font-size:10px!important;padding:4px 0!important}
+  #monthCalendar .daycell:not(.special){height:28px!important;min-height:28px!important;font-size:12px!important}
+  #monthCalendar .daycell.special{height:34px!important;min-height:34px!important;font-size:14px!important}
+}
+@media(max-width:380px){
+  #monthCalendar .daycell:not(.special){height:24px!important;min-height:24px!important;font-size:11px!important}
+  #monthCalendar .daycell.special{height:30px!important;min-height:30px!important;font-size:12px!important}
+}
+
 </style>
 </head>
 <body>
