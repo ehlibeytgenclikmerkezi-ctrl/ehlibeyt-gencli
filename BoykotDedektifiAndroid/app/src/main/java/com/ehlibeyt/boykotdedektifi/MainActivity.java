@@ -11,6 +11,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
 
+import com.journeyapps.barcodescanner.CaptureActivity;
 import com.google.zxing.integration.android.IntentIntegrator;
 import com.google.zxing.integration.android.IntentResult;
 
@@ -26,6 +27,7 @@ import java.util.concurrent.Executors;
 public class MainActivity extends Activity {
     private static final int CAMERA_PERMISSION_REQUEST = 410;
     private WebView web;
+    private boolean scannerPending = false;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     @Override public void onCreate(Bundle state) {
@@ -43,8 +45,10 @@ public class MainActivity extends Activity {
     }
 
     private void launchBarcodeScanner() {
+        if (isFinishing() || isDestroyed()) return;
         try {
             IntentIntegrator scan = new IntentIntegrator(this);
+            scan.setCaptureActivity(CaptureActivity.class);
             scan.setDesiredBarcodeFormats(IntentIntegrator.ALL_CODE_TYPES);
             scan.setPrompt("Ürün barkodunu kameraya gösterin");
             scan.setCameraId(0);
@@ -53,19 +57,24 @@ public class MainActivity extends Activity {
             scan.setOrientationLocked(false);
             scan.initiateScan();
         } catch (Exception e) {
-            Toast.makeText(this, "Kamera başlatılamadı. Uygulama izinlerini kontrol edin.", Toast.LENGTH_LONG).show();
+            scannerPending = false;
+            Toast.makeText(this, "Barkod kamerası açılamadı. Telefonun kamera iznini ve uygulama güncelliğini kontrol edin.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void requestScanner() {
+        if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            scannerPending = false;
+            launchBarcodeScanner();
+        } else {
+            scannerPending = true;
+            requestPermissions(new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_REQUEST);
         }
     }
 
     private class AppBridge {
         @JavascriptInterface public void scanBarcode() {
-            runOnUiThread(() -> {
-                if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-                    requestPermissions(new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_REQUEST);
-                } else {
-                    launchBarcodeScanner();
-                }
-            });
+            runOnUiThread(() -> requestScanner());
         }
 
         @JavascriptInterface public void refreshBrands() {
@@ -78,7 +87,7 @@ public class MainActivity extends Activity {
                     connection.setRequestMethod("GET");
                     connection.setConnectTimeout(12000);
                     connection.setReadTimeout(12000);
-                    connection.setRequestProperty("User-Agent", "BoykotDedektifi/1.2");
+                    connection.setRequestProperty("User-Agent", "BoykotDedektifi/1.3");
                     try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
                         StringBuilder body = new StringBuilder();
                         String line;
@@ -116,7 +125,7 @@ public class MainActivity extends Activity {
                     connection.setRequestMethod("GET");
                     connection.setConnectTimeout(12000);
                     connection.setReadTimeout(12000);
-                    connection.setRequestProperty("User-Agent", "BoykotDedektifi/1.2 (Android app)");
+                    connection.setRequestProperty("User-Agent", "BoykotDedektifi/1.3 (Android app)");
                     try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
                         StringBuilder body = new StringBuilder();
                         String line;
@@ -144,9 +153,12 @@ public class MainActivity extends Activity {
     @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == CAMERA_PERMISSION_REQUEST) {
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+            if (granted && scannerPending) {
+                scannerPending = false;
                 launchBarcodeScanner();
             } else {
+                scannerPending = false;
                 Toast.makeText(this, "Barkod taramak için kamera izni gereklidir. Barkodu elle de girebilirsiniz.", Toast.LENGTH_LONG).show();
             }
         }
@@ -156,8 +168,7 @@ public class MainActivity extends Activity {
         super.onActivityResult(requestCode, resultCode, data);
         IntentResult result = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
         if (result != null && result.getContents() != null && web != null) {
-            String safe = JSONObject.quote(result.getContents());
-            web.evaluateJavascript("window.onNativeBarcode(" + safe + ");", null);
+            web.evaluateJavascript("window.onNativeBarcode(" + JSONObject.quote(result.getContents()) + ");", null);
         }
     }
 
