@@ -308,6 +308,71 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.months{
   #monthCalendar .daycell.special{height:41px!important;min-height:41px!important;font-size:15px!important}
 }
 
+
+/* Günlük takip için GÜN GÜN TAKVİM alanını belirgin biçimde büyüt */
+#monthCalendar{
+  display:grid!important;
+  grid-template-columns:1fr!important;
+  gap:24px!important;
+  width:100%!important;
+}
+#monthCalendar .month{
+  width:100%!important;
+  min-height:0!important;
+  border:2px solid #cbd9ce!important;
+  border-radius:22px!important;
+}
+#monthCalendar .month h3{
+  font-size:30px!important;
+  padding:20px 24px!important;
+}
+#monthCalendar .monthgrid{
+  padding:24px!important;
+  gap:12px!important;
+}
+#monthCalendar .weekday{
+  font-size:20px!important;
+  padding:14px 0!important;
+}
+#monthCalendar .daycell:not(.special){
+  height:76px!important;
+  min-height:76px!important;
+  font-size:26px!important;
+  border:1px solid #dce6de!important;
+  border-radius:12px!important;
+}
+#monthCalendar .daycell.special{
+  height:82px!important;
+  min-height:82px!important;
+  font-size:27px!important;
+}
+#monthCalendar .daycell .tick{
+  top:4px!important;
+  right:6px!important;
+}
+#monthCalendar .daycell.passed .tick{
+  font-size:19px!important;
+  line-height:1!important;
+  font-weight:900!important;
+}
+@media(max-width:700px){
+  #monthCalendar{gap:16px!important}
+  #monthCalendar .month{border-radius:16px!important}
+  #monthCalendar .month h3{font-size:23px!important;padding:15px!important}
+  #monthCalendar .monthgrid{padding:10px!important;gap:5px!important}
+  #monthCalendar .weekday{font-size:14px!important;padding:8px 0!important}
+  #monthCalendar .daycell:not(.special){height:52px!important;min-height:52px!important;font-size:18px!important;border-radius:8px!important}
+  #monthCalendar .daycell.special{height:58px!important;min-height:58px!important;font-size:19px!important}
+  #monthCalendar .daycell.passed .tick{font-size:14px!important}
+}
+@media(max-width:380px){
+  #monthCalendar .month h3{font-size:20px!important}
+  #monthCalendar .monthgrid{padding:7px!important;gap:3px!important}
+  #monthCalendar .weekday{font-size:12px!important}
+  #monthCalendar .daycell:not(.special){height:44px!important;min-height:44px!important;font-size:16px!important}
+  #monthCalendar .daycell.special{height:50px!important;min-height:50px!important;font-size:17px!important}
+}
+
 </style>
 </head>
 <body>
