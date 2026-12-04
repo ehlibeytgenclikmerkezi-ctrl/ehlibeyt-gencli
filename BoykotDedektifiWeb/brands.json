@@ -1,0 +1,230 @@
+{
+  "checkedAt": "2026-12-04",
+  "title": "BDS Movement hedef sınıflandırması",
+  "sourcePublished": "2024-11-30",
+  "source": "https://bdsmovement.net/sites/default/files/2024-12/Guide%20to%20BDS%20Boycott%20%26%20Pressure%20Corporate%20Priority%20Targeting-30%20Nov%202024-Submitted%20by%20BDS%20movement.pdf",
+  "brands": [
+    {
+      "name": "Chevron",
+      "category": "Enerji",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "Chevron"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Intel",
+      "category": "Teknoloji",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "Intel"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Dell",
+      "category": "Teknoloji",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "Dell",
+        "DELL"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Siemens",
+      "category": "Teknoloji ve sanayi",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "Siemens"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "HP",
+      "category": "Teknoloji",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "HP",
+        "Hewlett-Packard",
+        "Hewlett Packard"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Carrefour",
+      "category": "Perakende",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "Carrefour"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "AXA",
+      "category": "Finans ve sigorta",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "AXA"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Disney+",
+      "category": "Medya ve eğlence",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "Disney+",
+        "Disney Plus",
+        "Disney"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "SodaStream",
+      "category": "İçecek ekipmanı",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "SodaStream",
+        "Sodastream"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "RE/MAX",
+      "category": "Gayrimenkul",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "RE/MAX",
+        "Remax"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "McDonald's",
+      "category": "Restoran",
+      "status": "Desteklenen toplumsal kampanya",
+      "aliases": [
+        "McDonald's",
+        "McDonalds"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Coca-Cola",
+      "category": "İçecek",
+      "status": "Desteklenen toplumsal kampanya",
+      "aliases": [
+        "Coca-Cola",
+        "Coca Cola",
+        "Coke"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Burger King",
+      "category": "Restoran",
+      "status": "Desteklenen toplumsal kampanya",
+      "aliases": [
+        "Burger King"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Papa John's",
+      "category": "Restoran",
+      "status": "Desteklenen toplumsal kampanya",
+      "aliases": [
+        "Papa John's",
+        "Papa Johns"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Pizza Hut",
+      "category": "Restoran",
+      "status": "Desteklenen toplumsal kampanya",
+      "aliases": [
+        "Pizza Hut"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Domino's",
+      "category": "Restoran",
+      "status": "Desteklenen toplumsal kampanya",
+      "aliases": [
+        "Domino's",
+        "Dominos",
+        "Domino’s"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Wix",
+      "category": "Yazılım",
+      "status": "Desteklenen toplumsal kampanya",
+      "aliases": [
+        "Wix"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Google",
+      "category": "Teknoloji",
+      "status": "Baskı hedefi",
+      "aliases": [
+        "Google"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Amazon",
+      "category": "E-ticaret ve teknoloji",
+      "status": "Baskı hedefi",
+      "aliases": [
+        "Amazon"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Booking.com",
+      "category": "Seyahat",
+      "status": "Baskı hedefi",
+      "aliases": [
+        "Booking.com",
+        "Booking"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Airbnb",
+      "category": "Konaklama",
+      "status": "Baskı hedefi",
+      "aliases": [
+        "Airbnb"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Expedia",
+      "category": "Seyahat",
+      "status": "Baskı hedefi",
+      "aliases": [
+        "Expedia"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Teva",
+      "category": "İlaç",
+      "status": "Baskı hedefi",
+      "aliases": [
+        "Teva",
+        "Teva Pharmaceuticals"
+      ],
+      "source": "BDS Movement – 30.11.2024 rehberi"
+    }
+  ]
+}
