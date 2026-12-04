@@ -52,6 +52,39 @@ public class MainActivity extends Activity {
             });
         }
 
+        @JavascriptInterface public void refreshBrands() {
+            executor.execute(() -> {
+                HttpURLConnection connection = null;
+                String response = null;
+                try {
+                    URL url = new URL("https://raw.githubusercontent.com/ehlibeytgenclikmerkezi-ctrl/ehlibeyt-gencli/main/BoykotDedektifiAndroid/app/src/main/assets/brands.json");
+                    connection = (HttpURLConnection) url.openConnection();
+                    connection.setRequestMethod("GET");
+                    connection.setConnectTimeout(12000);
+                    connection.setReadTimeout(12000);
+                    connection.setRequestProperty("User-Agent", "BoykotDedektifi/1.1");
+                    try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
+                        StringBuilder body = new StringBuilder();
+                        String line;
+                        while ((line = reader.readLine()) != null) body.append(line);
+                        response = body.toString();
+                    }
+                } catch (Exception ignored) {
+                    response = null;
+                } finally {
+                    if (connection != null) connection.disconnect();
+                }
+                final String result = response;
+                runOnUiThread(() -> {
+                    if (result == null) {
+                        web.evaluateJavascript("document.getElementById('updateStatus').textContent='Çevrim içi liste alınamadı; kayıtlı liste gösteriliyor.';", null);
+                    } else {
+                        web.evaluateJavascript("window.onBrandData(" + JSONObject.quote(result) + ");", null);
+                    }
+                });
+            });
+        }
+
         @JavascriptInterface public void lookupBarcode(String code) {
             if (code == null || !code.matches("[0-9]{8,14}")) {
                 runOnUiThread(() -> web.evaluateJavascript("document.getElementById('product').textContent='Geçersiz barkod.';", null));
