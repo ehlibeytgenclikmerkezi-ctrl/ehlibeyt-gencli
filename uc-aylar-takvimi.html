@@ -102,6 +102,24 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.months{
  #monthCalendar .weekday{font-size:7px}
 }
 
+
+/* Tüm tarih hücreleri: daha küçük, tutarlı ve responsive */
+#monthCalendar .monthgrid{padding:3px!important;gap:1px!important}
+#monthCalendar .daycell{height:19px!important;min-height:19px!important;padding:0!important;font-size:9px!important;border-radius:3px!important;line-height:1!important}
+#monthCalendar .daycell .tick{font-size:0!important}
+#monthCalendar .daycell.passed .tick{font-size:7px!important;line-height:1!important}
+#monthCalendar .weekday{font-size:8px!important;padding:1px 0!important}
+#monthCalendar .month h3{font-size:11px!important;padding:4px 6px!important}
+@media(max-width:700px){
+ #monthCalendar .daycell{height:17px!important;min-height:17px!important;font-size:8px!important}
+ #monthCalendar .weekday{font-size:7px!important}
+ #monthCalendar .monthgrid{padding:2px!important;gap:1px!important}
+}
+@media(max-width:360px){
+ #monthCalendar .daycell{height:15px!important;min-height:15px!important;font-size:7px!important}
+ #monthCalendar .weekday{font-size:6px!important}
+}
+
 </style>
 </head>
 <body>
