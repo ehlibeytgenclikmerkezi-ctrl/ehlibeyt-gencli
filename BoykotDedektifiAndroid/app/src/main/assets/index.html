@@ -37,7 +37,7 @@ async function startScan(){
  if(window.Android&&typeof Android.scanBarcode==='function'){Android.scanBarcode();return}
  $('product').classList.remove('show');$('videoWrap').style.display='block';
  if(!window.isSecureContext){$('videoWrap').style.display='none';$('product').classList.add('show');$('product').textContent='Kamera kullanımı için uygulamayı HTTPS üzerinden açın. Barkod numarasını elle de girebilirsiniz.';return}
- if(typeof Html5Qrcode==='undefined'){$('videoWrap').style.display='none';$('product').classList.add('show');$('product').textContent='Kamera tarama bileşeni yüklenemedi. İnternet bağlantınızı kontrol edin veya barkodu elle girin.';return}
+ if(typeof Html5Qrcode==='undefined'){$('videoWrap').style.display='none';$('product').classList.add('show');$('product').textContent='Tarayıcı kamera modülü yüklenemedi. Android uygulamasını APK olarak açın veya barkodu elle girin.';return}
  try{
   html5Scanner=new Html5Qrcode('reader',{verbose:false});
   const config={fps:10,qrbox:{width:260,height:130},aspectRatio:1.777};
