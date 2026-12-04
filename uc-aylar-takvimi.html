@@ -158,6 +158,30 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.months{
  #monthCalendar .daycell.special::after{font-size:8px!important}
 }
 
+
+/* Takvim günlerini ve ay kutularını daha rahat okunur büyüklüğe getir */
+#monthCalendar{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+#monthCalendar .month{padding:3px!important}
+#monthCalendar .month h3{font-size:16px!important;padding:9px!important}
+#monthCalendar .monthgrid{padding:8px!important;gap:4px!important}
+#monthCalendar .weekday{font-size:11px!important;padding:5px 0!important}
+#monthCalendar .daycell:not(.special){height:27px!important;min-height:27px!important;font-size:12px!important;border-radius:5px!important}
+#monthCalendar .daycell.special{height:42px!important;min-height:42px!important;font-size:16px!important}
+@media(max-width:760px){
+ #monthCalendar{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #monthCalendar .month h3{font-size:14px!important;padding:7px!important}
+ #monthCalendar .monthgrid{padding:5px!important;gap:2px!important}
+ #monthCalendar .weekday{font-size:9px!important;padding:3px 0!important}
+ #monthCalendar .daycell:not(.special){height:23px!important;min-height:23px!important;font-size:10px!important}
+ #monthCalendar .daycell.special{height:34px!important;min-height:34px!important;font-size:14px!important}
+}
+@media(max-width:380px){
+ #monthCalendar{gap:7px!important}
+ #monthCalendar .monthgrid{padding:3px!important;gap:1px!important}
+ #monthCalendar .daycell:not(.special){height:19px!important;min-height:19px!important;font-size:9px!important}
+ #monthCalendar .daycell.special{height:29px!important;min-height:29px!important;font-size:12px!important}
+}
+
 </style>
 </head>
 <body>
