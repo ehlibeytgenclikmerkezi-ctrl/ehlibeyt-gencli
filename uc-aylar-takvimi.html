@@ -132,6 +132,21 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.months{
  #monthCalendar .daycell.special span:first-child{font-size:11px!important}
 }
 
+
+/* Önemli dini günlerin üst kartları daha görünür */
+#importantCards{gap:12px!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important}
+#importantCards .important-card{padding:18px 20px!important;min-height:112px!important;border:2px solid #c89a35!important;background:#fff8e5!important;border-radius:15px!important}
+#importantCards .important-card time{font-size:14px!important;font-weight:700!important}
+#importantCards .important-card strong{font-size:18px!important;line-height:1.35!important;margin:8px 0!important}
+#importantCards .important-card .remaining{font-size:12px!important;padding:5px 10px!important}
+@media(max-width:560px){
+ #importantCards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #importantCards .important-card{padding:12px!important;min-height:95px!important}
+ #importantCards .important-card time{font-size:11px!important}
+ #importantCards .important-card strong{font-size:14px!important}
+ #importantCards .important-card .remaining{font-size:10px!important}
+}
+
 </style>
 </head>
 <body>
