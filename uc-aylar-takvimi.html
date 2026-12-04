@@ -147,6 +147,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}.months{
  #importantCards .important-card .remaining{font-size:10px!important}
 }
 
+
+/* Kandil ve diğer önemli günleri takvim hücresinde güçlü biçimde vurgula */
+#monthCalendar .daycell.special{height:42px!important;min-height:42px!important;font-size:16px!important;line-height:1.2!important;background:#ffe7a0!important;color:#503900!important;border:2px solid #b98516!important;border-radius:8px!important;box-shadow:0 0 0 2px #f4d783, inset 0 -4px 0 #b98516!important;font-weight:900!important}
+#monthCalendar .daycell.special span:first-child{font-size:16px!important;font-weight:900!important}
+#monthCalendar .daycell.special::after{content:"✦";position:absolute;top:1px;right:3px;font-size:9px!important;color:#8c5e00!important}
+@media(max-width:700px){
+ #monthCalendar .daycell.special{height:34px!important;min-height:34px!important;font-size:14px!important;border-radius:7px!important}
+ #monthCalendar .daycell.special span:first-child{font-size:14px!important}
+ #monthCalendar .daycell.special::after{font-size:8px!important}
+}
+
 </style>
 </head>
 <body>
