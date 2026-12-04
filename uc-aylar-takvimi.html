@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12372d">
+<meta name="description" content="Ehlibeyt Gençlik Merkezi Üç Aylar, kandiller ve Ramazan geri sayım takvimi. Günlük tarih ve geri sayım otomatik güncellenir.">
+<title>Üç Aylar Takvimi | Ehlibeyt Gençlik Merkezi</title>
+<style>
+:root{--green:#12372d;--green2:#1d5141;--mint:#eaf2ec;--gold:#d8b66c;--ink:#17251f;--muted:#617068;--line:#dce6de}
+*{box-sizing:border-box}body{margin:0;background:#f7faf7;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+.wrap{width:min(960px,calc(100% - 30px));margin:auto}
+header{background:var(--green);color:#fff;padding:17px 0}
+header a{color:#fff;text-decoration:none;font-weight:750}
+main{padding:28px 0 50px}
+.hero{background:linear-gradient(135deg,#102d25,#1d5141);color:white;border-radius:24px;padding:clamp(22px,5vw,44px);box-shadow:0 15px 38px #12372d18}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(28px,6vw,48px);line-height:1.12;margin:12px 0}
+.date{color:#e1ece4;margin:0}
+.counter{display:flex;align-items:center;gap:14px;margin:24px 0 18px;flex-wrap:wrap}
+.number{font-size:clamp(52px,12vw,90px);font-weight:850;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.counter-label{font-size:clamp(17px,3vw,24px);font-weight:750}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
+.panel h2{font-size:20px;margin:0 0 8px;color:var(--green)}
+.panel p{margin:0;color:#4f6157}
+.tag{display:inline-block;border-radius:999px;background:var(--mint);color:var(--green2);padding:5px 10px;font-size:12px;font-weight:750;margin-bottom:10px}
+.timeline{display:grid;gap:10px;margin-top:14px}
+.event{display:grid;grid-template-columns:115px 1fr;gap:14px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.event time{font-weight:800;color:var(--green2);font-size:13px}
+.event strong{display:block}.event small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:480px){.event{grid-template-columns:1fr;gap:3px}.panel{padding:17px}.hero{border-radius:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">← Ehlibeyt Gençlik Merkezi</a></div></header>
+<main class="wrap">
+<section class="hero" aria-live="polite">
+<span class="eyebrow">1448 Hicrî • Manevi Takvim</span>
+<h1>Üç Aylar Takvimi</h1>
+<p class="date" id="today">Tarih yükleniyor…</p>
+<div class="counter">
+<div class="number" id="days">—</div>
+<div class="counter-label" id="counterLabel">Sıradaki mübarek güne<br>kalan gün</div>
+</div>
+<p id="nextEvent" class="date"></p>
+</section>
+<section class="panel" aria-live="polite">
+<span class="tag">BUGÜNÜN ANLAMI</span>
+<h2 id="meaningTitle">Günün mesajı</h2>
+<p id="meaning">Takvim hazırlanıyor…</p>
+</section>
+<section class="panel">
+<h2>Önemli günler</h2>
+<p>Geri sayımlar her gün otomatik yenilenir.</p>
+<div class="timeline" id="timeline"></div>
+</section>
+</main>
+<footer class="wrap">EHLİBEYT GENÇLİK MERKEZİ • Günlük tarih, cihazın yerel saatine göre güncellenir.</footer>
+<script>
+"use strict";
+const events=[
+{date:"2026-12-10",title:"Üç Ayların Başlangıcı • Regaip Kandili",meaning:"Recep ayı ve mübarek üç aylar başlıyor. Bu dönem; niyetimizi yenilemek, ibadetlerimize özen göstermek ve iyilikleri çoğaltmak için bir fırsattır.",night:true},
+{date:"2027-01-04",title:"Miraç Kandili",meaning:"Miraç gecesi, manevi yükselişi ve namazın önemini hatırlatır. Dua, şükür ve güzel davranışlarla bu geceyi değerlendirebiliriz.",night:true},
+{date:"2027-01-09",title:"Şaban Ayının Başlangıcı",meaning:"Şaban ayı, Ramazan’a hazırlık dönemidir. Alışkanlıklarımızı gözden geçirmek ve paylaşmayı artırmak için güzel bir başlangıçtır."},
+{date:"2027-01-22",title:"Berat Kandili",meaning:"Berat gecesi; tövbe, dua, umut ve gönülleri onarma vesilesi olarak değerlendirilir. Kırgınlıkları gidermeye ve iyiliğe yönelmeye çalışalım.",night:true},
+{date:"2027-02-08",title:"Ramazan Ayı • İlk Oruç",meaning:"Ramazan başladı. Oruç; sabrı, şükrü, paylaşmayı ve ihtiyaç sahiplerini hatırlamayı öğretir."},
+{date:"2027-03-05",title:"Kadir Gecesi",meaning:"Kadir Gecesi, Kur’an’ın indirilmeye başlandığı mübarek gecedir. Kur’an okumaya, dua etmeye ve güzel işler yapmaya zaman ayıralım.",night:true},
+{date:"2027-03-09",title:"Ramazan Bayramı • 1. Gün",meaning:"Ramazan Bayramı; sevinci, kardeşliği, ziyaretleri ve paylaşmayı bir araya getirir. Büyüklerimizi hatırlayalım, gönüller alalım."}
+];
+const dailyMessages=[
+["Niyet ve başlangıç","Bugün niyetimizi güzelleştirelim; küçük ama düzenli iyilikler büyük değişimlerin başlangıcıdır."],
+["İlim","Öğrenmek ve öğrendiğimizi güzel davranışlara dönüştürmek, günümüzü anlamlı kılar."],
+["Şükür","Sahip olduklarımızı fark edip şükretmek, kalbimizi kanaat ve huzura yaklaştırır."],
+["Aile ve saygı","Ailemize, öğretmenlerimize ve çevremizdeki insanlara saygı göstermek günlük bir ibadettir."],
+["Paylaşmak","Bir bilgiyi, güzel sözü veya imkânı paylaşmak çevremizde iyiliği çoğaltır."],
+["Sabır","Sabır, zorluk karşısında doğru ve güzel davranışta sebat etmektir."],
+["Dua","Dua ederken kendimiz, ailemiz ve bütün insanlar için hayır isteyelim."],
+["Güzel ahlak","Doğruluk, nezaket ve emanete sahip çıkmak güzel ahlakın günlük örnekleridir."],
+["Tefekkür","Bugün yaptıklarımızı düşünelim; daha iyi olabileceğimiz bir davranış seçelim."],
+["Merhamet","İnsanlara, hayvanlara ve çevreye karşı merhametli davranalım."],
+["Zaman","Zamanımızı faydalı işler, öğrenme ve dinlenme arasında dengeli kullanalım."],
+["Kardeşlik","Farklılıklarımızı saygıyla karşılayıp ortak iyiliklerde buluşalım."]
+];
+const dateParts=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const dayKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dayDistance=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/86400000);
+const dateTR=d=>new Intl.DateTimeFormat("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d);
+function updateCalendar(){
+ const now=new Date(),today=dayKey(now),midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ document.getElementById("today").textContent=dateTR(now);
+ try{document.getElementById("today").textContent+=" • "+new Intl.DateTimeFormat("tr-TR-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now)+" (Hicrî)";}catch(e){}
+ const upcoming=events.find(e=>dayDistance(midnight,dateParts(e.date))>=0);
+ if(upcoming){
+  const remain=dayDistance(midnight,dateParts(upcoming.date));
+  document.getElementById("days").textContent=remain===0?"0":String(remain);
+  document.getElementById("counterLabel").innerHTML=remain===0?"Bugün":"Sıradaki mübarek güne<br>kalan gün";
+  document.getElementById("nextEvent").textContent=remain===0?upcoming.title+" idrak ediliyor":upcoming.title+" • "+dateTR(dateParts(upcoming.date));
+ }else{
+  document.getElementById("days").textContent="✓";
+  document.getElementById("counterLabel").textContent="Bu dönemin takvimi tamamlandı";
+  document.getElementById("nextEvent").textContent="Yeni dini günler takvimi yayımlandığında liste güncellenebilir.";
+ }
+ const exact=events.find(e=>e.date===today);
+ const weekday=now.getDay()===5;
+ const doy=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,1))/86400000);
+ const daily=dailyMessages[doy%dailyMessages.length];
+ document.getElementById("meaningTitle").textContent=exact?exact.title:(weekday?"Cuma Günü":daily[0]);
+ document.getElementById("meaning").textContent=exact?exact.meaning:(weekday?"Cuma günü; dua, salavat, birlik ve kardeşliği hatırlamak için güzel bir fırsattır. "+daily[1]:daily[1]);
+ document.getElementById("timeline").innerHTML=events.map(e=>{
+  const distance=dayDistance(midnight,dateParts(e.date));
+  const status=distance<0?"Geride kaldı":distance===0?"Bugün":distance+" gün kaldı";
+  return '<article class="event"><time datetime="'+e.date+'">'+new Intl.DateTimeFormat("tr-TR",{day:"numeric",month:"long",year:"numeric"}).format(dateParts(e.date))+'</time><div><strong>'+e.title+'</strong><small>'+status+'</small></div></article>';
+ }).join("");
+}
+updateCalendar();
+const nextMidnight=new Date();nextMidnight.setHours(24,0,2,0);
+setTimeout(()=>{updateCalendar();setInterval(updateCalendar,60000);},Math.max(1000,nextMidnight.getTime()-Date.now()));
+</script>
+</body>
+</html>
