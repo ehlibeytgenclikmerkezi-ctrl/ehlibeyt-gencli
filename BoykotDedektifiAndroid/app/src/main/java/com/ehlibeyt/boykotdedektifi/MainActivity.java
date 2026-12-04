@@ -1,12 +1,14 @@
 package com.ehlibeyt.boykotdedektifi;
 
+import android.Manifest;
 import android.app.Activity;
+import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.content.Intent;
 import android.widget.Toast;
 
 import com.google.zxing.integration.android.IntentIntegrator;
@@ -22,6 +24,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
+    private static final int CAMERA_PERMISSION_REQUEST = 410;
     private WebView web;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
@@ -34,21 +37,34 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(true);
         web.setWebViewClient(new WebViewClient());
         web.addJavascriptInterface(new AppBridge(), "Android");
-        web.setBackgroundColor(0xFFF3F7F4);
+        web.setBackgroundColor(0xFFF6F4EC);
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
+    }
+
+    private void launchBarcodeScanner() {
+        try {
+            IntentIntegrator scan = new IntentIntegrator(this);
+            scan.setDesiredBarcodeFormats(IntentIntegrator.ALL_CODE_TYPES);
+            scan.setPrompt("Ürün barkodunu kameraya gösterin");
+            scan.setCameraId(0);
+            scan.setBeepEnabled(false);
+            scan.setBarcodeImageEnabled(false);
+            scan.setOrientationLocked(false);
+            scan.initiateScan();
+        } catch (Exception e) {
+            Toast.makeText(this, "Kamera başlatılamadı. Uygulama izinlerini kontrol edin.", Toast.LENGTH_LONG).show();
+        }
     }
 
     private class AppBridge {
         @JavascriptInterface public void scanBarcode() {
             runOnUiThread(() -> {
-                IntentIntegrator scan = new IntentIntegrator(MainActivity.this);
-                scan.setDesiredBarcodeFormats(IntentIntegrator.ALL_CODE_TYPES);
-                scan.setPrompt("Ürün barkodunu kameraya gösterin");
-                scan.setCameraId(0);
-                scan.setBeepEnabled(false);
-                scan.setBarcodeImageEnabled(false);
-                scan.initiateScan();
+                if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{Manifest.permission.CAMERA}, CAMERA_PERMISSION_REQUEST);
+                } else {
+                    launchBarcodeScanner();
+                }
             });
         }
 
@@ -62,7 +78,7 @@ public class MainActivity extends Activity {
                     connection.setRequestMethod("GET");
                     connection.setConnectTimeout(12000);
                     connection.setReadTimeout(12000);
-                    connection.setRequestProperty("User-Agent", "BoykotDedektifi/1.1");
+                    connection.setRequestProperty("User-Agent", "BoykotDedektifi/1.2");
                     try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
                         StringBuilder body = new StringBuilder();
                         String line;
@@ -76,6 +92,7 @@ public class MainActivity extends Activity {
                 }
                 final String result = response;
                 runOnUiThread(() -> {
+                    if (web == null) return;
                     if (result == null) {
                         web.evaluateJavascript("document.getElementById('updateStatus').textContent='Çevrim içi liste alınamadı; kayıtlı liste gösteriliyor.';", null);
                     } else {
@@ -87,7 +104,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface public void lookupBarcode(String code) {
             if (code == null || !code.matches("[0-9]{8,14}")) {
-                runOnUiThread(() -> web.evaluateJavascript("document.getElementById('product').textContent='Geçersiz barkod.';", null));
+                runOnUiThread(() -> { if (web != null) web.evaluateJavascript("document.getElementById('product').textContent='Geçersiz barkod.';", null); });
                 return;
             }
             executor.execute(() -> {
@@ -99,7 +116,7 @@ public class MainActivity extends Activity {
                     connection.setRequestMethod("GET");
                     connection.setConnectTimeout(12000);
                     connection.setReadTimeout(12000);
-                    connection.setRequestProperty("User-Agent", "BoykotDedektifi/1.1 (Android app)");
+                    connection.setRequestProperty("User-Agent", "BoykotDedektifi/1.2 (Android app)");
                     try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
                         StringBuilder body = new StringBuilder();
                         String line;
@@ -113,9 +130,9 @@ public class MainActivity extends Activity {
                 }
                 final String result = response;
                 runOnUiThread(() -> {
+                    if (web == null) return;
                     try {
-                        String safe = JSONObject.quote(result);
-                        web.evaluateJavascript("window.onProductData(" + safe + ");", null);
+                        web.evaluateJavascript("window.onProductData(" + JSONObject.quote(result) + ");", null);
                     } catch (Exception e) {
                         Toast.makeText(MainActivity.this, "Ürün bilgisi alınamadı", Toast.LENGTH_SHORT).show();
                     }
@@ -124,21 +141,32 @@ public class MainActivity extends Activity {
         }
     }
 
-    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        IntentResult result = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
-        if (result != null) {
-            if (result.getContents() != null) {
-                String safe = JSONObject.quote(result.getContents());
-                web.evaluateJavascript("window.onNativeBarcode(" + safe + ");", null);
+    @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == CAMERA_PERMISSION_REQUEST) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                launchBarcodeScanner();
+            } else {
+                Toast.makeText(this, "Barkod taramak için kamera izni gereklidir. Barkodu elle de girebilirsiniz.", Toast.LENGTH_LONG).show();
             }
-            return;
         }
+    }
+
+    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        IntentResult result = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
+        if (result != null && result.getContents() != null && web != null) {
+            String safe = JSONObject.quote(result.getContents());
+            web.evaluateJavascript("window.onNativeBarcode(" + safe + ");", null);
+        }
     }
 
     @Override protected void onDestroy() {
         executor.shutdownNow();
-        if (web != null) web.destroy();
+        if (web != null) {
+            web.destroy();
+            web = null;
+        }
         super.onDestroy();
     }
 }
