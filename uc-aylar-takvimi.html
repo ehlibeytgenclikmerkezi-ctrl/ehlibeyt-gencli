@@ -50,6 +50,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <h2 id="meaningTitle">Günün mesajı</h2>
 <p id="meaning">Takvim hazırlanıyor…</p>
 </section>
+<section class="panel" aria-live="polite">
+<span class="tag">GÜNÜN HADİSİ</span>
+<h2 id="hadithTheme">Bugünün konusu</h2>
+<blockquote id="hadithText" style="margin:0;padding:12px 15px;border-left:3px solid var(--gold);background:#f7faf7;border-radius:8px;color:var(--green);font-weight:650">Hadis yükleniyor…</blockquote>
+<p id="hadithSource" style="margin-top:10px;font-size:12px;color:var(--muted)"></p>
+</section>
 <section class="panel">
 <h2>Önemli günler</h2>
 <p>Geri sayımlar her gün otomatik yenilenir.</p>
@@ -82,6 +88,42 @@ const dailyMessages=[
 ["Zaman","Zamanımızı faydalı işler, öğrenme ve dinlenme arasında dengeli kullanalım."],
 ["Kardeşlik","Farklılıklarımızı saygıyla karşılayıp ortak iyiliklerde buluşalım."]
 ];
+// Hadis mealleri: tema ve kaynak bilgisiyle; her gün takvim gününe göre seçilir.
+const hadithBank=[
+{theme:"Niyet ve başlangıç",text:"Ameller niyetlere göredir.",source:"Buhârî, Bed’ü’l-vahy 1; Müslim, İmâre 155"},
+{theme:"Niyet ve başlangıç",text:"Allah katında en sevimli ameller, az da olsa devamlı olanlardır.",source:"Buhârî, Rikāk 18; Müslim, Salâtü’l-müsâfirîn 216"},
+{theme:"İlim",text:"Kim ilim öğrenmek için bir yola girerse Allah ona cennete giden yolu kolaylaştırır.",source:"Müslim, Zikir 39"},
+{theme:"İlim",text:"Sizin en hayırlınız Kur’an’ı öğrenen ve öğretendir.",source:"Buhârî, Fezâilü’l-Kur’ân 21"},
+{theme:"Şükür",text:"İnsanlara teşekkür etmeyen, Allah’a da şükretmez.",source:"Ebû Dâvûd, Edeb 11; Tirmizî, Birr 35"},
+{theme:"Şükür",text:"Müminin işi hayret vericidir; her hâli onun için hayırdır.",source:"Müslim, Zühd 64"},
+{theme:"Aile ve saygı",text:"Sizin en hayırlınız, ailesine karşı en hayırlı olanınızdır.",source:"Tirmizî, Menâkıb 63"},
+{theme:"Aile ve saygı",text:"Büyüklerimize saygı göstermeyen, küçüklerimize merhamet etmeyen bizden değildir.",source:"Tirmizî, Birr 15"},
+{theme:"Paylaşmak",text:"Her iyilik bir sadakadır.",source:"Buhârî, Edeb 33; Müslim, Zekât 52"},
+{theme:"Paylaşmak",text:"Yarım hurma ile de olsa kendinizi ateşten koruyun.",source:"Buhârî, Zekât 10; Müslim, Zekât 66"},
+{theme:"Sabır",text:"Sabır, ilk karşılaşılan sarsıntı anındadır.",source:"Buhârî, Cenâiz 32; Müslim, Cenâiz 15"},
+{theme:"Sabır",text:"Güçlü kimse, öfke anında kendine hâkim olandır.",source:"Buhârî, Edeb 76; Müslim, Birr 107"},
+{theme:"Dua",text:"Dua ibadetin özüdür.",source:"Tirmizî, Deavât 1 (hadis olarak rivayet edilmiştir)"},
+{theme:"Dua",text:"Allah’ı anan ile anmayanın durumu, diri ile ölü gibidir.",source:"Buhârî, Deavât 66"},
+{theme:"Güzel ahlak",text:"Müslüman, elinden ve dilinden diğer Müslümanların güvende olduğu kimsedir.",source:"Buhârî, Îmân 4; Müslim, Îmân 64"},
+{theme:"Güzel ahlak",text:"Allah’a ve ahiret gününe iman eden ya hayır söylesin ya da sussun.",source:"Buhârî, Edeb 31; Müslim, Îmân 74"},
+{theme:"Tefekkür",text:"Akıllı kişi nefsini hesaba çeken ve ölüm sonrası için çalışandır.",source:"Tirmizî, Sıfatü’l-kıyâme 25"},
+{theme:"Tefekkür",text:"İki nimet vardır ki insanların çoğu onların kıymetini bilmez: sağlık ve boş vakit.",source:"Buhârî, Rikāk 1"},
+{theme:"Merhamet",text:"Merhamet etmeyene merhamet edilmez.",source:"Buhârî, Edeb 18; Müslim, Fedâil 65"},
+{theme:"Merhamet",text:"Yeryüzündekilere merhamet edin ki gökteki de size merhamet etsin.",source:"Tirmizî, Birr 16; Ebû Dâvûd, Edeb 58"},
+{theme:"Zaman",text:"İki nimet vardır ki insanların çoğu onların kıymetini bilmez: sağlık ve boş vakit.",source:"Buhârî, Rikāk 1"},
+{theme:"Zaman",text:"Allah katında en sevimli ameller, az da olsa devamlı olanlardır.",source:"Buhârî, Rikāk 18; Müslim, Salâtü’l-müsâfirîn 216"},
+{theme:"Kardeşlik",text:"Sizden biri kendisi için istediğini kardeşi için de istemedikçe iman etmiş olmaz.",source:"Buhârî, Îmân 7; Müslim, Îmân 71"},
+{theme:"Kardeşlik",text:"Müminler birbirlerine merhamet ve şefkatte bir beden gibidir.",source:"Buhârî, Edeb 27; Müslim, Birr 66"}
+];
+const eventHadithTheme={
+"Üç Ayların Başlangıcı • Regaip Kandili":"Niyet ve başlangıç",
+"Miraç Kandili":"Dua",
+"Şaban Ayının Başlangıcı":"Niyet ve başlangıç",
+"Berat Kandili":"Dua",
+"Ramazan Ayı • İlk Oruç":"Sabır",
+"Kadir Gecesi":"Kur’an ve dua",
+"Ramazan Bayramı • 1. Gün":"Paylaşmak"
+};
 const dateParts=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const dayKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const dayDistance=(a,b)=>Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/86400000);
@@ -107,6 +149,13 @@ function updateCalendar(){
  const daily=dailyMessages[doy%dailyMessages.length];
  document.getElementById("meaningTitle").textContent=exact?exact.title:(weekday?"Cuma Günü":daily[0]);
  document.getElementById("meaning").textContent=exact?exact.meaning:(weekday?"Cuma günü; dua, salavat, birlik ve kardeşliği hatırlamak için güzel bir fırsattır. "+daily[1]:daily[1]);
+ let theme=exact?(eventHadithTheme[exact.title]||"Niyet ve başlangıç"):(weekday?"Kardeşlik":daily[0]);
+ if(theme==="Kur’an ve dua") theme="İlim";
+ const matching=hadithBank.filter(h=>h.theme===theme);
+ const hadith=matching.length?matching[Math.floor(doy/12)%matching.length]:hadithBank[doy%hadithBank.length];
+ document.getElementById("hadithTheme").textContent=theme+" • Hadis-i şerif";
+ document.getElementById("hadithText").textContent="“"+hadith.text+"”";
+ document.getElementById("hadithSource").textContent="Kaynak: "+hadith.source+" • Türkçe meal
  document.getElementById("timeline").innerHTML=events.map(e=>{
   const distance=dayDistance(midnight,dateParts(e.date));
   const status=distance<0?"Geride kaldı":distance===0?"Bugün":distance+" gün kaldı";
