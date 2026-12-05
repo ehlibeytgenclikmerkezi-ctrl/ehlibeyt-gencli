@@ -94,10 +94,12 @@ public class MainActivity extends Activity {
         LinearLayout header = column();
         header.setPadding(dp(20), dp(22), dp(20), dp(24));
         header.setBackground(shape(GREEN, GOLD, 0));
-        TextView logo = text("⌕", 42, Color.WHITE, true);
-        logo.setGravity(Gravity.CENTER);
-        logo.setBackground(shape(GOLD, 0, 50));
-        header.addView(logo, lp(62,62));
+        ImageView logo = new ImageView(this);
+        try { logo.setImageBitmap(android.graphics.BitmapFactory.decodeStream(getAssets().open("logo.webp"))); }
+        catch (Exception ignored) { logo.setImageResource(android.R.drawable.ic_menu_search); }
+        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        logo.setBackground(shape(Color.WHITE, GOLD, 50));
+        header.addView(logo, lp(82,82));
         TextView title = text("BOYKOT DEDEKTİFİ", 14, Color.rgb(241,217,149), true);
         title.setPadding(0, dp(12), 0, 0);
         header.addView(title);
