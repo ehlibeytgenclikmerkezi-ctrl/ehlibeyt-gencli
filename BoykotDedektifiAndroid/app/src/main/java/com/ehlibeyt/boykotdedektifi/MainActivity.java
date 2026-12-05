@@ -363,9 +363,9 @@ public class MainActivity extends Activity {
             scan.setCaptureActivity(CaptureActivity.class);
             scan.setDesiredBarcodeFormats(IntentIntegrator.ALL_CODE_TYPES);
             scan.setPrompt("Ürün barkodunu kameraya gösterin");
-            scan.setCameraId(0);scan.setBeepEnabled(false);scan.setBarcodeImageEnabled(false);scan.setOrientationLocked(false);
+            scan.setCameraId(-1);scan.setBeepEnabled(false);scan.setBarcodeImageEnabled(false);scan.setOrientationLocked(true);
             scan.initiateScan();
-        }catch(Exception e){Toast.makeText(this,"Barkod kamerası açılamadı.",Toast.LENGTH_LONG).show();}
+        }catch(Exception e){Toast.makeText(this,"Tarayıcı başlatılamadı: "+e.getClass().getSimpleName(),Toast.LENGTH_LONG).show();}
     }
 
     @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] grantResults) {
