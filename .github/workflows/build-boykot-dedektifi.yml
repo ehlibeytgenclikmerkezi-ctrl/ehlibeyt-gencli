@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Prepare custom launcher icon
+        run: |
+          mkdir -p BoykotDedektifiAndroid/app/src/main/res/drawable-nodpi
+          base64 -d BoykotDedektifiAndroid/app/src/main/assets/boykot_icon.b64 > BoykotDedektifiAndroid/app/src/main/res/drawable-nodpi/boykot_launcher.png
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
