@@ -95,7 +95,6 @@ public class MainActivity extends Activity {
     private String cleanSourceText(String raw) {
         if (raw == null) return "";
         String s = raw.replace("Boykot Dedektifi", "").replace("boykotdedektifi.com", "");
-        if (isBlockedSearch(s)) return "Bu arama desteklenmiyor.";
         s = s.replaceAll("(?m)^\\s*(Ana Sayfa|Hakkımızda|İletişim|Gizlilik Politikası)\\s*$", "");
         s = s.replaceAll("\\n{3,}", "\\n\\n").trim();
         if (s.length() > 6500) s = s.substring(0,6500) + "\\n\\n…";
