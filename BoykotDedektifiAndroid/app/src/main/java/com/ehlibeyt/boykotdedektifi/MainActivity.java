@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
                         if (!currentPage.equals("results") || resultText == null) return;
                         try {
                             Object parsed = new org.json.JSONTokener(value).nextValue();
-                            String content = parsed == null ? "" : parsed.toString().trim();
+                            String content = parsed == null ? "" : parsed.toString().replace("Boykot Dedektifi", "").replace("boykotdedektifi.com", "").trim();
                             if (content.isEmpty() || content.equals("null")) {
                                 resultText.setText("Bu arama için kaynakta sonuç alınamadı. Farklı bir marka veya ürün adı deneyebilirsin.");
                             } else {
@@ -184,7 +184,7 @@ public class MainActivity extends Activity {
         resultText.setPadding(dp(14),dp(14),dp(14),dp(14));
         resultText.setBackground(shape(Color.WHITE,14));
         body.addView(resultText,new LinearLayout.LayoutParams(-1,-2));
-        TextView disclaimer=text("Bilgiler Boykot Dedektifi kaynağından alınır. Değerlendirmeler değişebilir; karar vermeden önce kaynak bilgilerini kontrol et.",12,Color.DKGRAY,false);
+        TextView disclaimer=text("Değerlendirmeler zamanla değişebilir. Sonuç bulunmaması tek başına boykot dışı olduğu anlamına gelmez.",12,Color.DKGRAY,false);
         disclaimer.setPadding(0,dp(12),0,0); body.addView(disclaimer);
         attachWeb();
         web.setVisibility(View.GONE);
