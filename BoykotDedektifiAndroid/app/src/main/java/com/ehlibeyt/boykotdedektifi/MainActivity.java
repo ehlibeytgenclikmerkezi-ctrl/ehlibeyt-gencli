@@ -148,7 +148,11 @@ public class MainActivity extends Activity {
         addNav();
     }
 
-    private void attachWeb() {\n        if(web.getParent() instanceof ViewGroup) ((ViewGroup)web.getParent()).removeView(web);\n    }\n\n    private void showResults(String url,String title) {
+    private void attachWeb() {
+        if(web.getParent() instanceof ViewGroup) ((ViewGroup)web.getParent()).removeView(web);
+    }
+
+    private void showResults(String url,String title) {
         currentPage="source"; setup(title);
         TextView loading=text("Resmî kaynak açılıyor…",14,DARK,false); loading.setPadding(dp(14),dp(8),dp(14),dp(8)); root.addView(loading);
         root.addView(web,new LinearLayout.LayoutParams(-1,0,1));
