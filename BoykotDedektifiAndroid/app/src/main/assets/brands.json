@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2024-11-30",
-  "title": "BDS Movement hedef sınıflandırması",
+  "checkedAt": "Kaynak derlemeleri: BDS Movement 30.11.2024 ve Apartheid-Free Zone 2025",
+  "title": "Kaynaklandırılmış BDS hedef sınıflandırması",
   "sourcePublished": "2024-11-30",
   "source": "https://bdsmovement.net/sites/default/files/2024-12/Guide%20to%20BDS%20Boycott%20%26%20Pressure%20Corporate%20Priority%20Targeting-30%20Nov%202024-Submitted%20by%20BDS%20movement.pdf",
   "brands": [
@@ -225,6 +225,52 @@
         "Teva Pharmaceuticals"
       ],
       "source": "BDS Movement – 30.11.2024 rehberi"
+    },
+    {
+      "name": "Xbox",
+      "category": "Oyun ve teknoloji",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "Xbox",
+        "Microsoft Gaming"
+      ],
+      "source": "BDS rehberiyle ilişkili AFZ özeti (2025)"
+    },
+    {
+      "name": "Reebok",
+      "category": "Giyim ve spor",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "Reebok"
+      ],
+      "source": "Apartheid-Free Zone BDS özeti (2025)"
+    },
+    {
+      "name": "Wolt",
+      "category": "Teslimat",
+      "status": "Desteklenen kampanya",
+      "aliases": [
+        "Wolt"
+      ],
+      "source": "Apartheid-Free Zone BDS özeti (2025)"
+    },
+    {
+      "name": "Caltex",
+      "category": "Enerji",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "Caltex"
+      ],
+      "source": "BDS Movement: Chevron bağlantılı marka"
+    },
+    {
+      "name": "Texaco",
+      "category": "Enerji",
+      "status": "Öncelikli boykot hedefi",
+      "aliases": [
+        "Texaco"
+      ],
+      "source": "BDS Movement: Chevron bağlantılı marka"
     }
   ]
 }
