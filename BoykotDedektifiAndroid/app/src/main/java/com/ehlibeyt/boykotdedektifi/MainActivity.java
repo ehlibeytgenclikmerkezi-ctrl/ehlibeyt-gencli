@@ -100,13 +100,13 @@ public class MainActivity extends Activity {
     }
 
     private void showHome() {
-        currentPage="home"; setup("Ehlibeyt Boykot Dedektifi"); ScrollView s=scroll(); LinearLayout body=bodyOf(s);
+        currentPage="home"; setup("Ehlibeyt Boykot Rehberi"); ScrollView s=scroll(); LinearLayout body=bodyOf(s);
         TextView intro=text("Marka ve ürünler hakkında bilgi ara, kaynak bağlantılarını incele.",16,DARK,true);
         intro.setPadding(0,0,0,dp(14)); body.addView(intro);
         addCard(body,"Barkod Ara","Barkod numarasını yaz. Kamera taraması yok; doğrudan numarayla arama.","BARKOD NUMARASI GİR",()->showSearch("barcode"));
         addCard(body,"Marka / Ürün Ara","Marka ya da ürün adını yazarak kaynakta arama yap.","İSİM İLE ARA",()->showSearch("name"));
         addCard(body,"Kategoriler","Ürün ve marka konularına göre kaynak sayfalarını keşfet.","KATEGORİLERİ GÖR",()->showCategories());
-        addCard(body,"Kaynaklar","Boykot değerlendirmelerini ve kaynak açıklamalarını incele. Resmî kaynak: Boykot Dedektifi.","KAYNAKLARI AÇ",()->showSource());
+        addCard(body,"Kaynaklar","Boykot değerlendirmelerini ve kaynak açıklamalarını incele.","KAYNAKLARI AÇ",()->showSource());
         addNav();
     }
 
