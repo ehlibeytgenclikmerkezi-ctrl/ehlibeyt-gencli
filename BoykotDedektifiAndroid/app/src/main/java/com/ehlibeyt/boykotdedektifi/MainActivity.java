@@ -117,16 +117,16 @@ public class MainActivity extends Activity {
 
         LinearLayout scanCard = card();
         content.addView(scanCard, lp(-1,-2));
-        scanCard.addView(text("BARKOD İLE ÜRÜN SORGULA", 16, GREEN, true));
-        barcodeInput = edit("Barkod numarasını gir", true);
+        scanCard.addView(text("ÜRÜNÜ HIZLICA KONTROL ET", 16, GREEN, true));
+        barcodeInput = edit("Barkod numarasını buraya yaz", true);
         LinearLayout.LayoutParams inputLp = lp(-1,50);
         inputLp.topMargin = dp(12);
         scanCard.addView(barcodeInput, inputLp);
         LinearLayout buttons = row();
         LinearLayout.LayoutParams buttonsLp = lp(-1,48); buttonsLp.topMargin = dp(10);
         scanCard.addView(buttons, buttonsLp);
-        Button scan = button("Kamerayla tara");
-        Button lookup = button("Barkodu sorgula");
+        Button scan = button("📷 Kamerayla barkod tara");
+        Button lookup = button("Ürünü bul");
         buttons.addView(scan, new LinearLayout.LayoutParams(0, dp(46), 1));
         LinearLayout.LayoutParams gap = lp(8,1);
         View spacer = new View(this); buttons.addView(spacer,gap);
@@ -152,8 +152,8 @@ public class MainActivity extends Activity {
         LinearLayout searchCard = card();
         LinearLayout.LayoutParams searchCardLp = lp(-1,-2); searchCardLp.topMargin = dp(12);
         content.addView(searchCard,searchCardLp);
-        searchCard.addView(text("MARKA ARA",16,GREEN,true));
-        searchInput = edit("Marka adı veya kategori", false);
+        searchCard.addView(text("BOYKOT MARKASI ARA",16,GREEN,true));
+        searchInput = edit("Marka / ürün / kategori yaz", false);
         LinearLayout.LayoutParams searchLp = lp(-1,48); searchLp.topMargin = dp(10);
         searchCard.addView(searchInput,searchLp);
         filterSpinner = new Spinner(this);
@@ -310,15 +310,31 @@ public class MainActivity extends Activity {
         if(shown==0)brandList.addView(text("Eşleşme bulunamadı.",13,Color.DKGRAY,false));
     }
 
-    private JSONObject findBrand(String brand) {
-        String n=norm(brand);
-        if(n.isEmpty())return null;
-        for(JSONObject b:brands){
-            JSONArray a=b.optJSONArray("aliases");
-            if(a!=null)for(int i=0;i<a.length();i++)if(n.equals(norm(a.optString(i))))return b;
-            if(n.equals(norm(b.optString("name"))))return b;
+    private JSONArray findBrands(String brand) {
+        JSONArray found=new JSONArray();
+        if(brand==null||brand.trim().isEmpty())return found;
+        String[] parts=brand.split("[,;/|]");
+        for(String part:parts){
+            String n=norm(part);
+            if(n.isEmpty())continue;
+            for(JSONObject b:brands){
+                boolean matched=n.equals(norm(b.optString("name")));
+                JSONArray aliases=b.optJSONArray("aliases");
+                if(aliases!=null)for(int i=0;i<aliases.length();i++){
+                    String alias=norm(aliases.optString(i));
+                    if(!alias.isEmpty()&&(n.equals(alias)||n.contains(alias)||alias.contains(n)))matched=true;
+                }
+                if(matched){
+                    boolean already=false;
+                    for(int j=0;j<found.length();j++){
+                        JSONObject x=found.optJSONObject(j);
+                        if(x!=null&&x.optString("name").equals(b.optString("name")))already=true;
+                    }
+                    if(!already)found.put(b);
+                }
+            }
         }
-        return null;
+        return found;
     }
 
     private void lookupBarcode(String rawCode) {
@@ -329,18 +345,18 @@ public class MainActivity extends Activity {
         executor.execute(()->{
             HttpURLConnection c=null;
             try{
-                URL url=new URL("https://world.openfoodfacts.org/api/v2/product/"+code+".json?fields=product_name,brands,quantity");
+                URL url=new URL("https://world.openfoodfacts.org/api/v3.6/product/"+code+".json?fields=product_name,product_name_tr,brands,quantity,image_front_url");
                 c=(HttpURLConnection)url.openConnection();c.setConnectTimeout(12000);c.setReadTimeout(12000);
-                c.setRequestProperty("User-Agent","BoykotDedektifi/1.4 (Android app)");
+                c.setRequestProperty("User-Agent","BoykotDedektifi/1.6 (ehlibeyt.genclikmerkezi@gmail.com)");
                 JSONObject data=new JSONObject(readStream(c.getInputStream()));
                 runOnUiThread(()->{
                     if(data.optInt("status")!=1){showResult("Bu barkod Open Food Facts kayıtlarında bulunamadı. Marka adını ayrıca arayabilirsiniz.");return;}
                     JSONObject p=data.optJSONObject("product");
-                    String name=p==null?"Ürün adı yok":p.optString("product_name","Ürün adı bulunamadı");
+                    String name=p==null?"Ürün adı yok":p.optString("product_name_tr",p.optString("product_name","Ürün adı bulunamadı"));
                     String brand=p==null?"":p.optString("brands","");
-                    JSONObject match=findBrand(brand);
+                    JSONArray matches=findBrands(brand);
                     String msg="Ürün: "+name+"\nMarka: "+(brand.isEmpty()?"Belirtilmemiş":brand)+"\nBarkod: "+code+"\n";
-                    if(match!=null)msg+="Kaynak sınıfı: "+match.optString("status")+"\nEşleşen kayıt: "+match.optString("name")+"\nKaynak: "+match.optString("source");
+                    if(matches.length()>0){msg+="Kaynak eşleşmeleri:\n";for(int i=0;i<matches.length();i++){JSONObject match=matches.optJSONObject(i);if(match!=null)msg+="• "+match.optString("name")+" — "+match.optString("status")+"\nKaynak: "+match.optString("source")+"\n";}}
                     else msg+="Bu kaynak kaydında marka eşleşmesi yok. Bu, markanın kesin olarak boykot dışı olduğu anlamına gelmez.";
                     showResult(msg);
                 });
