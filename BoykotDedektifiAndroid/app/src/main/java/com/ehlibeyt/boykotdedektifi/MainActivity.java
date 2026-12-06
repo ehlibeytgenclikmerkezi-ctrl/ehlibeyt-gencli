@@ -27,6 +27,7 @@ public class MainActivity extends Activity {
     private LinearLayout root;
     private WebView web;
     private String currentPage = "home";
+    private TextView resultText;
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -36,7 +37,28 @@ public class MainActivity extends Activity {
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setLoadsImagesAutomatically(true);
-        web.setWebViewClient(new WebViewClient());
+        web.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                if (currentPage.equals("results") && resultText != null) {
+                    view.evaluateJavascript("(function(){return document.body ? document.body.innerText : '';})()", value -> {
+                        if (!currentPage.equals("results") || resultText == null) return;
+                        try {
+                            Object parsed = new org.json.JSONTokener(value).nextValue();
+                            String content = parsed == null ? "" : parsed.toString().trim();
+                            if (content.isEmpty() || content.equals("null")) {
+                                resultText.setText("Bu arama için kaynakta sonuç alınamadı. Farklı bir marka veya ürün adı deneyebilirsin.");
+                            } else {
+                                if (content.length() > 5000) content = content.substring(0, 5000) + "\\n\\n…";
+                                resultText.setText(content);
+                            }
+                        } catch (Exception e) {
+                            resultText.setText("Sonuç okunamadı. Lütfen tekrar dene.");
+                        }
+                    });
+                }
+            }
+        });
         showHome();
     }
 
@@ -135,7 +157,7 @@ public class MainActivity extends Activity {
         search.setOnClickListener(v->doSearch.run());
         input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
         input.setOnEditorActionListener((v,id,event)->{if(id==android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH){doSearch.run();return true;}return false;});
-        TextView note=text("Arama, kaynak internet sitesinde açılır. Sonuç bulunmaması tek başına boykot dışı olduğu anlamına gelmez.",13,Color.DKGRAY,false);
+        TextView note=text("Sonuçlar uygulama içinde gösterilir. Sonuç bulunmaması tek başına boykot dışı olduğu anlamına gelmez.",13,Color.DKGRAY,false);
         note.setPadding(0,dp(16),0,0); body.addView(note);
         addNav();
     }
@@ -153,10 +175,22 @@ public class MainActivity extends Activity {
     }
 
     private void showResults(String url,String title) {
-        currentPage="source"; setup(title);
-        TextView loading=text("Resmî kaynak açılıyor…",14,DARK,false); loading.setPadding(dp(14),dp(8),dp(14),dp(8)); root.addView(loading);
-        root.addView(web,new LinearLayout.LayoutParams(-1,0,1));
-        web.loadUrl(url); addNav();
+        currentPage="results"; setup(title);
+        ScrollView s=scroll(); LinearLayout body=bodyOf(s);
+        TextView heading=text("Arama sonuçları",17,DARK,true);
+        heading.setPadding(0,0,0,dp(10)); body.addView(heading);
+        resultText=text("Kaynak verileri alınıyor…",14,Color.rgb(55,65,62),false);
+        resultText.setGravity(Gravity.TOP);
+        resultText.setPadding(dp(14),dp(14),dp(14),dp(14));
+        resultText.setBackground(shape(Color.WHITE,14));
+        body.addView(resultText,new LinearLayout.LayoutParams(-1,-2));
+        TextView disclaimer=text("Bilgiler Boykot Dedektifi kaynağından alınır. Değerlendirmeler değişebilir; karar vermeden önce kaynak bilgilerini kontrol et.",12,Color.DKGRAY,false);
+        disclaimer.setPadding(0,dp(12),0,0); body.addView(disclaimer);
+        attachWeb();
+        web.setVisibility(View.GONE);
+        root.addView(web,new LinearLayout.LayoutParams(1,1));
+        addNav();
+        web.loadUrl(url);
     }
 
     private void showSource() {
@@ -168,8 +202,7 @@ public class MainActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        if(currentPage.equals("source") && web!=null && web.canGoBack()) { web.goBack(); return; }
-        if(currentPage.equals("search")||currentPage.equals("categories")||currentPage.equals("source")) { showHome(); return; }
+        if(currentPage.equals("search")||currentPage.equals("categories")||currentPage.equals("source")||currentPage.equals("results")) { showHome(); return; }
         super.onBackPressed();
     }
 }
