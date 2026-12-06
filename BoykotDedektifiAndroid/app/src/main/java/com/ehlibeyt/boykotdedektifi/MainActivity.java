@@ -115,6 +115,29 @@ public class MainActivity extends Activity {
         content.setPadding(dp(14), dp(15), dp(14), dp(28));
         root.addView(content, lp(-1,-2));
 
+        LinearLayout searchCard = card();
+        LinearLayout.LayoutParams searchCardLp = lp(-1,-2); searchCardLp.topMargin = dp(12);
+        content.addView(searchCard,searchCardLp);
+        searchCard.addView(text("MARKA ARA",16,GREEN,true));
+        searchInput = edit("Marka Ara...", false);
+        LinearLayout.LayoutParams searchLp = lp(-1,48); searchLp.topMargin = dp(10);
+        searchCard.addView(searchInput,searchLp);
+        filterSpinner = new Spinner(this);
+        String[] options = {"Tüm sınıflar","Öncelikli boykot hedefi","Desteklenen toplumsal kampanya","Baskı hedefi"};
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, options);
+        filterSpinner.setAdapter(adapter);
+        LinearLayout.LayoutParams spinnerLp = lp(-1,48); spinnerLp.topMargin = dp(7);
+        searchCard.addView(filterSpinner,spinnerLp);
+        countText = text("",12,Color.DKGRAY,false);
+        countText.setPadding(0,dp(8),0,0);
+        searchCard.addView(countText);
+        Button onlineSearch = button("İnternette ürün / marka ara");
+        onlineSearch.setTextColor(GREEN);
+        onlineSearch.setBackground(shape(Color.rgb(238,232,215),0,12));
+        LinearLayout.LayoutParams onlineLp = lp(-1,46); onlineLp.topMargin=dp(9);
+        searchCard.addView(onlineSearch,onlineLp);
+        onlineSearch.setOnClickListener(v -> searchOnlineProducts(searchInput.getText().toString().trim()));
+
         LinearLayout scanCard = card();
         content.addView(scanCard, lp(-1,-2));
         scanCard.addView(text("ÜRÜNÜ HIZLICA KONTROL ET", 16, GREEN, true));
@@ -149,28 +172,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams resultLp = lp(-1,-2); resultLp.topMargin = dp(10);
         scanCard.addView(resultText,resultLp);
 
-        LinearLayout searchCard = card();
-        LinearLayout.LayoutParams searchCardLp = lp(-1,-2); searchCardLp.topMargin = dp(12);
-        content.addView(searchCard,searchCardLp);
-        searchCard.addView(text("BOYKOT MARKASI ARA",16,GREEN,true));
-        searchInput = edit("Marka / ürün / kategori yaz", false);
-        LinearLayout.LayoutParams searchLp = lp(-1,48); searchLp.topMargin = dp(10);
-        searchCard.addView(searchInput,searchLp);
-        filterSpinner = new Spinner(this);
-        String[] options = {"Tüm sınıflar","Öncelikli boykot hedefi","Desteklenen toplumsal kampanya","Baskı hedefi"};
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, options);
-        filterSpinner.setAdapter(adapter);
-        LinearLayout.LayoutParams spinnerLp = lp(-1,48); spinnerLp.topMargin = dp(7);
-        searchCard.addView(filterSpinner,spinnerLp);
-        countText = text("",12,Color.DKGRAY,false);
-        countText.setPadding(0,dp(8),0,0);
-        searchCard.addView(countText);
-        Button onlineSearch = button("İnternette ürün / marka ara");
-        onlineSearch.setTextColor(GREEN);
-        onlineSearch.setBackground(shape(Color.rgb(238,232,215),0,12));
-        LinearLayout.LayoutParams onlineLp = lp(-1,46); onlineLp.topMargin=dp(9);
-        searchCard.addView(onlineSearch,onlineLp);
-        onlineSearch.setOnClickListener(v -> searchOnlineProducts(searchInput.getText().toString().trim()));
+
         brandList = column();
         LinearLayout.LayoutParams listLp = lp(-1,-2); listLp.topMargin = dp(10);
         content.addView(brandList,listLp);
