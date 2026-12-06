@@ -160,7 +160,11 @@ public class MainActivity extends Activity {
     }
 
     private void showSource() {
-        currentPage="source"; setup("Kaynaklar • Boykot Dedektifi"); attachWeb(); root.addView(web,new LinearLayout.LayoutParams(-1,0,1)); web.loadUrl(SOURCE); addNav();
+        currentPage="source"; setup("Kaynaklar • Boykot Dedektifi"); ScrollView s=scroll(); LinearLayout body=bodyOf(s);
+        TextView info=text("Bu uygulamada kullanılan bilgi kaynağı burada belirtilir. Kaynak ana sayfası otomatik olarak açılmaz.",15,DARK,false);
+        info.setPadding(0,0,0,dp(14)); body.addView(info);
+        addCard(body,"Boykot Dedektifi","Marka ve ürün aramalarında başvurulan kaynak.","KAYNAK BİLGİSİ",()->Toast.makeText(this,"Kaynak adı: Boykot Dedektifi",Toast.LENGTH_SHORT).show());
+        addNav();
     }
 
     @Override public void onBackPressed() {
