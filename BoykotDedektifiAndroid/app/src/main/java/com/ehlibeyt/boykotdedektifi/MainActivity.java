@@ -7,6 +7,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.content.Context;
 import android.net.Uri;
@@ -147,7 +148,7 @@ public class MainActivity extends Activity {
         addNav();
     }
 
-    private void showResults(String url,String title) {
+    private void attachWeb() {\n        if(web.getParent() instanceof ViewGroup) ((ViewGroup)web.getParent()).removeView(web);\n    }\n\n    private void showResults(String url,String title) {
         currentPage="source"; setup(title);
         TextView loading=text("Resmî kaynak açılıyor…",14,DARK,false); loading.setPadding(dp(14),dp(8),dp(14),dp(8)); root.addView(loading);
         root.addView(web,new LinearLayout.LayoutParams(-1,0,1));
@@ -155,7 +156,7 @@ public class MainActivity extends Activity {
     }
 
     private void showSource() {
-        currentPage="source"; setup("Resmî Boykot Dedektifi"); root.addView(web,new LinearLayout.LayoutParams(-1,0,1)); web.loadUrl(SOURCE); addNav();
+        currentPage="source"; setup("Resmî Boykot Dedektifi"); attachWeb(); root.addView(web,new LinearLayout.LayoutParams(-1,0,1)); web.loadUrl(SOURCE); addNav();
     }
 
     @Override public void onBackPressed() {
