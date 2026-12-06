@@ -265,7 +265,7 @@ public class MainActivity extends Activity {
             TextView emoji=text(c[2],25,DARK,true); emoji.setGravity(Gravity.CENTER); card.addView(emoji,new LinearLayout.LayoutParams(dp(44),dp(44)));
             LinearLayout infoCol=new LinearLayout(this); infoCol.setOrientation(LinearLayout.VERTICAL);
             TextView name=text(c[0],14,DARK,true); infoCol.addView(name);
-            TextView count=text(c[1]+" marka kaydı",11,Color.GRAY,false); infoCol.addView(count);
+            TextView count=text("Marka / ürün kategorisi",11,Color.GRAY,false); infoCol.addView(count);
             LinearLayout.LayoutParams ilp=new LinearLayout.LayoutParams(0,-2,1); ilp.leftMargin=dp(10); card.addView(infoCol,ilp);
             TextView arrow=text("›",27,DARK,true); card.addView(arrow);
             card.setOnClickListener(v->showResults(SOURCE+"?s="+Uri.encode(c[0]),c[0]));
