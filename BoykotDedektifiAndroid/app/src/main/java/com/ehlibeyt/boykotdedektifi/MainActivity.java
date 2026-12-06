@@ -165,6 +165,12 @@ public class MainActivity extends Activity {
         countText = text("",12,Color.DKGRAY,false);
         countText.setPadding(0,dp(8),0,0);
         searchCard.addView(countText);
+        Button onlineSearch = button("İnternette ürün / marka ara");
+        onlineSearch.setTextColor(GREEN);
+        onlineSearch.setBackground(shape(Color.rgb(238,232,215),0,12));
+        LinearLayout.LayoutParams onlineLp = lp(-1,46); onlineLp.topMargin=dp(9);
+        searchCard.addView(onlineSearch,onlineLp);
+        onlineSearch.setOnClickListener(v -> searchOnlineProducts(searchInput.getText().toString().trim()));
         brandList = column();
         LinearLayout.LayoutParams listLp = lp(-1,-2); listLp.topMargin = dp(10);
         content.addView(brandList,listLp);
@@ -365,6 +371,43 @@ public class MainActivity extends Activity {
         });
     }
 
+    private void searchOnlineProducts(String term) {
+        if(term==null||term.trim().length()<2){showResult("Arama için en az 2 harf yazın.");return;}
+        showResult("Open Food Facts ürün veritabanında aranıyor…");
+        executor.execute(()->{
+            HttpURLConnection c=null;
+            try{
+                String q=java.net.URLEncoder.encode(term.trim(),"UTF-8");
+                URL url=new URL("https://world.openfoodfacts.org/cgi/search.pl?search_terms="+q+"&search_simple=1&action=process&json=1&page_size=25&fields=product_name,product_name_tr,brands,code,quantity");
+                c=(HttpURLConnection)url.openConnection();c.setConnectTimeout(15000);c.setReadTimeout(15000);
+                c.setRequestProperty("User-Agent","BoykotDedektifi/1.7 (ehlibeyt.genclikmerkezi@gmail.com)");
+                JSONObject data=new JSONObject(readStream(c.getInputStream()));
+                JSONArray products=data.optJSONArray("products");
+                StringBuilder out=new StringBuilder("Open Food Facts • ");
+                out.append(products==null?0:products.length()).append(" ürün sonucu\\n\\n");
+                int n=0;
+                if(products!=null)for(int i=0;i<products.length()&&n<25;i++){
+                    JSONObject p=products.optJSONObject(i);if(p==null)continue;
+                    String name=p.optString("product_name_tr",p.optString("product_name","")).trim();
+                    String brand=p.optString("brands","").trim();String code=p.optString("code","");
+                    if(name.isEmpty()&&brand.isEmpty())continue;
+                    JSONArray matches=findBrands(brand);
+                    out.append("• ").append(name.isEmpty()?"Ürün adı girilmemiş":name).append("\\n");
+                    out.append("Marka: ").append(brand.isEmpty()?"Belirtilmemiş":brand).append("\\n");
+                    if(matches.length()>0){
+                        JSONObject match=matches.optJSONObject(0);
+                        out.append("Kaynak listesi: ").append(match.optString("status")).append(" (").append(match.optString("name")).append(")\\n");
+                    } else out.append("Kaynak listesinde doğrudan eşleşme yok; bu kesin boykot dışı demek değildir.\\n");
+                    if(!code.isEmpty())out.append("Barkod: ").append(code).append("\\n");
+                    out.append("\\n");n++;
+                }
+                final String message=products==null||products.length()==0?"Bu aramada ürün bulunamadı. Farklı yazım deneyin.":out.toString();
+                runOnUiThread(()->showResult(message));
+            }catch(Exception e){runOnUiThread(()->showResult("Ürün kataloğuna bağlanılamadı. İnternet bağlantısını kontrol edin."));}
+            finally{if(c!=null)c.disconnect();}
+        });
+    }
+
     private void showResult(String message) {
         resultText.setText(message);
         resultText.setVisibility(View.VISIBLE);
@@ -381,7 +424,7 @@ public class MainActivity extends Activity {
             scan.setCaptureActivity(CaptureActivity.class);
             scan.setDesiredBarcodeFormats(IntentIntegrator.ALL_CODE_TYPES);
             scan.setPrompt("Ürün barkodunu kameraya gösterin");
-            scan.setCameraId(-1);scan.setBeepEnabled(false);scan.setBarcodeImageEnabled(false);scan.setOrientationLocked(true);
+            scan.setCameraId(0);scan.setBeepEnabled(false);scan.setBarcodeImageEnabled(false);scan.setOrientationLocked(false);
             scan.initiateScan();
         }catch(Exception e){Toast.makeText(this,"Tarayıcı başlatılamadı: "+e.getClass().getSimpleName(),Toast.LENGTH_LONG).show();}
     }
