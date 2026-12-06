@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'BoykotDedektifiAndroid/**'
+      - 'BoykotDedektifiAndroid/app/src/main/java/com/ehlibeyt/boykotdedektifi/MainActivity.java'
       - '.github/workflows/build-boykot-dedektifi.yml'
 jobs:
   build:
