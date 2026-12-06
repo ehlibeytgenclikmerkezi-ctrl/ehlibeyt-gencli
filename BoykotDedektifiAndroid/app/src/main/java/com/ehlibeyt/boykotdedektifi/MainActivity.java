@@ -100,13 +100,13 @@ public class MainActivity extends Activity {
     }
 
     private void showHome() {
-        currentPage="home"; setup("Boykot Dedektifi"); ScrollView s=scroll(); LinearLayout body=bodyOf(s);
-        TextView intro=text("Marka ve ürünleri resmî Boykot Dedektifi kaynağında araştır.",16,DARK,true);
+        currentPage="home"; setup("Ehlibeyt Boykot Rehberi"); ScrollView s=scroll(); LinearLayout body=bodyOf(s);
+        TextView intro=text("Marka ve ürünler hakkında bilgi ara, kaynak bağlantılarını incele.",16,DARK,true);
         intro.setPadding(0,0,0,dp(14)); body.addView(intro);
         addCard(body,"Barkod Ara","Barkod numarasını yaz. Kamera taraması yok; doğrudan numarayla arama.","BARKOD NUMARASI GİR",()->showSearch("barcode"));
         addCard(body,"Marka / Ürün Ara","Marka ya da ürün adını yazarak kaynakta arama yap.","İSİM İLE ARA",()->showSearch("name"));
         addCard(body,"Kategoriler","Ürün ve marka konularına göre kaynak sayfalarını keşfet.","KATEGORİLERİ GÖR",()->showCategories());
-        addCard(body,"Boykot Bilgileri","Boykot değerlendirmelerini ve kaynak açıklamalarını incele.","RESMÎ SİTEYİ AÇ",()->showSource());
+        addCard(body,"Kaynaklar","Boykot değerlendirmelerini ve kaynak açıklamalarını incele. Resmî kaynak: Boykot Dedektifi.","KAYNAKLARI AÇ",()->showSource());
         addNav();
     }
 
@@ -135,7 +135,7 @@ public class MainActivity extends Activity {
         search.setOnClickListener(v->doSearch.run());
         input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
         input.setOnEditorActionListener((v,id,event)->{if(id==android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH){doSearch.run();return true;}return false;});
-        TextView note=text("Arama, Boykot Dedektifi’nin internet kaynağında açılır. Sonuç bulunmaması tek başına boykot dışı olduğu anlamına gelmez.",13,Color.DKGRAY,false);
+        TextView note=text("Arama, kaynak internet sitesinde açılır. Sonuç bulunmaması tek başına boykot dışı olduğu anlamına gelmez.",13,Color.DKGRAY,false);
         note.setPadding(0,dp(16),0,0); body.addView(note);
         addNav();
     }
@@ -160,7 +160,7 @@ public class MainActivity extends Activity {
     }
 
     private void showSource() {
-        currentPage="source"; setup("Resmî Boykot Dedektifi"); attachWeb(); root.addView(web,new LinearLayout.LayoutParams(-1,0,1)); web.loadUrl(SOURCE); addNav();
+        currentPage="source"; setup("Kaynaklar • Boykot Dedektifi"); attachWeb(); root.addView(web,new LinearLayout.LayoutParams(-1,0,1)); web.loadUrl(SOURCE); addNav();
     }
 
     @Override public void onBackPressed() {
