@@ -95,6 +95,7 @@ public class MainActivity extends Activity {
     private String cleanSourceText(String raw) {
         if (raw == null) return "";
         String s = raw.replace("Boykot Dedektifi", "").replace("boykotdedektifi.com", "");
+        if (isBlockedSearch(s)) return "Bu arama desteklenmiyor.";
         s = s.replaceAll("(?m)^\\s*(Ana Sayfa|Hakkımızda|İletişim|Gizlilik Politikası)\\s*$", "");
         s = s.replaceAll("\\n{3,}", "\\n\\n").trim();
         if (s.length() > 6500) s = s.substring(0,6500) + "\\n\\n…";
@@ -114,6 +115,10 @@ public class MainActivity extends Activity {
             String brand = p.optString("brands","");
             String quantity = p.optString("quantity","Belirtilmemiş");
             org.json.JSONArray tags = p.optJSONArray("categories_tags");
+            if (isBlockedSearch(name + " " + brand)) {
+                resultText.setText("Bu ürün grubu uygulamada sorgulanmıyor.");
+                return;
+            }
             if (tags != null) {
                 for (int i=0; i<tags.length(); i++) {
                     String tag = tags.optString(i,"").toLowerCase(java.util.Locale.ROOT);
@@ -206,7 +211,9 @@ public class MainActivity extends Activity {
         Runnable doSearch=()->{
             String q=input.getText().toString().trim(); if(q.isEmpty()){Toast.makeText(this,"Önce bir değer girin.",Toast.LENGTH_SHORT).show();return;}
             ((InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(input.getWindowToken(),0);
-            if(mode.equals("barcode")) lookupBarcode(q); else showResults(SOURCE+"?s="+Uri.encode(q),"Arama Sonuçları");
+            if(mode.equals("barcode")) lookupBarcode(q);
+            else if (isBlockedSearch(q)) Toast.makeText(this,"Bu arama desteklenmiyor.",Toast.LENGTH_LONG).show();
+            else showResults(SOURCE+"?s="+Uri.encode(q),"Arama Sonuçları");
         };
         search.setOnClickListener(v->doSearch.run());
         input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
