@@ -3,90 +3,164 @@ package com.ehlibeyt.boykotdedektifi;
 import android.app.Activity;
 import android.os.Bundle;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
+import android.content.Context;
+import android.net.Uri;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
-import com.google.zxing.integration.android.IntentIntegrator;
-import com.google.zxing.integration.android.IntentResult;
 
 public class MainActivity extends Activity {
     private static final String SOURCE = "https://www.boykotdedektifi.com/";
+    private static final int GREEN = Color.rgb(0,145,122);
+    private static final int DARK = Color.rgb(0,105,90);
+    private LinearLayout root;
     private WebView web;
+    private String currentPage = "home";
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
-        getWindow().setStatusBarColor(Color.rgb(0,145,122));
-        getWindow().setNavigationBarColor(Color.rgb(0,112,96));
-        LinearLayout page = new LinearLayout(this);
-        page.setOrientation(LinearLayout.VERTICAL);
-        page.setBackgroundColor(Color.WHITE);
-
-        LinearLayout bar = new LinearLayout(this);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(16,8,12,8);
-        bar.setBackgroundColor(Color.rgb(0,145,122));
-        TextView title = new TextView(this);
-        title.setText("Boykot Dedektifi");
-        title.setTextColor(Color.WHITE);
-        title.setTextSize(19);
-        title.setTypeface(null,1);
-        bar.addView(title,new LinearLayout.LayoutParams(0,dp(48),1));
-
-        Button scan = new Button(this);
-        scan.setText("Barkod Tara");
-        scan.setTextColor(Color.WHITE);
-        scan.setAllCaps(false);
-        scan.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(0,112,96)));
-        bar.addView(scan,new LinearLayout.LayoutParams(-2,dp(48)));
-        scan.setOnClickListener(v -> startScan());
-        page.addView(bar,new LinearLayout.LayoutParams(-1,dp(64)));
-
+        getWindow().setStatusBarColor(GREEN);
+        getWindow().setNavigationBarColor(DARK);
         web = new WebView(this);
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setLoadsImagesAutomatically(true);
         web.setWebViewClient(new WebViewClient());
-        page.addView(web,new LinearLayout.LayoutParams(-1,0,1));
-        setContentView(page);
-        web.loadUrl(SOURCE);
+        showHome();
     }
 
-    private int dp(int value) {
-        return (int)(value * getResources().getDisplayMetrics().density + 0.5f);
+    private int dp(int n) { return (int)(n * getResources().getDisplayMetrics().density + .5f); }
+
+    private GradientDrawable shape(int color, int radius) {
+        GradientDrawable d = new GradientDrawable();
+        d.setColor(color); d.setCornerRadius(dp(radius)); return d;
     }
 
-    private void startScan() {
-        IntentIntegrator scan = new IntentIntegrator(this);
-        scan.setDesiredBarcodeFormats(IntentIntegrator.ONE_D_CODE_TYPES);
-        scan.setPrompt("Ürünün barkodunu çerçeveye al");
-        scan.setBeepEnabled(true);
-        scan.setOrientationLocked(false);
-        scan.setCaptureActivity(com.journeyapps.barcodescanner.CaptureActivity.class);
-        scan.initiateScan();
+    private TextView text(String s, int size, int color, boolean bold) {
+        TextView t = new TextView(this); t.setText(s); t.setTextSize(size); t.setTextColor(color);
+        if(bold) t.setTypeface(null, Typeface.BOLD);
+        t.setGravity(Gravity.CENTER_VERTICAL); return t;
     }
 
-    @Override protected void onActivityResult(int requestCode,int resultCode,android.content.Intent data) {
-        IntentResult result = IntentIntegrator.parseActivityResult(requestCode,resultCode,data);
-        if(result != null) {
-            if(result.getContents() != null) {
-                String code = result.getContents();
-                new android.app.AlertDialog.Builder(this)
-                    .setTitle("Barkod okundu")
-                    .setMessage("Barkod: " + code + "\n\nMarka ve boykot durumunu resmî Boykot Dedektifi veri kaynağında kontrol edebilirsiniz.")
-                    .setPositiveButton("Resmî marka listesine git",(d,w)->web.loadUrl(SOURCE))
-                    .setNegativeButton("Kapat",null).show();
-            } else Toast.makeText(this,"Tarama iptal edildi",Toast.LENGTH_SHORT).show();
-            return;
+    private Button button(String label, boolean primary) {
+        Button b = new Button(this); b.setText(label); b.setAllCaps(false);
+        b.setTextColor(primary ? Color.WHITE : DARK);
+        b.setTextSize(15); b.setBackground(shape(primary ? GREEN : Color.rgb(230,246,242), 14));
+        b.setPadding(dp(14),dp(8),dp(14),dp(8)); return b;
+    }
+
+    private void setup(String title) {
+        root = new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL); root.setBackgroundColor(Color.rgb(246,249,248));
+        LinearLayout top = new LinearLayout(this); top.setGravity(Gravity.CENTER_VERTICAL); top.setPadding(dp(18),dp(8),dp(18),dp(8)); top.setBackgroundColor(GREEN);
+        TextView heading = text(title,19,Color.WHITE,true); top.addView(heading,new LinearLayout.LayoutParams(0,dp(54),1));
+        Button sourceBtn = button("Resmî Kaynak",false);
+        sourceBtn.setOnClickListener(v -> showSource());
+        top.addView(sourceBtn,new LinearLayout.LayoutParams(-2,dp(44)));
+        root.addView(top);
+        setContentView(root);
+    }
+
+    private ScrollView scroll() {
+        ScrollView s = new ScrollView(this);
+        LinearLayout body = new LinearLayout(this); body.setOrientation(LinearLayout.VERTICAL); body.setPadding(dp(18),dp(18),dp(18),dp(20));
+        s.addView(body); root.addView(s,new LinearLayout.LayoutParams(-1,0,1)); return s;
+    }
+
+    private LinearLayout bodyOf(ScrollView s) { return (LinearLayout)s.getChildAt(0); }
+
+    private void addCard(LinearLayout body, String title, String desc, String buttonText, Runnable action) {
+        LinearLayout card = new LinearLayout(this); card.setOrientation(LinearLayout.VERTICAL); card.setPadding(dp(16),dp(14),dp(16),dp(14)); card.setBackground(shape(Color.WHITE,18));
+        TextView h=text(title,18,DARK,true); card.addView(h);
+        TextView d=text(desc,14,Color.rgb(75,88,85),false); d.setPadding(0,dp(5),0,dp(12)); card.addView(d);
+        Button b=button(buttonText,true); b.setOnClickListener(v->action.run()); card.addView(b);
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2); lp.bottomMargin=dp(12); body.addView(card,lp);
+    }
+
+    private void addNav() {
+        LinearLayout nav=new LinearLayout(this); nav.setPadding(dp(6),dp(5),dp(6),dp(5)); nav.setBackgroundColor(Color.WHITE);
+        String[][] items={{"Ana Sayfa","home"},{"Ara","search"},{"Kategoriler","categories"},{"Kaynak","source"}};
+        for(String[] item:items) {
+            Button b=button(item[0],currentPage.equals(item[1]));
+            b.setTextSize(12); b.setPadding(dp(3),dp(4),dp(3),dp(4));
+            b.setOnClickListener(v->{if(item[1].equals("home"))showHome();else if(item[1].equals("search"))showSearch("name");else if(item[1].equals("categories"))showCategories();else showSource();});
+            nav.addView(b,new LinearLayout.LayoutParams(0,dp(48),1));
         }
-        super.onActivityResult(requestCode,resultCode,data);
+        root.addView(nav);
+    }
+
+    private void showHome() {
+        currentPage="home"; setup("Boykot Dedektifi"); ScrollView s=scroll(); LinearLayout body=bodyOf(s);
+        TextView intro=text("Marka ve ürünleri resmî Boykot Dedektifi kaynağında araştır.",16,DARK,true);
+        intro.setPadding(0,0,0,dp(14)); body.addView(intro);
+        addCard(body,"Barkod Ara","Barkod numarasını yaz. Kamera taraması yok; doğrudan numarayla arama.","BARKOD NUMARASI GİR",()->showSearch("barcode"));
+        addCard(body,"Marka / Ürün Ara","Marka ya da ürün adını yazarak kaynakta arama yap.","İSİM İLE ARA",()->showSearch("name"));
+        addCard(body,"Kategoriler","Ürün ve marka konularına göre kaynak sayfalarını keşfet.","KATEGORİLERİ GÖR",()->showCategories());
+        addCard(body,"Boykot Bilgileri","Boykot değerlendirmelerini ve kaynak açıklamalarını incele.","RESMÎ SİTEYİ AÇ",()->showSource());
+        addNav();
+    }
+
+    private void showSearch(String mode) {
+        currentPage="search"; setup(mode.equals("barcode")?"Barkod Ara":"Marka / Ürün Ara"); ScrollView s=scroll(); LinearLayout body=bodyOf(s);
+        TextView tip=text(mode.equals("barcode")?"Barkod numarasını gir":"Marka veya ürün adını gir",15,DARK,true);
+        tip.setPadding(0,0,0,dp(10)); body.addView(tip);
+        EditText input=new EditText(this); input.setSingleLine(true); input.setTextSize(17);
+        input.setHint(mode.equals("barcode")?"Örn. 869...":"Örn. ürün veya marka adı");
+        input.setPadding(dp(14),dp(12),dp(14),dp(12)); input.setBackground(shape(Color.WHITE,14));
+        body.addView(input,new LinearLayout.LayoutParams(-1,dp(58)));
+        Button search=button("Ara",true); search.setVisibility(View.GONE);
+        LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(-1,dp(52)); bp.topMargin=dp(12); body.addView(search,bp);
+        input.addTextChangedListener(new android.text.TextWatcher(){
+            public void beforeTextChanged(CharSequence a,int st,int count,int after){}
+            public void onTextChanged(CharSequence value,int st,int before,int count){search.setVisibility(value.toString().trim().isEmpty()?View.GONE:View.VISIBLE);}
+            public void afterTextChanged(android.text.Editable e){}
+        });
+        Runnable doSearch=()->{
+            String q=input.getText().toString().trim();
+            if(q.isEmpty())return;
+            ((InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(input.getWindowToken(),0);
+            String url=SOURCE+"?s="+Uri.encode(q);
+            showResults(url,mode.equals("barcode")?"Barkod arama sonuçları":"Marka / ürün sonuçları");
+        };
+        search.setOnClickListener(v->doSearch.run());
+        input.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        input.setOnEditorActionListener((v,id,event)->{if(id==android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH){doSearch.run();return true;}return false;});
+        TextView note=text("Arama, Boykot Dedektifi’nin internet kaynağında açılır. Sonuç bulunmaması tek başına boykot dışı olduğu anlamına gelmez.",13,Color.DKGRAY,false);
+        note.setPadding(0,dp(16),0,0); body.addView(note);
+        addNav();
+    }
+
+    private void showCategories() {
+        currentPage="categories"; setup("Kategoriler"); ScrollView s=scroll(); LinearLayout body=bodyOf(s);
+        TextView info=text("Kategoriyi seçerek resmî kaynakta aratabilirsin.",14,DARK,false); body.addView(info);
+        String[] cats={"Gıda ve İçecek","Temel Gıda","Giyim ve Tekstil","Kozmetik ve Kişisel Bakım","Teknoloji ve Elektronik","Temizlik Ürünleri","Restoran ve Kafeler","Sağlık","Ulaşım ve Enerji","Diğer Markalar"};
+        for(String c:cats) addCard(body,c,"Kaynakta kategori adına göre arama yap.","KATEGORİDE ARA",()->showResults(SOURCE+"?s="+Uri.encode(c),c));
+        addNav();
+    }
+
+    private void showResults(String url,String title) {
+        currentPage="source"; setup(title);
+        TextView loading=text("Resmî kaynak açılıyor…",14,DARK,false); loading.setPadding(dp(14),dp(8),dp(14),dp(8)); root.addView(loading);
+        root.addView(web,new LinearLayout.LayoutParams(-1,0,1));
+        web.loadUrl(url); addNav();
+    }
+
+    private void showSource() {
+        currentPage="source"; setup("Resmî Boykot Dedektifi"); root.addView(web,new LinearLayout.LayoutParams(-1,0,1)); web.loadUrl(SOURCE); addNav();
     }
 
     @Override public void onBackPressed() {
-        if(web != null && web.canGoBack()) web.goBack();
-        else super.onBackPressed();
+        if(currentPage.equals("source") && web!=null && web.canGoBack()) { web.goBack(); return; }
+        if(currentPage.equals("search")||currentPage.equals("categories")||currentPage.equals("source")) { showHome(); return; }
+        super.onBackPressed();
     }
 }
