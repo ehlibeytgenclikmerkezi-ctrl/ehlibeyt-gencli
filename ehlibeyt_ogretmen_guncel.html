@@ -44,7 +44,7 @@ label{display:block;font-size:13px;font-weight:750;margin:13px 0 6px}input,selec
    <button class="btn green wide">Giriş yap</button>
   </form>
   <form id="registerForm" class="hidden">
-   <label>Adın</label><input id="newName" maxlength="35" required placeholder="Örn. Efe">
+   <label>Takma adın</label><input id="newName" maxlength="35" placeholder="Gerçek adını yazmak zorunda değilsin">
    <label>Sınıfın</label><select id="newGrade"><option value="5">5. sınıf</option><option value="6">6. sınıf</option><option value="7">7. sınıf</option><option value="8">8. sınıf</option></select>
    <label>Kullanıcı adı</label><input id="newUser" minlength="3" maxlength="20" required placeholder="Kendine bir kullanıcı adı seç">
    <label>Şifre</label><input id="newPass" type="password" minlength="6" required placeholder="En az 6 karakter">
@@ -114,7 +114,7 @@ function setTab(which){
 }
 $('loginTab').onclick=()=>setTab('login');$('registerTab').onclick=()=>setTab('register');
 function showApp(user){
- current=user; $('studentName').textContent=user.nickname;$('studentGrade').textContent=user.grade+' . sınıf';
+ current=user; $('studentName').textContent=user.nickname;$('studentGrade').textContent=user.grade+'. sınıf';
  $('avatar').textContent=user.nickname.charAt(0).toLocaleUpperCase('tr-TR');$('welcomeName').textContent=user.nickname;
  $('auth').classList.remove('active');$('app').classList.add('active');$('joinedDate').textContent='Çevrim içi hesap';
 }
