@@ -40,14 +40,14 @@ public class MainActivity extends Activity {
         {"Diş Bakımı","37","🪥"},{"Dondurma","41","🍦"},{"E-ticaret","81","🛍️"},{"Eğlence","24","🎭"},
         {"Elektrikli Ev Aletleri","63","🔌"},{"Et ve Ürünleri","20","🥩"},{"Ev Ürünleri","40","🏠"},{"Evcil Hayvan","59","🐾"},
         {"Finans","46","🏦"},{"Gazlı İçecekler","41","🥤"},{"Giyim-Tekstil","216","👕"},{"Gofret","8","🍫"},
-        {"Haşere İlacı","14","🌿"},{"Hurma","48","🌴"},{"İçecek","96","🧃"},{"İnşaat-Tesisat","104","🧱"},
+        {"Hurma","48","🌴"},{"İçecek","96","🧃"},{"İnşaat-Tesisat","104","🧱"},
         {"İşletme","106","🏪"},{"Kahvaltılık","27","🍯"},{"Kahve","58","☕"},{"Kek","11","🍰"},
         {"Kişisel Bakım-Diğer","109","🧼"},{"Kırtasiye","35","✏️"},{"Kolonya","5","🧴"},{"Kozmetik","112","💄"},
         {"Lojistik","2","🚚"},{"Medya","40","📺"},{"Mobilya","31","🪑"},{"Motosiklet - Bisiklet","0","🚲"},
         {"Mutfak Eşyaları","44","🍽️"},{"Optik","4","👓"},{"Otomotiv","125","🚘"},{"Otomotiv Ürünleri","21","🛞"},
         {"Oyun","87","🎮"},{"Oyuncak","54","🧸"},{"Parfüm-Koku Spreyleri","86","🌸"},{"Peçete","18","🧻"},
         {"Pil-Batarya","4","🔋"},{"Sabun","41","🧼"},{"Saç Bakımı","98","💇"},{"Sağlık","144","➕"},
-        {"Sakız-Şekerleme","81","🍬"},{"Seyahat-Konaklama","29","🧳"},{"Sigara","25","📦"},{"Sigorta","29","🛡️"},
+        {"Sakız-Şekerleme","81","🍬"},{"Seyahat-Konaklama","29","🧳"},{"Sigorta","29","🛡️"},
         {"Şirket","104","🏢"},{"Su","46","💧"},{"Süpermarket","44","🛒"},{"Süt Ürünleri","98","🥛"},
         {"Takı","7","💍"},{"Tarayıcı-Arama Motoru","7","🌐"},{"Tarım-Ziraat","52","🌱"},{"Teknolojik Cihaz Aksesuarları","5","🎧"},
         {"Teknolojik Cihazlar","104","📱"},{"Temel Gıda","179","🥫"},{"Temizlik-Diğer","52","🧽"},{"Termos","4","🫙"},
@@ -113,6 +113,16 @@ public class MainActivity extends Activity {
             String name = p.optString("product_name", p.optString("product_name_tr","Ürün adı belirtilmemiş"));
             String brand = p.optString("brands","");
             String quantity = p.optString("quantity","Belirtilmemiş");
+            org.json.JSONArray tags = p.optJSONArray("categories_tags");
+            if (tags != null) {
+                for (int i=0; i<tags.length(); i++) {
+                    String tag = tags.optString(i,"").toLowerCase(java.util.Locale.ROOT);
+                    if (tag.contains("tobacco") || tag.contains("cigarette") || tag.contains("nicotine") || tag.contains("vaping") || tag.contains("pesticide") || tag.contains("insecticide")) {
+                        resultText.setText("Bu ürün grubu uygulamada sorgulanmıyor.");
+                        return;
+                    }
+                }
+            }
             barcodeSummary = "Ürün: " + name + "\nMarka: " + (brand.isEmpty() ? "Belirtilmemiş" : brand) + "\nMiktar: " + quantity + "\nBarkod: " + lastBarcode;
             if (brand.trim().isEmpty()) {
                 resultText.setText(barcodeSummary + "\n\nÜrünün marka bilgisi bulunamadı. Marka adını ayrıca aratın.");
@@ -179,7 +189,7 @@ public class MainActivity extends Activity {
         intro.setPadding(0,0,0,dp(14)); body.addView(intro);
         addCard(body,"Ürün Barkodu Sorgula","Barkod numarasını elle girerek ürün bilgisini ve marka değerlendirmesini görüntüleyin. Kamera kullanılmaz.","BARKOD İLE SORGULA",()->showSearch("barcode"));
         addCard(body,"Marka / Ürün Ara","Marka veya ürün adını yazın. Sonuçlar uygulama ekranında gösterilir.","ARAMAYI AÇ",()->showSearch("name"));
-        addCard(body,"Görselli Kategoriler","72 ürün ve marka kategorisinden seçim yapın.","KATEGORİLERİ GÖR",()->showCategories());
+        addCard(body,"Görselli Kategoriler","70 desteklenen ürün ve marka kategorisinden seçim yapın.","KATEGORİLERİ GÖR",()->showCategories());
         addCard(body,"Kaynaklar","Kullanılan bilgi kaynakları ve açıklamalar.","KAYNAKLARI AÇ",()->showSource());
         addNav();
     }
@@ -204,6 +214,14 @@ public class MainActivity extends Activity {
         TextView note=text(mode.equals("barcode")?"Kamera özelliği bulunmaz; barkod numarası elle girilir.":"Kaynak adı yalnızca Kaynaklar bölümünde gösterilir. Arama sonuçları bu ekranda görüntülenir.",12,Color.DKGRAY,false);
         note.setPadding(0,dp(12),0,0); body.addView(note); addNav();
     }
+    private boolean isBlockedSearch(String query) {
+        String q = query.toLowerCase(java.util.Locale.ROOT)
+            .replace("ı","i").replace("ş","s").replace("ğ","g").replace("ü","u").replace("ö","o").replace("ç","c");
+        String[] blocked = {"sigara","tutun","nikotin","vape","tobacco","cigarette","pestisit","hasere ilaci","bocek ilaci","insecticide","pesticide"};
+        for (String term : blocked) if (q.contains(term)) return true;
+        return false;
+    }
+
     private void lookupBarcode(String code) {
         String digits=code.replaceAll("[^0-9]","");
         if(digits.length()<8||digits.length()>14){Toast.makeText(this,"8–14 rakamdan oluşan barkod girin.",Toast.LENGTH_LONG).show();return;}
@@ -215,7 +233,7 @@ public class MainActivity extends Activity {
         note.setPadding(0,dp(12),0,0); body.addView(note); addNav();
         web.setVisibility(View.GONE); if(web.getParent() instanceof ViewGroup)((ViewGroup)web.getParent()).removeView(web);
         root.addView(web,new LinearLayout.LayoutParams(1,1));
-        web.loadUrl(OFF+Uri.encode(digits)+".json?fields=product_name,product_name_tr,brands,quantity,image_url");
+        web.loadUrl(OFF+Uri.encode(digits)+".json?fields=product_name,product_name_tr,brands,quantity,image_url,categories_tags");
     }
     private void showResults(String url,String title) {
         currentPage="results"; setup(title); ScrollView s=scroll(); LinearLayout body=bodyOf(s);
