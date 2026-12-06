@@ -46,7 +46,7 @@ public class MainActivity extends Activity {
         {"Lojistik","2","🚚"},{"Medya","40","📺"},{"Mobilya","31","🪑"},{"Motosiklet - Bisiklet","0","🚲"},
         {"Mutfak Eşyaları","44","🍽️"},{"Optik","4","👓"},{"Otomotiv","125","🚘"},{"Otomotiv Ürünleri","21","🛞"},
         {"Oyun","87","🎮"},{"Oyuncak","54","🧸"},{"Parfüm-Koku Spreyleri","86","🌸"},{"Peçete","18","🧻"},
-        {"Pil-Batarya","4","🔋"},{"Sabun","41","🧼"},{"Saç Bakımı","98","💇"},{"Sağlık","144","➕"},
+        {"Pil-Batarya","4","🔋"},{"Sabun","41","🧼"},{"Saç Bakımı","98","💇"},
         {"Sakız-Şekerleme","81","🍬"},{"Seyahat-Konaklama","29","🧳"},{"Sigorta","29","🛡️"},
         {"Şirket","104","🏢"},{"Su","46","💧"},{"Süpermarket","44","🛒"},{"Süt Ürünleri","98","🥛"},
         {"Takı","7","💍"},{"Tarayıcı-Arama Motoru","7","🌐"},{"Tarım-Ziraat","52","🌱"},{"Teknolojik Cihaz Aksesuarları","5","🎧"},
@@ -116,6 +116,10 @@ public class MainActivity extends Activity {
             String quantity = p.optString("quantity","Belirtilmemiş");
             org.json.JSONArray tags = p.optJSONArray("categories_tags");
             if (isBlockedSearch(name + " " + brand)) {
+                resultText.setText("Bu ürün grubu uygulamada sorgulanmıyor.");
+                return;
+            }
+            if (tags != null && isBlockedSearch(tags.toString())) {
                 resultText.setText("Bu ürün grubu uygulamada sorgulanmıyor.");
                 return;
             }
@@ -194,7 +198,7 @@ public class MainActivity extends Activity {
         intro.setPadding(0,0,0,dp(14)); body.addView(intro);
         addCard(body,"Ürün Barkodu Sorgula","Barkod numarasını elle girerek ürün bilgisini ve marka değerlendirmesini görüntüleyin. Kamera kullanılmaz.","BARKOD İLE SORGULA",()->showSearch("barcode"));
         addCard(body,"Marka / Ürün Ara","Marka veya ürün adını yazın. Sonuçlar uygulama ekranında gösterilir.","ARAMAYI AÇ",()->showSearch("name"));
-        addCard(body,"Görselli Kategoriler","70 desteklenen ürün ve marka kategorisinden seçim yapın.","KATEGORİLERİ GÖR",()->showCategories());
+        addCard(body,"Görselli Kategoriler","69 desteklenen ürün ve marka kategorisinden seçim yapın.","KATEGORİLERİ GÖR",()->showCategories());
         addCard(body,"Kaynaklar","Kullanılan bilgi kaynakları ve açıklamalar.","KAYNAKLARI AÇ",()->showSource());
         addNav();
     }
@@ -224,7 +228,7 @@ public class MainActivity extends Activity {
     private boolean isBlockedSearch(String query) {
         String q = query.toLowerCase(java.util.Locale.ROOT)
             .replace("ı","i").replace("ş","s").replace("ğ","g").replace("ü","u").replace("ö","o").replace("ç","c");
-        String[] blocked = {"sigara","tutun","nikotin","vape","tobacco","cigarette","pestisit","hasere ilaci","bocek ilaci","insecticide","pesticide"};
+        String[] blocked = {"sigara","tutun","nikotin","vape","tobacco","cigarette","pestisit","hasere ilaci","bocek ilaci","insecticide","pesticide","alkol","bira","sarap","vodka","viski","whisky","wine","beer","liquor","bahis","kumar","casino","gambling","betting","uyuşturucu","uyusturucu","esrar","marijuana","cannabis","cocaine","kokain","thc","cbd","steroid","tabanca","tufek","silah","mermi","muhimmat","knife","firearm","ammunition"};
         for (String term : blocked) if (q.contains(term)) return true;
         return false;
     }
