@@ -21,7 +21,11 @@ class PageParser(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "a" and attrs.get("href"):
-            self.current = {"href": attrs["href"], "parts": []}
+            self.current = {"href": attrs["href"], "parts": [], "images": []}
+        if tag == "img" and self.current is not None:
+            src = attrs.get("src") or attrs.get("data-src") or attrs.get("data-lazy-src")
+            if src:
+                self.current["images"].append(src)
         if tag == "h1":
             self.in_h1 = True
     def handle_endtag(self, tag):
@@ -100,6 +104,7 @@ def brand_records(url, html, fallback_category=""):
             "aliases": [],
             "source": "Boykot Dedektifi",
             "sourceUrl": href,
+            "logoUrl": urljoin(BASE, a["images"][0]) if a.get("images") else "",
             "reason": reason[:1800]
         })
     return out, category
