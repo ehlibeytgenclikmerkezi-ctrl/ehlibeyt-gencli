@@ -110,6 +110,7 @@ def main():
     for cat_url in cats:
         html = get(cat_url)
         p = parse(cat_url, html)
+        first_rows, _ = brand_records(cat_url, html)
         pages = {1}
         for a in p.anchors:
             href = urljoin(BASE, a["href"])
@@ -117,6 +118,12 @@ def main():
             if "pageNumber" in q:
                 try: pages.add(int(q["pageNumber"][0]))
                 except (ValueError, IndexError): pass
+        count_match = re.search(r"(\\d+)\\s*Marka\\s*Listeleniyor", html, re.I)
+        if count_match and first_rows:
+            total = int(count_match.group(1))
+            page_size = len(first_rows)
+            if page_size:
+                pages.update(range(1, (total + page_size - 1) // page_size + 1))
         for n in sorted(pages):
             jobs.append((cat_url, n, page_url(cat_url, n)))
     records = {}
