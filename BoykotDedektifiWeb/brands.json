@@ -308,8 +308,8 @@
         "Dimes",
         "DİMES Meyve Suyu"
       ],
-      "source": "Boykotmu DİMES kaydı; Boykot.co DİMES kaydı",
-      "reason": "İncelenen iki boykot kaynağında DİMES boykot edilmeyen / uygun marka olarak listeleniyor. Bu sonuç, yalnızca belirtilen kaynakların mevcut değerlendirmesini yansıtır; kaynaklar ve değerlendirmeler zamanla değişebilir."
+      "source": "Boykot Dedektifi",
+      "reason": "Boykot Dedektifi kayıtlarında DİMES için boykot kaydı bulunmadığından BOYKOT DEĞİL olarak gösterilir. Bu ifade yalnızca kullanılan kaynağın kayıt durumunu belirtir."
     }
   ],
   "reasonSource": "BDS Movement, Guide to BDS Boycott & Pressure Corporate Priority Targeting, 30 November 2024"
