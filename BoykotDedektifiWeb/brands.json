@@ -299,6 +299,17 @@
       ],
       "source": "BDS Movement: Chevron bağlantılı marka",
       "reason": "BDS Movement, Texaco'yu Chevron'un bağlı perakende yakıt markalarından biri olarak aynı kampanya kapsamında sayıyor."
+    },
+    {
+      "name": "DİMES",
+      "category": "İçecek",
+      "status": "Kaynaklarda boykot kaydı bulunamadı",
+      "aliases": [
+        "Dimes",
+        "DİMES Meyve Suyu"
+      ],
+      "source": "Boykotmu DİMES kaydı; Boykot.co DİMES kaydı",
+      "reason": "İncelenen iki boykot kaynağında DİMES boykot edilmeyen / uygun marka olarak listeleniyor. Bu sonuç, yalnızca belirtilen kaynakların mevcut değerlendirmesini yansıtır; kaynaklar ve değerlendirmeler zamanla değişebilir."
     }
   ],
   "reasonSource": "BDS Movement, Guide to BDS Boycott & Pressure Corporate Priority Targeting, 30 November 2024"
