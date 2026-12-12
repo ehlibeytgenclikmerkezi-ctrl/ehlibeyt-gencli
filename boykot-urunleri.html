@@ -35,7 +35,7 @@ button:hover{background:#123a2e;transform:translateY(-1px)}
 .muted{font-size:11px;color:var(--muted);margin-top:10px}
 .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .item{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 6px 18px #18392b08}
-.mark{width:44px;height:44px;border-radius:14px;background:#edf2e9;color:var(--green);display:grid;place-items:center;font-family:Georgia,serif;font-weight:800;font-size:16px;margin-bottom:12px}
+.mark{width:54px;height:54px;border-radius:15px;background:#fff;border:1px solid #e8e9e1;color:var(--green);display:grid;place-items:center;overflow:hidden;font-family:Georgia,serif;font-weight:800;font-size:16px;margin-bottom:12px}.mark img{width:100%;height:100%;object-fit:contain;padding:5px}.mark .initial{display:grid;place-items:center;width:100%;height:100%}
 .item b{display:block;font-size:16px}
 .status{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:20px;background:#f1f2ec;color:#53645a;font-size:10px;font-weight:800}
 .verdict{display:inline-block;margin:9px 0 2px;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:900;letter-spacing:.025em}
@@ -74,7 +74,7 @@ const DB='BoykotDedektifiWeb/brands.json';let brands=[],brandIndex=[];const $=id
 const norm=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'').trim();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function verdict(b){if(!b)return '<span class="verdict no">KAYIT BULUNAMADI</span>';const s=String(b.status||'').toLocaleLowerCase('tr');if(s==='uygun')return '<span class="verdict no">BOYKOT DEĞİL</span>';if(s.includes('şüpheli')||s.includes('araştır'))return '<span class="verdict review">ŞÜPHELİ / İNCELENİYOR</span>';return '<span class="verdict yes">BOYKOT</span>'}
-function card(b){return '<article class="item"><div class="mark">'+esc((b.name||'?').slice(0,2).toLocaleUpperCase('tr'))+'</div><b>'+esc(b.name)+'</b>'+verdict(b)+'<span class="status">'+esc(b.status||'Durum belirtilmemiş')+'</span><p>'+esc(b.category||'Kategori belirtilmemiş')+'</p></article>'}
+function card(b){const initials=esc((b.name||'?').slice(0,2).toLocaleUpperCase('tr'));const logo=b.logoUrl?'<img src="'+esc(b.logoUrl)+'" alt="'+esc(b.name)+' logosu" loading="lazy" onerror="this.remove();this.nextElementSibling.style.display=\'grid\'">':'';return '<article class="item"><div class="mark">'+logo+'<span class="initial" style="display:'+(b.logoUrl?'none':'grid')+'">'+initials+'</span></div><b>'+esc(b.name)+'</b>'+verdict(b)+'<span class="status">'+esc(b.status||'Durum belirtilmemiş')+'</span><p>'+esc(b.category||'Kategori belirtilmemiş')+'</p></article>'}
 function render(list){$('results').innerHTML=list.length?list.map(card).join(''):'<div class="item">Gösterilecek kayıt bulunamadı.</div>'}
 function search(){const q=$('query').value.trim();if(!q){$('detail').classList.remove('show');$('detail').innerHTML='';$('results').innerHTML='<div class="item">Bir marka adı aratın.</div>';return}const nq=norm(q);const hits=brandIndex.filter(x=>x.names.includes(nq)).map(x=>x.brand);
 if(!hits.length){$('detail').classList.remove('show');$('detail').innerHTML='';$('results').innerHTML='<div class="item">Boykot Dedektifi kayıtlarında “'+esc(q)+'” adıyla birebir eşleşen kayıt bulunamadı.</div>';return}
