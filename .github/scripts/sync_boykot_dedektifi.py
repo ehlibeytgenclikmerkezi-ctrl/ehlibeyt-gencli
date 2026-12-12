@@ -109,6 +109,39 @@ def brand_records(url, html, fallback_category=""):
         })
     return out, category
 
+
+class LogoParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.images = []
+        self.og_image = ""
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "meta":
+            prop = (attrs.get("property") or attrs.get("name") or "").lower()
+            if prop in ("og:image", "twitter:image") and attrs.get("content") and not self.og_image:
+                self.og_image = attrs["content"]
+        if tag == "img":
+            src = attrs.get("src") or attrs.get("data-src") or attrs.get("data-lazy-src")
+            if src:
+                self.images.append((src, attrs.get("alt", "")))
+
+def brand_logo(row):
+    try:
+        req = Request(row["sourceUrl"], headers={"User-Agent":"EhlibeytGenclikMerkezi-BoykotListSync/1.0", "Accept":"text/html"})
+        with urlopen(req, timeout=18) as response:
+            html = response.read().decode("utf-8", "replace")
+        parser = LogoParser()
+        parser.feed(html)
+        name = row["name"].casefold()
+        matched = [src for src, alt in parser.images if alt and (name in alt.casefold() or alt.casefold() in name)]
+        candidates = matched or ([parser.og_image] if parser.og_image else []) or [src for src, _ in parser.images]
+        if candidates:
+            row["logoUrl"] = urljoin(row["sourceUrl"], candidates[0])
+    except Exception:
+        pass
+    return row
+
 def main():
     cats = category_urls()
     jobs = []
@@ -149,6 +182,16 @@ def main():
                 errors.append(str(exc))
     if not records:
         raise RuntimeError("Marka kayıtları alınamadı; mevcut brands.json korunuyor.")
+    print(f"Collected {len(records)} brand records; checking available brand logos.")
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        logo_futures = [pool.submit(brand_logo, row) for row in records.values()]
+        for future in as_completed(logo_futures):
+            try:
+                future.result()
+            except Exception as exc:
+                errors.append(f"logo: {exc}")
+    logo_count = sum(1 for row in records.values() if row.get("logoUrl"))
+    print(f"Found {logo_count} brand logos.")
     data = {
         "checkedAt": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
         "title": "Boykot Dedektifi kaynaklı marka kayıtları",
@@ -163,7 +206,7 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"Saved {len(records)} unique brand records from {len(cats)} category pages ({len(jobs)} paginated pages).")
+    print(f"Saved {len(records)} unique brand records from {len(cats)} category pages ({len(jobs)} paginated pages), with {logo_count} available logos.")
     if errors:
         print(f"Warnings: {len(errors)} pages failed; review syncWarnings in JSON.")
 
