@@ -10,7 +10,7 @@ header{position:relative;overflow:hidden;background:radial-gradient(circle at 88
 header:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #d1b47730;border-radius:50%;right:-125px;bottom:-205px;box-shadow:0 0 0 24px #d1b4770b,0 0 0 48px #d1b47708}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
 .brandline{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:850;letter-spacing:.12em}
-.brandmark{width:34px;height:34px;border:1px solid #d4b879;border-radius:11px;display:grid;place-items:center;color:#e5cb91;font-family:Georgia,serif;font-size:20px}
+.brandmark{width:42px;height:42px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:#e5cb91;font-family:Georgia,serif;font-size:23px;flex:0 0 42px}
 .back{color:#e7d5ad;text-decoration:none;font-size:13px;font-weight:750}
 .hero{position:relative;z-index:1;padding-top:34px}
 .kicker{display:inline-flex;align-items:center;gap:8px;color:#e4ca91;font-size:10px;font-weight:850;letter-spacing:.19em;text-transform:uppercase}
@@ -59,9 +59,9 @@ button:hover{background:#123a2e;transform:translateY(-1px)}
 .note{background:#fff9e9;border:1px solid #eadfbd;border-radius:14px;padding:14px 16px;color:#6c5b35;font-size:12px}
 footer{background:var(--forest);color:#d0d9d2;padding:23px 0;font-size:11px;text-align:center}
 .footer-mark{color:#d8bd83;font-family:Georgia,serif;font-size:14px;letter-spacing:.08em;margin-bottom:4px}
-@media(max-width:600px){.wrap{width:min(100% - 24px,920px)}header{padding:17px 0 72px}.brandline{font-size:9px;letter-spacing:.08em}.brandmark{width:31px;height:31px}.hero{padding-top:29px}h1{font-size:42px}.sub{font-size:13px}.panel{padding:17px;border-radius:18px}.search-panel{padding:18px}.searchrow{grid-template-columns:1fr 92px;gap:7px}input{padding:14px 12px;font-size:14px}button{padding:12px 9px;font-size:13px}.results{grid-template-columns:1fr}.source{display:block}.source .muted{margin-top:10px}}
+@media(max-width:600px){.wrap{width:min(100% - 24px,920px)}header{padding:17px 0 72px}.brandline{font-size:9px;letter-spacing:.08em}.brandmark{width:38px;height:38px;flex-basis:38px}.hero{padding-top:29px}h1{font-size:42px}.sub{font-size:13px}.panel{padding:17px;border-radius:18px}.search-panel{padding:18px}.searchrow{grid-template-columns:1fr 92px;gap:7px}input{padding:14px 12px;font-size:14px}button{padding:12px 9px;font-size:13px}.results{grid-template-columns:1fr}.source{display:block}.source .muted{margin-top:10px}}
 </style></head><body>
-<header><div class="wrap"><div class="top"><div class="brandline"><span class="brandmark">E</span><span>EHLİBEYT GENÇLİK MERKEZİ</span></div><a class="back" href="kategoriler.html">← Kategoriler</a></div><div class="hero"><div class="kicker">BİLİNÇLİ TERCİH</div><h1>Boykot<br>Ürünleri</h1><div class="sub">Alışverişte karar vermeden önce markayı kontrol et. Bilgiyi kaynağından öğren.</div><a class="hero-link" href="#kurulum-rehberi">Ana ekrana ekleme rehberi ↓</a></div></div></header>
+<header><div class="wrap"><div class="top"><div class="brandline"><span class="brandmark">✦</span><span>EHLİBEYT GENÇLİK MERKEZİ VE ÖDEV EVİ</span></div><a class="back" href="kategoriler.html">← Kategoriler</a></div><div class="hero"><div class="kicker">BİLİNÇLİ TERCİH</div><h1>Boykot<br>Ürünleri</h1><div class="sub">Alışverişte karar vermeden önce markayı kontrol et. Bilgiyi kaynağından öğren.</div><a class="hero-link" href="#kurulum-rehberi">Ana ekrana ekleme rehberi ↓</a></div></div></header>
 <main class="wrap">
 <section class="panel search-panel"><div class="search-head"><div class="search-icon">⌕</div><div><h2>Marka / ürün sorgula</h2><div class="search-caption">Aradığın ismi yaz, kayıttaki sonucu gör.</div></div></div><div class="searchrow"><input id="query" placeholder="Marka veya ürün adı..." autocomplete="off"><button id="search">Sorgula</button></div><div class="muted" id="hint">Yalnızca Boykot Dedektifi'nde birebir eşleşen kayıt gösterilir.</div><div id="detail" class="detail" aria-live="polite"></div></section>
 <section><div class="results" id="results"></div></section>
