@@ -118,7 +118,7 @@ def main():
             if "pageNumber" in q:
                 try: pages.add(int(q["pageNumber"][0]))
                 except (ValueError, IndexError): pass
-        count_match = re.search(r"(\\d+)\\s*Marka\\s*Listeleniyor", html, re.I)
+        count_match = re.search(r"(\d+)\s*Marka\s*Listeleniyor", html, re.I)
         if count_match and first_rows:
             total = int(count_match.group(1))
             page_size = len(first_rows)
