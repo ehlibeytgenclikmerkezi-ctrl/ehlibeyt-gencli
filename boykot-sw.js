@@ -1,4 +1,4 @@
-const CACHE='ehlibeyt-boykot-v2';
+const CACHE='ehlibeyt-boykot-v3';
 const FILES=['./boykot-urunleri.html','./boykot-manifest.json','./BoykotDedektifiWeb/brands.json'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('ehlibeyt-boykot-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
