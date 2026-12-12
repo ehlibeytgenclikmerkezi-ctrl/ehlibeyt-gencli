@@ -1,0 +1,36 @@
+name: Sync Boykot Dedektifi records
+on:
+  push:
+    paths:
+      - ".github/workflows/sync-boykot-dedektifi.yml"
+      - ".github/scripts/sync_boykot_dedektifi.py"
+  workflow_dispatch:
+  schedule:
+    - cron: "30 3 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: boykot-dedektifi-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Collect all public category records
+        run: python .github/scripts/sync_boykot_dedektifi.py
+      - name: Commit updated records
+        run: |
+          if git diff --quiet -- BoykotDedektifiWeb/brands.json; then
+            echo "No changes in source records."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add BoykotDedektifiWeb/brands.json
+          git commit -m "Sync Boykot Dedektifi brand records"
+          git push
