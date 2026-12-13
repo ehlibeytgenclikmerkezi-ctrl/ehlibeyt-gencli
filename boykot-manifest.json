@@ -1,12 +1,13 @@
 {
-  "name": "Ehlibeyt | Boykot Ürünleri",
-  "short_name": "Boykot Ürünleri",
+  "id": "./boykot-urunleri.html",
+  "name": "Ehlibeyt Boykot Dedektifim",
+  "short_name": "Boykot Dedektifim",
   "start_url": "./boykot-urunleri.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f8f5",
   "theme_color": "#12372d",
-  "description": "Ehlibeyt Gençlik Merkezi ürün bilgi rehberi",
+  "description": "Ehlibeyt Boykot Dedektifim; marka ve ürün kayıtlarını kaynak bilgileriyle inceleyin.",
   "icons": [
     {
       "src": "./ehlibeyt-boykot-dedektifi-icon.svg",
