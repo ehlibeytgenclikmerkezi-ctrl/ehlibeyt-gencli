@@ -155,6 +155,38 @@ header{box-shadow:0 8px 28px rgba(8,32,23,.10)}
  .brand .logo,.menu,.btn,.card,.strip-item{transition:none}
 }
 
+
+/* Görsel öğeler için belirgin animasyonlar */
+.strip-icon{animation:ehIconFloat 3.8s ease-in-out infinite;transform-origin:center}
+.strip-item:nth-child(2) .strip-icon{animation-delay:.45s}
+.strip-item:nth-child(3) .strip-icon{animation-delay:.9s}
+.card-icon{transition:transform .35s ease,background .35s ease,box-shadow .35s ease;animation:ehIconPulse 4.5s ease-in-out infinite}
+.card:nth-child(2n) .card-icon{animation-delay:.6s}
+.card:hover .card-icon{transform:translateY(-5px) rotate(-7deg) scale(1.08);background:#f6f0df;box-shadow:0 8px 18px rgba(216,182,108,.22)}
+.card{position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:translateX(-105%);transition:transform .65s ease}
+.card:hover:before{transform:translateX(105%)}
+.section-head h2,.about-copy h2{position:relative}
+.section-head h2:after,.about-copy h2:after{content:"";display:block;width:58px;height:3px;margin-top:13px;border-radius:5px;background:linear-gradient(90deg,var(--gold),rgba(216,182,108,.12));transform-origin:left;animation:ehLineGrow 1.1s ease both}
+.media-panel{animation:ehPanelGlow 7s ease-in-out infinite alternate}
+.media-panel:after{animation:ehPanelOrbit 16s linear infinite}
+.event-date{transition:transform .3s ease,background .3s ease}
+.event-card:hover .event-date{transform:translateY(-4px) rotate(-3deg);background:#f6f0df}
+.contact-box{transition:transform .35s ease,box-shadow .35s ease}
+.contact-box:hover{transform:translateY(-5px);box-shadow:0 20px 44px rgba(0,0,0,.2)}
+.contact-line{transition:padding-left .25s ease,border-color .25s ease}
+.contact-line:hover{padding-left:8px;border-color:rgba(216,182,108,.55)}
+@keyframes ehIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes ehIconPulse{0%,100%{box-shadow:0 0 0 0 rgba(216,182,108,0)}50%{box-shadow:0 0 0 7px rgba(216,182,108,.10)}}
+@keyframes ehLineGrow{from{transform:scaleX(.15);opacity:.3}to{transform:scaleX(1);opacity:1}}
+@keyframes ehPanelGlow{from{box-shadow:0 12px 28px rgba(10,35,25,.08)}to{box-shadow:0 18px 42px rgba(10,35,25,.2)}}
+@keyframes ehPanelOrbit{from{transform:rotate(0deg) translateX(0)}to{transform:rotate(360deg) translateX(0)}}
+@media(prefers-reduced-motion:reduce){
+ .strip-icon,.card-icon,.media-panel,.media-panel:after,.section-head h2:after,.about-copy h2:after{animation:none!important}
+ .card:before{display:none}
+ .event-date,.contact-box,.contact-line{transition:none}
+}
+
 </style>
 </head>
 <body>
