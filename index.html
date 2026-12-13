@@ -206,7 +206,16 @@ img{transition:transform .45s ease,filter .35s ease}
 :focus-visible{outline:3px solid var(--eh-motion-gold)!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{animation:none}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}.eh-global-reveal{opacity:1;transform:none}}
 </style>
-</head>
+<style>
+/* Sürekli, yumuşak hareket eden Ehlibeyt ışık efektleri */
+body{position:relative}
+body:before{content:"";position:fixed;z-index:20;pointer-events:none;inset:0;background:radial-gradient(circle at 12% 22%,rgba(216,182,108,.12),transparent 23%),radial-gradient(circle at 86% 72%,rgba(29,81,65,.09),transparent 25%);background-size:145% 145%;animation:ehAmbientDrift 18s ease-in-out infinite alternate;mix-blend-mode:multiply;opacity:.75}
+@keyframes ehAmbientDrift{0%{background-position:0% 0%;transform:translate3d(-1%,0,0)}50%{background-position:55% 35%;transform:translate3d(1%,.5%,0)}100%{background-position:100% 100%;transform:translate3d(-.5%,-.5%,0)}}
+.card,.album,.event-card,.contact-box,.media-panel{animation:ehGentleFloat 7s ease-in-out infinite;}
+.card:nth-of-type(2n),.album:nth-of-type(2n),.event-card:nth-of-type(2n){animation-delay:-3.5s}
+@keyframes ehGentleFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media(prefers-reduced-motion:reduce){body:before,.card,.album,.event-card,.contact-box,.media-panel{animation:none!important}}
+</style></head>
 <body>
 <header>
   <div class="wrap nav">
