@@ -215,6 +215,19 @@ body:before{content:"";position:fixed;z-index:20;pointer-events:none;inset:0;bac
 .card:nth-of-type(2n),.album:nth-of-type(2n),.event-card:nth-of-type(2n){animation-delay:-3.5s}
 @keyframes ehGentleFloat{0%,100%{translate:0 0}50%{translate:0 -3px}}
 @media(prefers-reduced-motion:reduce){body:before,.card,.album,.event-card,.contact-box,.media-panel{animation:none!important}}
+
+/* İnce, sürekli hareketli üst gezinme bandı */
+header{position:sticky;isolation:isolate;overflow:visible;background:transparent!important;min-height:0;border-bottom:1px solid rgba(216,182,108,.35);box-shadow:0 5px 22px rgba(8,32,23,.12)}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,#102d25 0%,#174738 35%,#23634b 52%,#12372d 72%,#102d25 100%);background-size:260% 100%;animation:ehHeaderFlow 16s ease-in-out infinite alternate}
+header:after{content:"";position:absolute;left:-35%;top:0;width:28%;height:100%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),rgba(216,182,108,.14),transparent);transform:skewX(-22deg);animation:ehHeaderShine 11s ease-in-out infinite}
+.nav{position:relative;z-index:1;min-height:58px!important}
+.logo{width:34px;height:34px;border-radius:11px;font-size:19px}
+.brand{font-size:13px;gap:9px}.brand small{font-size:9px}
+.links{top:58px}
+@keyframes ehHeaderFlow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes ehHeaderShine{0%,25%{left:-35%;opacity:0}45%{opacity:1}75%,100%{left:120%;opacity:0}}
+@media(max-width:800px){.nav{min-height:58px!important}.links{top:58px}}
+@media(prefers-reduced-motion:reduce){header:before,header:after{animation:none!important}}
 </style></head>
 <body>
 <header>
