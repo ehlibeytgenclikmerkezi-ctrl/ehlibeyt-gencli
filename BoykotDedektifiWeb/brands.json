@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-13T18:21:05+00:00",
+  "checkedAt": "2026-12-14T19:58:56+00:00",
   "title": "Boykot Dedektifi kaynaklı marka kayıtları",
   "source": "https://boykotdedektifi.com/",
   "sourceMethod": "Boykot Dedektifi'nin herkese açık kategori sayfaları",
   "categoryPagesFound": 85,
-  "categoryPagesFetched": 556,
-  "recordCount": 3182,
+  "categoryPagesFetched": 557,
+  "recordCount": 3184,
   "syncWarnings": [],
   "brands": [
     {
@@ -1607,6 +1607,16 @@
       "sourceUrl": "https://boykotdedektifi.com/b/apollinaris-1105",
       "logoUrl": "https://boykotservisi.com/uploads/brands/apollinaris-1105.webp",
       "reason": "CocaCola maden suyu markası İçecek"
+    },
+    {
+      "name": "Apollo Tyres",
+      "category": "Otomotiv ve Ürünleri",
+      "status": "Uygun",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/apollo-tyres-4173",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/apollo-tyres-4173.webp",
+      "reason": "Araç Lastiği"
     },
     {
       "name": "Apple",
@@ -16399,6 +16409,16 @@
       "reason": "Lattella, 1979 yılında Hermann Horngacher tarafından icat edilen alkolsüz bir içecektir, Avusturya'da Tirol Milch şirketi tarafından üretilmektedir. Peynir altı suyu içeceğidir ve tatlıdır ve farklı tatlarda bulunur İçecek"
     },
     {
+      "name": "Laufenn",
+      "category": "Otomotiv ve Ürünleri",
+      "status": "Uygun",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/laufenn-4172",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/laurenn-4172.webp",
+      "reason": "Araç Lastiği"
+    },
+    {
       "name": "Launcheables",
       "category": "Temel Gıda",
       "status": "Boykot",
@@ -21869,22 +21889,12 @@
       "reason": "Ninestar Corparation'a bağlı yazıcı ve yazıcı kartuşları markası. Teknolojik Cihazlar"
     },
     {
-      "name": "Papa John's",
+      "name": "Papa John's Pizza",
       "category": "İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
-      "sourceUrl": "https://boykotdedektifi.com/b/papa-john-s-406",
-      "logoUrl": "https://boykotdedektifi.org/assets/images/logo/brand/papa-john-s-9120.svg",
-      "reason": "Papa John's Pizza, Amerika Birleşik Devletleri'de pizza Gel-Al ve dağıtım restoranıdır. İşletme"
-    },
-    {
-      "name": "Papa Johns Pizza",
-      "category": "İşletme",
-      "status": "Boykot",
-      "aliases": [],
-      "source": "Boykot Dedektifi",
-      "sourceUrl": "https://boykotdedektifi.com/b/papa-johns-pizza-437",
+      "sourceUrl": "https://boykotdedektifi.com/b/papa-john-s-pizza-437",
       "logoUrl": "https://boykotservisi.com/uploads/brands/papa-johns-pizza-437.webp",
       "reason": "Papa John's Pizza, Louisville'e yakın, Jeffersontown, Kentucky merkezli, Pizza Today dergisine göre Pizza Hut, Domino's Pizza ve Little Ceasar's Pizza'dan sonra Amerika Birleşik Devletleri'nin dördüncü en büyük pizza Gel-Al ve dağıtım restoranıdır. İşletme"
     },
@@ -22871,7 +22881,7 @@
     {
       "name": "Playstation",
       "category": "Oyun",
-      "status": "İkincil Boykot",
+      "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/playstation-2606",
@@ -26601,12 +26611,12 @@
     {
       "name": "Sony",
       "category": "Teknolojik Cihazlar",
-      "status": "İkincil Boykot",
+      "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/sony-1902",
       "logoUrl": "https://boykotservisi.com/uploads/brands/sony-1902.webp",
-      "reason": "Japonya merkezli teknoloji şirketi. Teknolojik Cihazlar"
+      "reason": "Teknolojik Cihazlar"
     },
     {
       "name": "Sorriso",
@@ -30247,6 +30257,16 @@
       "sourceUrl": "https://boykotdedektifi.com/b/voyah-2459",
       "logoUrl": "https://boykotservisi.com/uploads/brands/voyah-2459.webp",
       "reason": "Çinli elektrikli araç markası. Otomotiv"
+    },
+    {
+      "name": "Vredestein",
+      "category": "Otomotiv ve Ürünleri",
+      "status": "Uygun",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/vredestein-2179",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/vredestein-2179.webp",
+      "reason": "Araç Lastiği"
     },
     {
       "name": "Vsh",
