@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-14T19:58:56+00:00",
+  "checkedAt": "2026-12-15T23:45:41+00:00",
   "title": "Boykot Dedektifi kaynaklı marka kayıtları",
   "source": "https://boykotdedektifi.com/",
   "sourceMethod": "Boykot Dedektifi'nin herkese açık kategori sayfaları",
   "categoryPagesFound": 85,
   "categoryPagesFetched": 557,
-  "recordCount": 3184,
+  "recordCount": 3192,
   "syncWarnings": [],
   "brands": [
     {
@@ -1519,6 +1519,16 @@
       "reason": "Ankara Sigorta, 1936 yılında Bakanlar Kurulu onayıyla kurulmuş olan Ankara Anonim Türk Sigorta Şirketi bünyesindeki kasko, trafik, konut, işyeri sigortası markasıdır. Sigorta"
     },
     {
+      "name": "Anker",
+      "category": "Teknolojik Cihazlar",
+      "status": "Boykot",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/anker-3974",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/anker-3974.webp",
+      "reason": "Çin merkezli Elektronik - Ses Sistemleri - Şarj Cihazları - Akıllı Ev Ürünleri markası. Teknolojik Cihazlar"
+    },
+    {
       "name": "Anna and Sarah",
       "category": "Yemiş-Çekirdek",
       "status": "Boykot",
@@ -2841,12 +2851,12 @@
     {
       "name": "Balenciaga",
       "category": "Giyim ve Aksesuar",
-      "status": "Boykot",
+      "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/balenciaga-3167",
       "logoUrl": "https://boykotservisi.com/uploads/brands/balenciaga-3167.webp",
-      "reason": "Giyim-Tekstil"
+      "reason": "Kering'e ait ayakkabı ve giyim ürünleri markası. Giyim-Tekstil"
     },
     {
       "name": "Balisto",
@@ -4017,16 +4027,6 @@
       "sourceUrl": "https://boykotdedektifi.com/b/bizim-toptan-2917",
       "logoUrl": "https://boykotservisi.com/uploads/brands/bizim-toptan-2917.webp",
       "reason": "Bizim Toptan Satış Mağazaları A.Ş., 2001 yılında Yıldız Holding bünyesinde kurulan, merkezi İstanbul'da bulunan bir \"Cash & Carry\" (Öde-Al) toptan satış şirketidir. Gıda ve gıda dışı ürünlerin toptan satışını gerçekleştiren şirket; bakkallar, marketler, restoranlar ve oteller gibi işletmelere hizmet vermektedir. Türkiye'nin 81 ilindeki mağaza ağı ve \"SEÇ Market\" iş ortaklığı modeliyle toptan ve perakende ticaret alanındaki faaliyetlerini sürdürmektedir. Süpermarket"
-    },
-    {
-      "name": "Bizim Usta",
-      "category": "Gıda-İçecek",
-      "status": "Boykot",
-      "aliases": [],
-      "source": "Boykot Dedektifi",
-      "sourceUrl": "https://boykotdedektifi.com/b/bizim-usta-3368",
-      "logoUrl": "https://boykotservisi.com/uploads/brands/bizim-usta-3368.webp",
-      "reason": "Algida'ya ait bir dondurma markası. Dondurma"
     },
     {
       "name": "Bizim Vatan",
@@ -5429,6 +5429,16 @@
       "reason": "ABD merkezli kahve satış zinciri. Kahve"
     },
     {
+      "name": "Carioca",
+      "category": "Kırtasiye",
+      "status": "Uygun",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/carioca-4180",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/carioca-4180.webp",
+      "reason": "Kırtasiye"
+    },
+    {
       "name": "Carmel Agrexco",
       "category": "Hurma",
       "status": "Boykot",
@@ -5487,6 +5497,16 @@
       "sourceUrl": "https://boykotdedektifi.com/b/carte-dor-332",
       "logoUrl": "https://boykotservisi.com/uploads/brands/carte-dor-332.webp",
       "reason": "Algida Marka Portföyüne Ait Bir Dondurma Markası. Carte d'Or, Unilever grubuna ve Algida marka portföyüne ait bir dondurma markasıdır. 1978 yılında Fransa'da kurulmuştur. Daha sonra Unilever tarafından satın alınmıştır Dondurma"
+    },
+    {
+      "name": "Carter's",
+      "category": "Giyim ve Aksesuar",
+      "status": "Boykot",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/carter-s-3753",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/carter-s-3753.webp",
+      "reason": "Carter's markasının nihai sahibi, New York Borsası'nda (NYSE: CRI) işlem gören halka açık şirket olan Carter's, Inc.'tir. Giyim-Tekstil"
     },
     {
       "name": "Cartoon Network",
@@ -7199,6 +7219,16 @@
       "reason": "Reckitt Fare Zehiri Markası Haşere İlacı"
     },
     {
+      "name": "DACIA",
+      "category": "Otomotiv ve Ürünleri",
+      "status": "Uygun",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/dacia-3997",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/dacia-3997.webp",
+      "reason": "Romanya merkezli Automobile Dacia S.A. şirketinin ve Dacia markasının en nihai sahibi, Fransa merkezli çok uluslu otomotiv grubu Renault Group (Renault S.A.) 'tur. (1999 yılında Renault tarafından satın alınan şirketin yaklaşık %99,43'ü doğrudan Renault Group mülkiyetindedir.) Otomotiv"
+    },
+    {
       "name": "Daewoo",
       "category": "Teknolojik Cihazlar",
       "status": "İkincil Boykot",
@@ -8117,6 +8147,16 @@
       "sourceUrl": "https://boykotdedektifi.com/b/diesel-108",
       "logoUrl": "https://boykotservisi.com/uploads/brands/diesel-108.webp",
       "reason": "İtalyan moda holdingi OTB Grubu'na aittir. Giyim-Tekstil"
+    },
+    {
+      "name": "Difaş",
+      "category": "Kişisel Bakım ve Kozmetik",
+      "status": "Şüpheli",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/difas-3639",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/difas-3639.webp",
+      "reason": "Diş Bakımı"
     },
     {
       "name": "Digestive Advantage",
@@ -9311,7 +9351,7 @@
     {
       "name": "Echo",
       "category": "Elektronik",
-      "status": "İkincil Boykot",
+      "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/echo-1347",
@@ -11639,6 +11679,16 @@
       "reason": "\"\\r\\nGenesis Seeds Ltd. (Genesis Seeds), özellikle organik tohum üretimi ve Ar-Ge çalışmalarıyla tanınan, İsrail merkezli bir tarım teknolojisi şirketidir. Tarım-Ziraat"
     },
     {
+      "name": "Georgia Coffee",
+      "category": "Kahve",
+      "status": "Boykot",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/georgia-coffee-4177",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/georgia-coffee-4177.webp",
+      "reason": "Coca-Cola'nın 1975'te Japonya'da çıkardığı hazır kutu/şişe kahve markasıdır. Kahve"
+    },
+    {
       "name": "Gerber",
       "category": "Bebek Ürünleri",
       "status": "Boykot",
@@ -12251,7 +12301,7 @@
     {
       "name": "Gucci",
       "category": "Parfüm-Koku Spreyleri",
-      "status": "İkincil Boykot",
+      "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/gucci-1320",
@@ -15029,6 +15079,16 @@
       "reason": "Lüks saç bakım markası. Saç Bakımı"
     },
     {
+      "name": "Kering",
+      "category": "Ticaret ve Hizmetler",
+      "status": "Uygun",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/kering-4179",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/kering-4179.webp",
+      "reason": "Fransa merkezli moda markası. Giyim-Tekstil"
+    },
+    {
       "name": "Keter",
       "category": "Mobilya",
       "status": "Boykot",
@@ -16941,7 +17001,7 @@
     {
       "name": "Lindt",
       "category": "Gıda-İçecek",
-      "status": "İkincil Boykot",
+      "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/lindt-1556",
@@ -18567,6 +18627,16 @@
       "sourceUrl": "https://boykotdedektifi.com/b/metro-grossmarket-714",
       "logoUrl": "https://boykotservisi.com/uploads/brands/metro-grossmarket-714.webp",
       "reason": "Metro Group, (Metro AG) Almanya'nın Düsseldorf kentinde 1964 yılında kurulan anonim bir şirket olup, elektronik ağırlıklı olarak Almanya, Avrupa ülkeleri ve birçok ülkede şubeleri olan bir kuruluştur. Süpermarket"
+    },
+    {
+      "name": "Metro-Goldwyn-Mayer",
+      "category": "Medya, Oyun ve Eğlence",
+      "status": "Boykot",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/metro-goldwyn-mayer-4178",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/metro-goldwyn-mayer-4178.webp",
+      "reason": "Metro-Goldwyn-Mayer, Inc., (MGM) film ve TV programları üretimi ve dağıtımında faaliyet gösteren bir medya şirketidir. Eğlence"
     },
     {
       "name": "Metrofast Ahlaken",
@@ -26619,6 +26689,16 @@
       "reason": "Teknolojik Cihazlar"
     },
     {
+      "name": "Sony Music Group",
+      "category": "Medya, Oyun ve Eğlence",
+      "status": "Boykot",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/sony-music-group-4175",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/sony-music-group-4175.webp",
+      "reason": "ABD merkezli müzik kuruluşu. Eğlence"
+    },
+    {
       "name": "Sorriso",
       "category": "Kişisel Bakım ve Kozmetik",
       "status": "Boykot",
@@ -28137,6 +28217,16 @@
       "sourceUrl": "https://boykotdedektifi.com/b/the-elder-scrolls-3121",
       "logoUrl": "https://boykotservisi.com/uploads/brands/the-elder-scrolls-3121.webp",
       "reason": "The Elder Scrolls serisinin geliştiricisi Bethesda Game Studios ve yayıncısı Bethesda Softworks'tür. Bethesda'nın ana şirketi olan ZeniMax Media, 2021 yılında Microsoft tarafından satın alınmıştır. Dolayısıyla markanın en nihai sahibi ABD merkezli Microsoft Corporation'dır. Oyun"
+    },
+    {
+      "name": "The Last of Us",
+      "category": "Oyun",
+      "status": "Uygun",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/the-last-of-us-4176",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/the-last-of-us-4176.webp",
+      "reason": "Oyun"
     },
     {
       "name": "The New Yorker",
@@ -29867,16 +29957,6 @@
       "sourceUrl": "https://boykotdedektifi.com/b/vicks-618",
       "logoUrl": "https://boykotservisi.com/uploads/brands/vicks-618.webp",
       "reason": "Vicks Amerikan şirketleri Procter & Gamble ve Helen of Troy Limited'in sahip olduğu reçetesiz ilaçların bir Amerikan markasıdır. Vicks, NyQuil ve kardeş ilaçları DayQuil'i üretmektedir. Vicks markası ayrıca Formula 44 öksürük ilacı, boğaz pastili, Vicks VapoRub ve bir dizi inhale solunum tedavisi üretir. Sağlık"
-    },
-    {
-      "name": "Victoria Secret",
-      "category": "Giyim ve Aksesuar",
-      "status": "Boykot",
-      "aliases": [],
-      "source": "Boykot Dedektifi",
-      "sourceUrl": "https://boykotdedektifi.com/b/victoria-secret-1957",
-      "logoUrl": "https://boykotservisi.com/uploads/brands/victoria-secret-1957.webp",
-      "reason": "Giyim-Tekstil"
     },
     {
       "name": "Victoria's Secret",
