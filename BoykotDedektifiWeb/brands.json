@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-19T09:38:10+00:00",
+  "checkedAt": "2026-12-20T09:44:24+00:00",
   "title": "Boykot Dedektifi kaynaklı marka kayıtları",
   "source": "https://boykotdedektifi.com/",
   "sourceMethod": "Boykot Dedektifi'nin herkese açık kategori sayfaları",
-  "categoryPagesFound": 85,
-  "categoryPagesFetched": 557,
-  "recordCount": 3192,
+  "categoryPagesFound": 88,
+  "categoryPagesFetched": 560,
+  "recordCount": 3195,
   "syncWarnings": [],
   "brands": [
     {
@@ -1220,13 +1220,13 @@
     },
     {
       "name": "Altınbaş",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/altinbas-980",
       "logoUrl": "https://boykotservisi.com/uploads/brands/altinbas-980.webp",
-      "reason": "Holdingin temelleri 1950'li yıllarda tarımcılık ile uğraşan Mehmet Altınbaş tarafından Gaziantep'te atıldı. İşletme"
+      "reason": "Holdingin temelleri 1950'li yıllarda tarımcılık ile uğraşan Mehmet Altınbaş tarafından Gaziantep'te atıldı. -İşletme"
     },
     {
       "name": "Altınkılıç",
@@ -1380,13 +1380,13 @@
     },
     {
       "name": "American Girl",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/american-girl-169",
       "logoUrl": "https://boykotservisi.com/uploads/brands/american-girl-169.webp",
-      "reason": "American Girl, 5 Mayıs 1986’da Pleasant Company tarafından piyasaya sürülen ve 18 inç boyutunda bebek figürleri satan bir Amerikan markasıdır; günümüzde Mattel’e aittir. İşletme"
+      "reason": "American Girl, 5 Mayıs 1986’da Pleasant Company tarafından piyasaya sürülen ve 18 inç boyutunda bebek figürleri satan bir Amerikan markasıdır; günümüzde Mattel’e aittir. -İşletme"
     },
     {
       "name": "Amicelli",
@@ -1720,7 +1720,7 @@
     },
     {
       "name": "Arabica Coffee",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -1750,13 +1750,13 @@
     },
     {
       "name": "Arby's Türkiye",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/arby-s-turkiye-2528",
       "logoUrl": "https://boykotservisi.com/uploads/brands/arby-s-turkiye-2528.webp",
-      "reason": "Küresel fast food sandviç zinciri. İşletme"
+      "reason": "Küresel fast food sandviç zinciri. -İşletme"
     },
     {
       "name": "Arc'teryx",
@@ -1906,7 +1906,7 @@
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/armagan-oyuncak-963",
       "logoUrl": "https://boykotservisi.com/uploads/brands/armagan-oyuncak-963.webp",
-      "reason": "Muharrem ve Fatma Vural'ın 1990'da Bakırköy Yeraltı Çarşısı'nda 15 metrekarelik mağazayla başlayan 'oyuncak ticareti'nden 21 mağazalı Armağan Oyuncak doğdu. İşletme"
+      "reason": "Muharrem ve Fatma Vural'ın 1990'da Bakırköy Yeraltı Çarşısı'nda 15 metrekarelik mağazayla başlayan 'oyuncak ticareti'nden 21 mağazalı Armağan Oyuncak doğdu. -İşletme"
     },
     {
       "name": "Armine",
@@ -2320,13 +2320,13 @@
     },
     {
       "name": "Atrium",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/atrium-1125",
       "logoUrl": "https://boykotservisi.com/uploads/brands/atrium-1125.webp",
-      "reason": "İnovasyon ve teknoloji markası İşletme"
+      "reason": "İnovasyon ve teknoloji markası -İşletme"
     },
     {
       "name": "Audi",
@@ -2570,7 +2570,7 @@
     },
     {
       "name": "Ayakkabı Dünyası",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -2910,13 +2910,13 @@
     },
     {
       "name": "Bana bak",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/bana-bak-2908",
       "logoUrl": "https://boykotservisi.com/uploads/brands/bana-bak-2908.webp",
-      "reason": "BanaBak, Procter & Gamble (P&G) şirketi tarafından 2014 yılında Türkiye’de gençlere yönelik ilk start-up’ı olarak kurulmuş bir mobil nakit iade ve promosyon platformudur. P&G 1837 yılında William Procter ve James Gamble tarafından ABD’de kurulmuş, dünya çapında kişisel bakım, temizlik, bebek ürünleri ve ev bakımı alanında faaliyet gösteren ABD merkezli halka açık bir şirkettir. Güncel olarak global pazarlarda (Türkiye dahil 70+ ülkede) üretim, satış ve dijital platformlarla varlık göstermektedir; BanaBak ise P&G ürünlerine özel kampanya ve nakit iade fırsatı sunan Türkiye odaklı bir uygulamadır. İşletme"
+      "reason": "BanaBak, Procter & Gamble (P&G) şirketi tarafından 2014 yılında Türkiye’de gençlere yönelik ilk start-up’ı olarak kurulmuş bir mobil nakit iade ve promosyon platformudur. P&G 1837 yılında William Procter ve James Gamble tarafından ABD’de kurulmuş, dünya çapında kişisel bakım, temizlik, bebek ürünleri ve ev bakımı alanında faaliyet gösteren ABD merkezli halka açık bir şirkettir. Güncel olarak global pazarlarda (Türkiye dahil 70+ ülkede) üretim, satış ve dijital platformlarla varlık göstermektedir; BanaBak ise P&G ürünlerine özel kampanya ve nakit iade fırsatı sunan Türkiye odaklı bir uygulamadır. -İşletme"
     },
     {
       "name": "Banada",
@@ -3130,7 +3130,7 @@
     },
     {
       "name": "Bauhaus",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -3940,7 +3940,7 @@
     },
     {
       "name": "Birmot",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -4960,7 +4960,7 @@
     },
     {
       "name": "Burger Evim",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -4970,13 +4970,13 @@
     },
     {
       "name": "Burger King",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/burger-king-29",
       "logoUrl": "https://boykotservisi.com/uploads/brands/burger-king-29.webp",
-      "reason": "Burger King, 1954 yılında ABD'nin Miami kentinde James McLamore ve David Edgerton tarafından kurulmuştur. 1957 yılında Whopper ürününü menüsüne ekleyen ve 1959'da bayilik (franchise) sistemiyle genişlemeye başlayan şirket, 1967 yılında Pillsbury'ye satılmıştır. 2014 yılında Kanada merkezli Tim Hortons Inc.'i satın alarak merkezini Kanada'ya taşıyan marka, hızlı servis restoran sektöründe faaliyet göstermektedir. İşletme"
+      "reason": "Burger King, 1954 yılında ABD'nin Miami kentinde James McLamore ve David Edgerton tarafından kurulmuştur. 1957 yılında Whopper ürününü menüsüne ekleyen ve 1959'da bayilik (franchise) sistemiyle genişlemeye başlayan şirket, 1967 yılında Pillsbury'ye satılmıştır. 2014 yılında Kanada merkezli Tim Hortons Inc.'i satın alarak merkezini Kanada'ya taşıyan marka, hızlı servis restoran sektöründe faaliyet göstermektedir. -İşletme"
     },
     {
       "name": "Burn",
@@ -5030,13 +5030,13 @@
     },
     {
       "name": "Börgır",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/borgir-1045",
       "logoUrl": "https://boykotservisi.com/uploads/brands/borgir-1045.webp",
-      "reason": "Burger King, 1954 yılında 'McLamoreDavid' tarafından kurulan Amerikan fast-food lokantalar zinciridir. İlk Burger King restoranı 4 Aralık 1954'te Miami'de açıldı. İşletme"
+      "reason": "Burger King, 1954 yılında 'McLamoreDavid' tarafından kurulan Amerikan fast-food lokantalar zinciridir. İlk Burger King restoranı 4 Aralık 1954'te Miami'de açıldı. -İşletme"
     },
     {
       "name": "Cabbage Patch Kids",
@@ -5839,6 +5839,16 @@
       "reason": "Mars köpek maması markası Evcil Hayvan"
     },
     {
+      "name": "Chappie",
+      "category": "Evcil Hayvan",
+      "status": "Boykot",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/chappie-196",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/chappie-196.webp",
+      "reason": "Mars Inc Firmasına Ait Küresel Bir Köpek Maması üreticisi Markasıdır. Evcil Hayvan"
+    },
+    {
       "name": "Chappies",
       "category": "Sakız-Şekerleme",
       "status": "Boykot",
@@ -5880,13 +5890,13 @@
     },
     {
       "name": "Chaussea",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/chaussea-1212",
       "logoUrl": "https://boykotservisi.com/uploads/brands/chaussea-1212.webp",
-      "reason": "Ayakkabı Markası İşletme"
+      "reason": "Ayakkabı Markası -İşletme"
     },
     {
       "name": "Cheap Monday",
@@ -6940,13 +6950,13 @@
     },
     {
       "name": "Costa Coffee",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/costa-coffee-135",
       "logoUrl": "https://boykotservisi.com/uploads/brands/costa-coffee-135.webp",
-      "reason": "Company firmasına Ait Kahve Zinciri. İşletme"
+      "reason": "Company firmasına Ait Kahve Zinciri. -İşletme"
     },
     {
       "name": "Coted'Or",
@@ -7640,7 +7650,7 @@
     },
     {
       "name": "Deckon",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -8030,13 +8040,13 @@
     },
     {
       "name": "Deutsche Telekom",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/deutsche-telekom-763",
       "logoUrl": "https://boykotservisi.com/uploads/brands/deutsche-telekom-763.webp",
-      "reason": "Almanya merkezli telekomünikasyon şirketi. İşletme"
+      "reason": "Almanya merkezli telekomünikasyon şirketi. -İşletme"
     },
     {
       "name": "Dewalt",
@@ -8070,13 +8080,13 @@
     },
     {
       "name": "DHL Group",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/dhl-group-156",
       "logoUrl": "https://boykotservisi.com/uploads/brands/dhl-group-156.webp",
-      "reason": "Alman posta ve lojistik şirketi. (Marka adı yakın zamanda Deutsche Post DHL Group'tan DHL Group olarak değişti). İşletme"
+      "reason": "Alman posta ve lojistik şirketi. (Marka adı yakın zamanda Deutsche Post DHL Group'tan DHL Group olarak değişti). -İşletme"
     },
     {
       "name": "Diadem",
@@ -8290,13 +8300,13 @@
     },
     {
       "name": "Disney",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/disney-140",
       "logoUrl": "https://boykotservisi.com/uploads/brands/disney-140.webp",
-      "reason": "The Walt Disney Company, 16 Ekim 1923 tarihinde Walt ve Roy Oliver Disney kardeşler tarafından bir animasyon stüdyosu olarak kurulmuştur. Zamanla Hollywood stüdyoları yapısına kavuşan şirket; eğlence, medya, film ve tema parkı sektörlerinde faaliyet göstermektedir. İşletme"
+      "reason": "The Walt Disney Company, 16 Ekim 1923 tarihinde Walt ve Roy Oliver Disney kardeşler tarafından bir animasyon stüdyosu olarak kurulmuştur. Zamanla Hollywood stüdyoları yapısına kavuşan şirket; eğlence, medya, film ve tema parkı sektörlerinde faaliyet göstermektedir. -İşletme"
     },
     {
       "name": "Disney Junior",
@@ -8550,23 +8560,23 @@
     },
     {
       "name": "Domino's Pizza",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/domino-s-pizza-308",
       "logoUrl": "https://boykotservisi.com/uploads/brands/domino-s-pizza-308.webp",
-      "reason": "Domino's Pizza, merkezi ABD'nin Michigan eyaletinde bulunan, uluslararası bir pizza şirketidir.\\r\\n1960 yılında Thomas Monaghan tarafından kurulmuştur. İşletme"
+      "reason": "Domino's Pizza, merkezi ABD'nin Michigan eyaletinde bulunan, uluslararası bir pizza şirketidir.\\r\\n1960 yılında Thomas Monaghan tarafından kurulmuştur. -İşletme"
     },
     {
       "name": "Dominos",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/dominos-1292",
       "logoUrl": "https://boykotdedektifi.com/assets/images/logo/brand4/dominos.webp",
-      "reason": "Domino’s Pizza ABD Menşeili Tom Monaghan Tarafından Kurulmuş Dünyanın Birçok Yerinde Hizmet Veren Bir Pizza Dağıtım şirketidir. İşletme"
+      "reason": "Domino’s Pizza ABD Menşeili Tom Monaghan Tarafından Kurulmuş Dünyanın Birçok Yerinde Hizmet Veren Bir Pizza Dağıtım şirketidir. -İşletme"
     },
     {
       "name": "Domol",
@@ -8700,13 +8710,13 @@
     },
     {
       "name": "Dost Kitabevi",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/dost-kitabevi-4150",
       "logoUrl": "https://boykotservisi.com/uploads/brands/dost-kitabevi-4150.webp",
-      "reason": "Dost Kitabevi ve Dost Dağıtım, kurucusu ve sahibi E. Akalın olan Ankara merkezli bir kitapçılık hizmetidir. İşletme"
+      "reason": "Dost Kitabevi ve Dost Dağıtım, kurucusu ve sahibi E. Akalın olan Ankara merkezli bir kitapçılık hizmetidir. -İşletme"
     },
     {
       "name": "Dost Süt",
@@ -8830,7 +8840,7 @@
     },
     {
       "name": "Doyuyo",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -9100,13 +9110,13 @@
     },
     {
       "name": "Dunkin Donuts",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Şüpheli",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/dunkin-donuts-1319",
       "logoUrl": "https://boykotservisi.com/uploads/brands/dunkin-donuts-1319.webp",
-      "reason": "\"Restoran Zinciri (Kahve, Donut)\\r\\nDunkin' markasının Dünya genelinde 13.000'den fazla bayisi var.\" İşletme"
+      "reason": "\"Restoran Zinciri (Kahve, Donut)\\r\\nDunkin' markasının Dünya genelinde 13.000'den fazla bayisi var.\" -İşletme"
     },
     {
       "name": "Dunlop",
@@ -9120,13 +9130,13 @@
     },
     {
       "name": "Dunlop lastik",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/dunlop-lastik-2950",
       "logoUrl": "https://boykotservisi.com/uploads/brands/dunlop-lastik-2950.webp",
-      "reason": "Dunlop, 1888 yılında İskoçyalı veteriner John Boyd Dunlop tarafından dünyanın ilk havalı lastiğini icat etmesiyle kurulmuştur. Günümüzde tek bir sahibi yoktur; markanın hakları bölgelere göre bölünmüştür. Avrupa ve Kuzey Amerika hakları ABD merkezli Goodyear'a, Türkiye dahil Asya, Afrika ve Latin Amerika hakları ise Japonya merkezli Sumitomo Rubber Industries (SRI) firmasına aittir. Türkiye'de üretim faaliyetlerini Çankırı'daki fabrikasında SRI ve Abdulkadir Özcan A.Ş. ortaklığı üzerinden yürütmektedir. İşletme"
+      "reason": "Dunlop, 1888 yılında İskoçyalı veteriner John Boyd Dunlop tarafından dünyanın ilk havalı lastiğini icat etmesiyle kurulmuştur. Günümüzde tek bir sahibi yoktur; markanın hakları bölgelere göre bölünmüştür. Avrupa ve Kuzey Amerika hakları ABD merkezli Goodyear'a, Türkiye dahil Asya, Afrika ve Latin Amerika hakları ise Japonya merkezli Sumitomo Rubber Industries (SRI) firmasına aittir. Türkiye'de üretim faaliyetlerini Çankırı'daki fabrikasında SRI ve Abdulkadir Özcan A.Ş. ortaklığı üzerinden yürütmektedir. -İşletme"
     },
     {
       "name": "Duplo",
@@ -9830,13 +9840,13 @@
     },
     {
       "name": "Energizer",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/energizer-2951",
       "logoUrl": "https://boykotservisi.com/uploads/brands/energizer-2951.webp",
-      "reason": "Energizer, temelleri 1890'lı yıllarda Eveready Battery Company ile atılan, ancak Energizer markasıyla asıl çıkışını 1980 yılında yapan ABD merkezli bir pil ve aydınlatma devidir. Şirket, 2000 yılında Ralston Purina bünyesinden ayrılarak bağımsız bir yapıya kavuşmuştur. Merkezi St. Louis, Missouri, ABD'dedir. Güncel olarak Energizer, Rayovac, Eveready başta olmak üzere pil, taşınabilir aydınlatma ve otomobil bakım ürünleri alanında dünya genelinde 160'tan fazla pazarda faaliyet göstermektedir. İşletme"
+      "reason": "Energizer, temelleri 1890'lı yıllarda Eveready Battery Company ile atılan, ancak Energizer markasıyla asıl çıkışını 1980 yılında yapan ABD merkezli bir pil ve aydınlatma devidir. Şirket, 2000 yılında Ralston Purina bünyesinden ayrılarak bağımsız bir yapıya kavuşmuştur. Merkezi St. Louis, Missouri, ABD'dedir. Güncel olarak Energizer, Rayovac, Eveready başta olmak üzere pil, taşınabilir aydınlatma ve otomobil bakım ürünleri alanında dünya genelinde 160'tan fazla pazarda faaliyet göstermektedir. -İşletme"
     },
     {
       "name": "Enfagrow",
@@ -10017,6 +10027,16 @@
       "sourceUrl": "https://boykotdedektifi.com/b/ertar-kimya-3080",
       "logoUrl": "https://boykotservisi.com/uploads/brands/ertar-kimya-3080.webp",
       "reason": "Ertar Kimya, Türkiye merkezli, özellikle tarım ilaçları (zirai ilaç) ve gübre üretimi alanında faaliyet gösteren büyük bir şirkettir. Tarım-Ziraat"
+    },
+    {
+      "name": "Erşan",
+      "category": "Gıda-İçecek",
+      "status": "Uygun",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/ersan-3351",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/ersan-3351.webp",
+      "reason": "Et ve Ürünleri"
     },
     {
       "name": "Esenlik",
@@ -10297,6 +10317,16 @@
       "sourceUrl": "https://boykotdedektifi.com/b/extreme-dinosaurs-1342",
       "logoUrl": "https://boykotservisi.com/uploads/brands/extreme-dinosaurs-1342.webp",
       "reason": "Mattel oyuncak markası 90'lı yıllarda oyuncak ve çizgi film serisi. Oyuncak"
+    },
+    {
+      "name": "Extron",
+      "category": "Teknolojik Cihazlar",
+      "status": "Uygun",
+      "aliases": [],
+      "source": "Boykot Dedektifi",
+      "sourceUrl": "https://boykotdedektifi.com/b/extron-3355",
+      "logoUrl": "https://boykotservisi.com/uploads/brands/extron-3355.webp",
+      "reason": "Teknolojik Cihazlar"
     },
     {
       "name": "ExxonMobil",
@@ -12610,13 +12640,13 @@
     },
     {
       "name": "Hardee‘s",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Şüpheli",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/hardee-s-1460",
       "logoUrl": "https://boykotservisi.com/uploads/brands/hardee-s-1460.webp",
-      "reason": "Fast food zinciri. İşletme"
+      "reason": "Fast food zinciri. -İşletme"
     },
     {
       "name": "Haribo Türkiye",
@@ -12790,23 +12820,23 @@
     },
     {
       "name": "HD Döner",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/hd-doner-2495",
       "logoUrl": "https://boykotservisi.com/uploads/brands/hd-doner-2495.webp",
-      "reason": "Türkiye merkezli fast food zinciri. İşletme"
+      "reason": "Türkiye merkezli fast food zinciri. -İşletme"
     },
     {
       "name": "HD İskender",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/hd-iskender-2486",
       "logoUrl": "https://images.seeklogo.com/logo-png/6/1/hd-iskender-logo-png_seeklogo-65809.png",
-      "reason": "Türkiye merkezli fast food zinciri. İşletme"
+      "reason": "Türkiye merkezli fast food zinciri. -İşletme"
     },
     {
       "name": "HDI sigorta",
@@ -12860,13 +12890,13 @@
     },
     {
       "name": "Heine",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/heine-1431",
       "logoUrl": "https://boykotservisi.com/uploads/brands/heine-1431.webp",
-      "reason": "Alman Otto Grubu'na ait moda perakende markası. İşletme"
+      "reason": "Alman Otto Grubu'na ait moda perakende markası. -İşletme"
     },
     {
       "name": "Heinz",
@@ -12960,13 +12990,13 @@
     },
     {
       "name": "Henkel",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/henkel-592",
       "logoUrl": "https://boykotservisi.com/uploads/brands/henkel-592.webp",
-      "reason": "Alman kimya ve tüketici ürünleri şirketi. İşletme"
+      "reason": "Alman kimya ve tüketici ürünleri şirketi. -İşletme"
     },
     {
       "name": "Henniez",
@@ -13060,13 +13090,13 @@
     },
     {
       "name": "Hermes",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/hermes-1455",
       "logoUrl": "https://boykotservisi.com/uploads/brands/hermes-1455.webp",
-      "reason": "Fransız lüks moda evi. İşletme"
+      "reason": "Fransız lüks moda evi. -İşletme"
     },
     {
       "name": "Hermes Parfüm",
@@ -15130,13 +15160,13 @@
     },
     {
       "name": "KFC",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/kfc-319",
       "logoUrl": "https://boykotservisi.com/uploads/brands/kfc-319.webp",
-      "reason": "Kentucky Fried Chicken veya kısaca \"KFC\" olarak bilinen, Louisville, Kentucky, ABD merkezli bir fast food restoran zinciri. İşletme"
+      "reason": "Kentucky Fried Chicken veya kısaca \"KFC\" olarak bilinen, Louisville, Kentucky, ABD merkezli bir fast food restoran zinciri. -İşletme"
     },
     {
       "name": "Kia",
@@ -15610,13 +15640,13 @@
     },
     {
       "name": "Komagene",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Şüpheli",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/komagene-2157",
       "logoUrl": "https://boykotservisi.com/uploads/brands/komagene-2157.webp",
-      "reason": "Türkiye merkezli çiğ köfte zinciri. İşletme"
+      "reason": "Türkiye merkezli çiğ köfte zinciri. -İşletme"
     },
     {
       "name": "Komili",
@@ -15760,13 +15790,13 @@
     },
     {
       "name": "Koçak",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Şüpheli",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/kocak-3000",
       "logoUrl": "https://boykotservisi.com/uploads/brands/kocak-3000.webp",
-      "reason": "Türkiye merkezli mücevherat satışı markası. İşletme"
+      "reason": "Türkiye merkezli mücevherat satışı markası. -İşletme"
     },
     {
       "name": "Koçtaş",
@@ -16000,13 +16030,13 @@
     },
     {
       "name": "Köfteci Yusuf",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Şüpheli",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/kofteci-yusuf-1047",
       "logoUrl": "https://boykotservisi.com/uploads/brands/kofteci-yusuf-1047.webp",
-      "reason": "Türkiye merkezli et ve restoran zinciri. İşletme"
+      "reason": "Türkiye merkezli et ve restoran zinciri. -İşletme"
     },
     {
       "name": "Kübaş",
@@ -16026,7 +16056,7 @@
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/kuche-co-1533",
       "logoUrl": "https://boykotservisi.com/uploads/brands/kuche-co-1533.webp",
-      "reason": "Alman Otto Grubu'na ait mutfak perakendecisi. İşletme"
+      "reason": "Alman Otto Grubu'na ait mutfak perakendecisi. -İşletme"
     },
     {
       "name": "kühne",
@@ -16630,23 +16660,23 @@
     },
     {
       "name": "Lefties",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/lefties-2041",
       "logoUrl": "https://boykotservisi.com/uploads/brands/lefties-2041.webp",
-      "reason": "İspanyol giyim grubu Inditex'e ait indirimli perakende markası. İşletme"
+      "reason": "İspanyol giyim grubu Inditex'e ait indirimli perakende markası. -İşletme"
     },
     {
       "name": "Legend Boutique Cafe",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/legend-boutique-cafe-2258",
       "logoUrl": "https://boykotservisi.com/uploads/brands/legend-boutique-cafe-2258.webp",
-      "reason": ".. İşletme"
+      "reason": ".. -İşletme"
     },
     {
       "name": "Lego",
@@ -16986,7 +17016,7 @@
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/limango-1555",
       "logoUrl": "https://boykotservisi.com/uploads/brands/limango-1555.webp",
-      "reason": "Otto Group moda perakendecisi İşletme"
+      "reason": "Otto Group moda perakendecisi -İşletme"
     },
     {
       "name": "Lincoln",
@@ -17040,7 +17070,7 @@
     },
     {
       "name": "Linux",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -17130,13 +17160,13 @@
     },
     {
       "name": "Little Caesars",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/little-caesars-2381",
       "logoUrl": "https://boykotservisi.com/uploads/brands/little-caesars-2381.webp",
-      "reason": "ABD merkezli pizza restoran zinciri. İşletme"
+      "reason": "ABD merkezli pizza restoran zinciri. -İşletme"
     },
     {
       "name": "Little Tikes",
@@ -17770,13 +17800,13 @@
     },
     {
       "name": "Makarnam",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/makarnam-2494",
       "logoUrl": "https://boykotservisi.com/uploads/brands/makarnam-2494.webp",
-      "reason": "Restoran zinciri. İşletme"
+      "reason": "Restoran zinciri. -İşletme"
     },
     {
       "name": "Makbul",
@@ -17900,23 +17930,23 @@
     },
     {
       "name": "Manor",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/manor-1597",
       "logoUrl": "https://boykotservisi.com/uploads/brands/manor-1597.webp",
-      "reason": "İsviçre perakende zinciri.x İşletme"
+      "reason": "İsviçre perakende zinciri.x -İşletme"
     },
     {
       "name": "Manufactum",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/manufactum-1649",
       "logoUrl": "https://boykotservisi.com/uploads/brands/manufactum-1649.webp",
-      "reason": "Alman Otto Grubu'na ait perakende markası. İşletme"
+      "reason": "Alman Otto Grubu'na ait perakende markası. -İşletme"
     },
     {
       "name": "Manuka",
@@ -18176,7 +18206,7 @@
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/mattel-147",
       "logoUrl": "https://boykotservisi.com/uploads/brands/mattel-147.webp",
-      "reason": "Mattel, Inc. dünya çapında tanınmış Kaliforniya merkezli bir Amerikan oyuncak üreticisidir ve birçok ikonik oyuncak markasının sahibidir. İşletme"
+      "reason": "Mattel, Inc. dünya çapında tanınmış Kaliforniya merkezli bir Amerikan oyuncak üreticisidir ve birçok ikonik oyuncak markasının sahibidir. -İşletme"
     },
     {
       "name": "Mattel Creations",
@@ -18320,13 +18350,13 @@
     },
     {
       "name": "McDonald’s",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/mcdonald-s-420",
       "logoUrl": "https://boykotservisi.com/uploads/brands/mcdonald-s-420.webp",
-      "reason": "McDonald's, günde 69 milyon müşteriye hizmet veren, dünyanın en büyük fast-food restoran şirketi. McDonald's, genel olarak hamburger, çizburger, patates kızartması ve soğuk içecekler satmaktadır. İşletme"
+      "reason": "McDonald's, günde 69 milyon müşteriye hizmet veren, dünyanın en büyük fast-food restoran şirketi. McDonald's, genel olarak hamburger, çizburger, patates kızartması ve soğuk içecekler satmaktadır. -İşletme"
     },
     {
       "name": "Mckinsey",
@@ -19166,7 +19196,7 @@
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/mng-kargo-144",
       "logoUrl": "https://boykotservisi.com/uploads/brands/mng-kargo-144.webp",
-      "reason": "Kuruluşunda Türkiye merkezli olup sonradan Almanya merkezli DHL Group'a satılan kargo şirketi. İşletme"
+      "reason": "Kuruluşunda Türkiye merkezli olup sonradan Almanya merkezli DHL Group'a satılan kargo şirketi. -İşletme"
     },
     {
       "name": "Mo.Co",
@@ -20510,7 +20540,7 @@
     },
     {
       "name": "Next",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -21510,7 +21540,7 @@
     },
     {
       "name": "Oses",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Şüpheli",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -21960,13 +21990,13 @@
     },
     {
       "name": "Papa John's Pizza",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/papa-john-s-pizza-437",
       "logoUrl": "https://boykotservisi.com/uploads/brands/papa-johns-pizza-437.webp",
-      "reason": "Papa John's Pizza, Louisville'e yakın, Jeffersontown, Kentucky merkezli, Pizza Today dergisine göre Pizza Hut, Domino's Pizza ve Little Ceasar's Pizza'dan sonra Amerika Birleşik Devletleri'nin dördüncü en büyük pizza Gel-Al ve dağıtım restoranıdır. İşletme"
+      "reason": "Papa John's Pizza, Louisville'e yakın, Jeffersontown, Kentucky merkezli, Pizza Today dergisine göre Pizza Hut, Domino's Pizza ve Little Ceasar's Pizza'dan sonra Amerika Birleşik Devletleri'nin dördüncü en büyük pizza Gel-Al ve dağıtım restoranıdır. -İşletme"
     },
     {
       "name": "Papedis",
@@ -22100,13 +22130,13 @@
     },
     {
       "name": "Pasaport Pizza",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/pasaport-pizza-2514",
       "logoUrl": "https://boykotservisi.com/uploads/brands/pasaport-pizza-2514.webp",
-      "reason": "Pasaport Pizza, tamamen yerli sermayeli bir Türkiye markasıdır. Sahibi Pasaport Pizza Gıda Sanayi ve Ticaret A.Ş.'dir. Markanın kurucusu Vahit Paşa'dır, günümüzde ise yönetim kurulu başkanlığını Enes Kıran yürütmektedir. Herhangi bir yabancı ana şirkete (Nestlé, PepsiCo vb.) bağlı değildir. İşletme"
+      "reason": "Pasaport Pizza, tamamen yerli sermayeli bir Türkiye markasıdır. Sahibi Pasaport Pizza Gıda Sanayi ve Ticaret A.Ş.'dir. Markanın kurucusu Vahit Paşa'dır, günümüzde ise yönetim kurulu başkanlığını Enes Kıran yürütmektedir. Herhangi bir yabancı ana şirkete (Nestlé, PepsiCo vb.) bağlı değildir. -İşletme"
     },
     {
       "name": "Pasta Veneta",
@@ -22240,7 +22270,7 @@
     },
     {
       "name": "Paşa Döner",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -22360,7 +22390,7 @@
     },
     {
       "name": "Penti",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -22600,7 +22630,7 @@
     },
     {
       "name": "Peçenek Döner",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -22710,23 +22740,23 @@
     },
     {
       "name": "Pideko",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/pideko-2496",
       "logoUrl": "https://boykotservisi.com/uploads/brands/pideko-2496.webp",
-      "reason": "Türkiye merkezli pide restoran zinciri. İşletme"
+      "reason": "Türkiye merkezli pide restoran zinciri. -İşletme"
     },
     {
       "name": "Pidem",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "İkincil Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/pidem-2310",
       "logoUrl": "https://boykotservisi.com/uploads/brands/pidem-2310.webp",
-      "reason": "Türkiye merkezli pide restoran zinciri. İşletme"
+      "reason": "Türkiye merkezli pide restoran zinciri. -İşletme"
     },
     {
       "name": "Pierre Cardin",
@@ -22870,23 +22900,23 @@
     },
     {
       "name": "Pizza Hut",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/pizza-hut-364",
       "logoUrl": "https://boykotservisi.com/uploads/brands/pizza-hut-364.webp",
-      "reason": "Pizza Hut, merkezi Teksas'ta bulunan, Amerikan stili pizza üzerine uzmanlaşmış uluslararası bir restoranlar zinciridir. Dan ve Frank Carney tarafından 1958'de Kansas'ta kurulmuştur. İşletme"
+      "reason": "Pizza Hut, merkezi Teksas'ta bulunan, Amerikan stili pizza üzerine uzmanlaşmış uluslararası bir restoranlar zinciridir. Dan ve Frank Carney tarafından 1958'de Kansas'ta kurulmuştur. -İşletme"
     },
     {
       "name": "Pizza Lazza",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Şüpheli",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/pizza-lazza-1722",
       "logoUrl": "https://boykotservisi.com/uploads/brands/pizza-lazza-1722.webp",
-      "reason": "Türkiye merkezli pizza restoran zinciri. İşletme"
+      "reason": "Türkiye merkezli pizza restoran zinciri. -İşletme"
     },
     {
       "name": "PK XD",
@@ -23110,13 +23140,13 @@
     },
     {
       "name": "Popeyes",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/popeyes-303",
       "logoUrl": "https://boykotservisi.com/uploads/brands/popeyes-303.webp",
-      "reason": "Fast food zinciri. İşletme"
+      "reason": "Fast food zinciri. -İşletme"
     },
     {
       "name": "Popples",
@@ -24200,13 +24230,13 @@
     },
     {
       "name": "Remax",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/remax-151",
       "logoUrl": "https://boykotservisi.com/uploads/brands/remax-151.webp",
-      "reason": "RE/MAX International, Amerika Birleşik Devletleri menşeli gayrimenkul şirketidir. Dünyada 95 ülkede ofisi bulunmaktadır. Toplam ofis sayısı 6500'dur. Bu ofislerinde yaklaşık 110.000 çalışanı vardır. Bunlardan 90.000 çalışanı gayrimenkul danışmanıdır. 1997 yılından bu yana Türkiye'de faaliyettedir. İşletme"
+      "reason": "RE/MAX International, Amerika Birleşik Devletleri menşeli gayrimenkul şirketidir. Dünyada 95 ülkede ofisi bulunmaktadır. Toplam ofis sayısı 6500'dur. Bu ofislerinde yaklaşık 110.000 çalışanı vardır. Bunlardan 90.000 çalışanı gayrimenkul danışmanıdır. 1997 yılından bu yana Türkiye'de faaliyettedir. -İşletme"
     },
     {
       "name": "Renault",
@@ -24910,7 +24940,7 @@
     },
     {
       "name": "Saloon",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Şüpheli",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -25150,7 +25180,7 @@
     },
     {
       "name": "Saturn Ahlaken",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -25220,13 +25250,13 @@
     },
     {
       "name": "Sbarro",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/sbarro-321",
       "logoUrl": "https://boykotservisi.com/uploads/brands/sbarro-321.webp",
-      "reason": "Sbarro, LLC, dilimle satılan New York tarzı pizza ve diğer İtalyan-Amerikan mutfağında uzmanlaşmış bir Amerikan fast food restoranıdır. İşletme"
+      "reason": "Sbarro, LLC, dilimle satılan New York tarzı pizza ve diğer İtalyan-Amerikan mutfağında uzmanlaşmış bir Amerikan fast food restoranıdır. -İşletme"
     },
     {
       "name": "SC Johnson",
@@ -25720,13 +25750,13 @@
     },
     {
       "name": "SEÇ Marketler",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/sec-marketler-3204",
       "logoUrl": "https://boykotservisi.com/uploads/brands/sec-marketler-3204.webp",
-      "reason": "Yıldız Holding'e ait parekende zinciri. İşletme"
+      "reason": "Yıldız Holding'e ait parekende zinciri. -İşletme"
     },
     {
       "name": "SG Rigips",
@@ -27090,13 +27120,13 @@
     },
     {
       "name": "Subway",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/subway-370",
       "logoUrl": "https://boykotservisi.com/uploads/brands/subway-370.webp",
-      "reason": "Küresel fast food sandviç zinciri. İşletme"
+      "reason": "Küresel fast food sandviç zinciri. -İşletme"
     },
     {
       "name": "subway surfers",
@@ -27520,7 +27550,7 @@
     },
     {
       "name": "Sırff Et",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -27570,13 +27600,13 @@
     },
     {
       "name": "Taco Bell",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/taco-bell-464",
       "logoUrl": "https://boykotservisi.com/uploads/brands/taco-bell-464.webp",
-      "reason": "Taco Bell Corp. 1962 yılında Glen Bell tarafından Downey, Kaliforniya'da kurulan çok uluslu bir Amerikan fast food restoran zinciridir. İşletme"
+      "reason": "Taco Bell Corp. 1962 yılında Glen Bell tarafından Downey, Kaliforniya'da kurulan çok uluslu bir Amerikan fast food restoran zinciridir. -İşletme"
     },
     {
       "name": "Tadelle",
@@ -27800,7 +27830,7 @@
     },
     {
       "name": "Tavuk Dünyası",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -27930,7 +27960,7 @@
     },
     {
       "name": "Tedi",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -28100,7 +28130,7 @@
     },
     {
       "name": "Terra Pizza",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -28910,7 +28940,7 @@
     },
     {
       "name": "Trivago",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -29190,13 +29220,13 @@
     },
     {
       "name": "Tzomet Sfarim",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/tzomet-sfarim-172",
       "logoUrl": "https://boykotservisi.com/uploads/brands/tzomet-sfarim-172.webp",
-      "reason": "İTÖ sözde kitap firması. İşletme"
+      "reason": "İTÖ sözde kitap firması. -İşletme"
     },
     {
       "name": "Türk Nippon",
@@ -29540,7 +29570,7 @@
     },
     {
       "name": "Usta Dönerci",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -29550,13 +29580,13 @@
     },
     {
       "name": "Usta Pideci",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Boykot",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/usta-pideci-4142",
       "logoUrl": "https://boykotservisi.com/uploads/brands/usta-pideci-4142.webp",
-      "reason": "Bu marka sizden gelen öneri doğrultusunda ekibimiz tarafından incelenme aşamsındadır. Ya da incelenmesi tamamlanmış ve sisteme eklenmek üzeredir. Boykot olduğuna dair bir şüphe yoksa tercih edebilirsiniz. Yakın zamanda bu durum araştırma neticesinin girilmesi ile güncellenecektir. Anlayışınız için müteşekkiriz. İşletme"
+      "reason": "Bu marka sizden gelen öneri doğrultusunda ekibimiz tarafından incelenme aşamsındadır. Ya da incelenmesi tamamlanmış ve sisteme eklenmek üzeredir. Boykot olduğuna dair bir şüphe yoksa tercih edebilirsiniz. Yakın zamanda bu durum araştırma neticesinin girilmesi ile güncellenecektir. Anlayışınız için müteşekkiriz. -İşletme"
     },
     {
       "name": "Uğur",
@@ -29746,7 +29776,7 @@
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/vatan-3913",
       "logoUrl": "https://boykotservisi.com/uploads/settings/logo.webp",
-      "reason": "Bu marka sizden gelen öneri doğrultusunda ekibimiz tarafından incelenme aşamsındadır. Ya da incelenmesi tamamlanmış ve sisteme eklenmek üzeredir. Boykot olduğuna dair bir şüphe yoksa tercih edebilirsiniz. Yakın zamanda bu durum araştırma neticesinin girilmesi ile güncellenecektir. Anlayışınız için müteşekkiriz. İşletme"
+      "reason": "Bu marka sizden gelen öneri doğrultusunda ekibimiz tarafından incelenme aşamsındadır. Ya da incelenmesi tamamlanmış ve sisteme eklenmek üzeredir. Boykot olduğuna dair bir şüphe yoksa tercih edebilirsiniz. Yakın zamanda bu durum araştırma neticesinin girilmesi ile güncellenecektir. Anlayışınız için müteşekkiriz. -İşletme"
     },
     {
       "name": "Vatan Bilgisayar",
@@ -29810,13 +29840,13 @@
     },
     {
       "name": "Venado Coffee",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/venado-coffee-2291",
       "logoUrl": "https://boykotservisi.com/uploads/brands/venado-coffee-2291.webp",
-      "reason": "\"Markanın kurucusu, Yıldız Holding (Ülker) Yönetim Kurulu Başkanı Ali Ülker'in oğlu İbrahim Ülker'dir. İbrahim Ülker, ortaklarıyla birlikte bu markayı sıfırdan kurmuştur. Dolayısıyla nihai mülkiyet Ülker ailesi ve ortaklarına aittir.\\r\\nŞirketin ana üretim tesisleri İstanbul (Tuzla) merkezlidir ve odak noktası Türkiye pazarı ile ihracattır.\" İşletme"
+      "reason": "\"Markanın kurucusu, Yıldız Holding (Ülker) Yönetim Kurulu Başkanı Ali Ülker'in oğlu İbrahim Ülker'dir. İbrahim Ülker, ortaklarıyla birlikte bu markayı sıfırdan kurmuştur. Dolayısıyla nihai mülkiyet Ülker ailesi ve ortaklarına aittir.\\r\\nŞirketin ana üretim tesisleri İstanbul (Tuzla) merkezlidir ve odak noktası Türkiye pazarı ile ihracattır.\" -İşletme"
     },
     {
       "name": "Ventura",
@@ -31430,7 +31460,7 @@
     },
     {
       "name": "Zeydem Yöresel Ürünler",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
@@ -31600,7 +31630,7 @@
     },
     {
       "name": "Zorlu Istanbul Center",
-      "category": "İşletme",
+      "category": "-İşletme",
       "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
