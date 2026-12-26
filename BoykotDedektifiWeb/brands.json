@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-25T11:11:20+00:00",
+  "checkedAt": "2026-12-26T11:14:47+00:00",
   "title": "Boykot Dedektifi kaynaklı marka kayıtları",
   "source": "https://boykotdedektifi.com/",
   "sourceMethod": "Boykot Dedektifi'nin herkese açık kategori sayfaları",
   "categoryPagesFound": 88,
   "categoryPagesFetched": 560,
-  "recordCount": 3195,
+  "recordCount": 3194,
   "syncWarnings": [],
   "brands": [
     {
@@ -20611,22 +20611,12 @@
     {
       "name": "Nine West",
       "category": "Giyim ve Aksesuar",
-      "status": "İkincil Boykot",
+      "status": "Uygun",
       "aliases": [],
       "source": "Boykot Dedektifi",
       "sourceUrl": "https://boykotdedektifi.com/b/nine-west-3021",
       "logoUrl": "https://boykotservisi.com/uploads/brands/nine-west-3021.webp",
-      "reason": "Authentic Brands Group'a (ABG) ait bir marka. Giyim-Tekstil"
-    },
-    {
-      "name": "Ninewest",
-      "category": "Giyim ve Aksesuar",
-      "status": "Uygun",
-      "aliases": [],
-      "source": "Boykot Dedektifi",
-      "sourceUrl": "https://boykotdedektifi.com/b/ninewest-2317",
-      "logoUrl": "https://boykotservisi.com/uploads/brands/ninewest-2317.webp",
-      "reason": "Giyim-Tekstil"
+      "reason": "FLO tarafından lisans hakları Authentic Brands Group tarafından alınmış bir marka. Giyim-Tekstil"
     },
     {
       "name": "Nintendo Switch",
